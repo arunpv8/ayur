@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>തുടർചികിത്സ ചോദ്യാവലി</title>
+<style>
+:root{--g:#1f4d33;--g2:#e8f1ea;--ink:#1d2420;--mut:#5d6a62;--line:#dfe5e0;--bg:#f6f4ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Malayalam","Manjari",system-ui,sans-serif;font-size:16px;line-height:1.5}
+header{background:var(--g);color:#fff;padding:18px 16px 16px}
+header h1{margin:0;font-size:19px}
+header p{margin:4px 0 0;font-size:13.5px;opacity:.85}
+main{max-width:560px;margin:0 auto;padding:12px 16px 120px}
+.note{background:#fff8e6;border:1px solid #f0dca6;border-radius:12px;padding:10px 12px;font-size:14px;margin:10px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+.card h2{font-size:14px;color:var(--g);margin:0 0 6px;letter-spacing:.2px}
+.q{margin:10px 0 4px;font-weight:700}
+.hint{font-size:12.5px;color:var(--mut);font-weight:400}
+label.o{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer}
+label.o input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--g);flex:none}
+label.o:has(input:checked){background:var(--g2);border-color:var(--g)}
+input[type=text],input[type=number],textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:70px}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.row small{display:block;font-size:12px;color:var(--mut)}
+.warn{color:#a1261f}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar button{width:100%;max-width:560px;display:block;margin:0 auto;background:#1f8f4a;color:#fff;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:800;font-size:17px}
+.err{color:#a1261f;font-size:13.5px;text-align:center;margin:0 0 6px;display:none}
+footer{text-align:center;font-size:12.5px;color:var(--mut);margin-top:18px}
+</style>
+</head>
+<body>
+<header>
+ <h1>🌿 തുടർചികിത്സ ചോദ്യാവലി</h1>
+ <p>Dr. Arun P V · AVP Ayurveda Clinic</p>
+</header>
+<main>
+<div class="note">ഓരോ ചോദ്യത്തിനും ശരിയായതിൽ <b>ടിക്ക്</b> ചെയ്യുക. ഒന്നിലധികം ശരിയാണെങ്കിൽ എല്ലാം ടിക്ക് ചെയ്യാം. അവസാനം താഴെയുള്ള പച്ച ബട്ടൺ അമർത്തിയാൽ ഉത്തരങ്ങൾ ഡോക്ടർക്ക് WhatsApp-ൽ പോകും.</div>
+
+<div class="card">
+ <div class="q">പേര്</div><input type="text" id="name" autocomplete="name">
+ <div class="q">വയസ്സ്</div><input type="number" id="age" inputmode="numeric">
+</div>
+
+<form id="f"></form>
+
+<div class="card">
+ <div class="q">മറ്റെന്തെങ്കിലും പറയാനുണ്ടെങ്കിൽ <span class="hint">(ഐച്ഛികം)</span></div>
+ <textarea id="extra"></textarea>
+</div>
+<p class="note warn">⚠️ കാലിൽ മുറിവ്, പഴുപ്പ്, കറുപ്പ് നിറം, പനി എന്നിവ ഉണ്ടെങ്കിൽ കാത്തിരിക്കാതെ ഉടൻ ഡോക്ടറെ വിളിക്കുക.</p>
+<footer>ഈ ഉത്തരങ്ങൾ എവിടെയും സൂക്ഷിക്കുന്നില്ല — നേരിട്ട് ഡോക്ടറുടെ WhatsApp-ലേക്ക് മാത്രം പോകുന്നു.</footer>
+</main>
+<div class="bar"><p class="err" id="err">പേരും വയസ്സും എഴുതുക</p><button type="button" id="send">✅ WhatsApp-ൽ ഡോക്ടർക്ക് അയക്കുക</button></div>
+<script>
+const DOC='919745923872';
+/* [section, question, options, multi?] — type 'text' for free fields */
+const Q=[
+ ['കാലിലെ ബുദ്ധിമുട്ട്','ഇപ്പോൾ പ്രധാനമായി ഉള്ളത്?',['തരിപ്പ് / സൂചി കുത്തുന്നതുപോലെ','എരിച്ചിൽ / ചൂട്','മരവിപ്പ് (ചെരുപ്പ് ഊരിപ്പോയാൽ അറിയില്ല)','വേദന / കോച്ചിപ്പിടുത്തം','ചൊറിച്ചിൽ'],1],
+ ['','എവിടെ വരെ?',['വിരലുകളിലും ഉള്ളംകാലിലും മാത്രം','കണങ്കാൽ വരെ','മുട്ട് വരെ','കൈകളിലും ഉണ്ട്'],1],
+ ['','എപ്പോഴാണ് കൂടുതൽ?',['രാത്രി','രാവിലെ','നടന്നതിന് ശേഷം','എപ്പോഴും ഒരുപോലെ'],1],
+ ['','എന്ത് ചെയ്യുമ്പോൾ ആശ്വാസം?',['ചൂടുവെള്ളം / ചൂട് പിടിക്കുമ്പോൾ','തണുത്ത വെള്ളം / ഫാൻ കാറ്റ്','എണ്ണ തേച്ച് തടവുമ്പോൾ','ഒന്നുകൊണ്ടും മാറ്റമില്ല'],1],
+ ['ചൊറിച്ചിൽ','ചൊറിച്ചിൽ എങ്ങനെയാണ്?',['തൊലി വരണ്ട്, പൊടി പോലെ അടർന്ന്','ചുവന്ന്, ചൂടോടെ, എരിച്ചിലോടെ','നനവുള്ള / വിരലുകൾക്കിടയിൽ വെളുത്ത് പൊളിഞ്ഞ്','ചെറിയ കുരുക്കൾ','ചൊറിച്ചിൽ ഇല്ല'],1],
+ ['','ചൊറിച്ചിൽ തുടങ്ങിയത്?',['തൈലം പുരട്ടാൻ തുടങ്ങിയ ശേഷം','അതിന് മുമ്പേ ഉണ്ട്','ഓർമ്മയില്ല'],0],
+ ['കാലിന്റെ അവസ്ഥ','കാലിൽ ഇപ്പോൾ ഇവയിൽ എന്തെങ്കിലും ഉണ്ടോ?',['ഒന്നുമില്ല','ഉപ്പൂറ്റി / തൊലി വിണ്ടുകീറൽ','നീര്','നിറം മാറ്റം (കറുപ്പ് / നീല)','മുറിവ് / പുണ്ണ് / പഴുപ്പ് ⚠️'],1],
+ ['','കാലിന് തൊട്ടാൽ?',['തണുത്ത്','ചൂടായി','സാധാരണം'],0],
+ ['ഷുഗറും മറ്റ് രോഗങ്ങളും','ഷുഗർ തുടങ്ങിയിട്ട് എത്ര വർഷം?','text'],
+ ['','അവസാനം നോക്കിയ ഷുഗർ (അറിയാമെങ്കിൽ)','sugar'],
+ ['','ഇപ്പോൾ കഴിക്കുന്ന ഇംഗ്ലീഷ് മരുന്നുകൾ / ഇൻസുലിൻ (പേര്)','area'],
+ ['','മറ്റ് രോഗങ്ങൾ?',['BP','കൊളസ്ട്രോൾ','വൃക്കരോഗം / ക്രിയാറ്റിനിൻ കൂടുതൽ','ഹൃദ്രോഗം','ഒന്നുമില്ല'],1],
+ ['ശരീരം പൊതുവായി','ശരീരപ്രകൃതി?',['മെലിഞ്ഞ് / ഭാരം കുറയുന്നു','സാധാരണം','തടി / ഭാരം കൂടുതൽ'],0],
+ ['','വിശപ്പ്?',['കുറവ്, വയറിന് ഭാരം','സാധാരണം','കൂടുതൽ, പെട്ടെന്ന് വിശക്കും','ചിലപ്പോൾ ഉണ്ട്, ചിലപ്പോൾ ഇല്ല, ഗ്യാസ്'],0],
+ ['','മലശോധന?',['ദിവസവും എളുപ്പം','മലബന്ധം','ഇളകിയ / ദിവസം പല തവണ'],0],
+ ['','രാവിലെ നാക്കിൽ വെളുത്ത കട്ടിയുള്ള പൂപ്പ്?',['ഉണ്ട്','ഇല്ല'],0],
+ ['','ഇവയിൽ ഏതൊക്കെ ഉണ്ട്?',['അമിത ദാഹം','രാത്രി പലതവണ മൂത്രം','ക്ഷീണം / ശരീരഭാരം തോന്നൽ','ഉറക്കക്കുറവ്','ദേഹമാകെ ചൂട് / വിയർപ്പ്','ഇവയൊന്നുമില്ല'],1],
+ ['മുമ്പത്തെ മരുന്നുകൾ','കഴിഞ്ഞ തവണ തന്ന ഗുളികകൾ കഴിച്ചപ്പോൾ?',['നല്ല കുറവുണ്ട്','കുറച്ച് കുറവ്','മാറ്റമില്ല','കൂടി'],0],
+ ['','തൈലം പുരട്ടിയപ്പോൾ?',['ആശ്വാസം','മാറ്റമില്ല','ചൊറിച്ചിൽ / എരിച്ചിൽ കൂടി'],0]
+];
+const LET=['എ','ബി','സി','ഡി','ഇ','എഫ്'];
+const f=document.getElementById('f');let card=null,html='';
+Q.forEach((q,i)=>{
+ if(q[0]||!card){if(card)html+='</div>';html+=`<div class="card"><h2>${q[0]}</h2>`;card=1}
+ const n=i+1;html+=`<div class="q">${n}. ${q[1]}${Array.isArray(q[2])&&q[3]?' <span class="hint">(ഒന്നിലധികം ടിക്ക് ചെയ്യാം)</span>':''}</div>`;
+ if(q[2]==='text')html+=`<input type="text" data-t="${n}" inputmode="numeric">`;
+ else if(q[2]==='area')html+=`<textarea data-t="${n}"></textarea>`;
+ else if(q[2]==='sugar')html+=`<div class="row"><label><small>വെറുംവയർ</small><input type="text" data-s="fbs" inputmode="numeric"></label><label><small>ഭക്ഷണശേഷം</small><input type="text" data-s="ppbs" inputmode="numeric"></label><label><small>HbA1c</small><input type="text" data-s="a1c" inputmode="decimal"></label></div>`;
+ else q[2].forEach((o,j)=>{html+=`<label class="o"><input type="${q[3]?'checkbox':'radio'}" name="q${n}" value="${j}"><span>${LET[j]}) ${o}</span></label>`});
+});
+html+='</div>';f.innerHTML=html;
+document.getElementById('send').onclick=()=>{
+ const nm=document.getElementById('name').value.trim(),ag=document.getElementById('age').value.trim(),err=document.getElementById('err');
+ if(!nm||!ag){err.style.display='block';document.getElementById('name').scrollIntoView({behavior:'smooth',block:'center'});return}
+ err.style.display='none';
+ let t=`*തുടർചികിത്സ ചോദ്യാവലി — ഉത്തരങ്ങൾ*\nപേര്: ${nm}\nവയസ്സ്: ${ag}\n`;
+ Q.forEach((q,i)=>{const n=i+1;let a='';
+  if(q[2]==='text'||q[2]==='area'){a=(f.querySelector(`[data-t="${n}"]`).value||'').trim()}
+  else if(q[2]==='sugar'){const v=k=>(f.querySelector(`[data-s="${k}"]`).value||'').trim();const p=[];if(v('fbs'))p.push('FBS '+v('fbs'));if(v('ppbs'))p.push('PPBS '+v('ppbs'));if(v('a1c'))p.push('HbA1c '+v('a1c'));a=p.join(', ')}
+  else{a=[...f.querySelectorAll(`[name=q${n}]:checked`)].map(x=>LET[+x.value]+') '+q[2][+x.value]).join('; ')}
+  t+=`${n}. ${q[1]}\n   → ${a||'—'}\n`});
+ const ex=document.getElementById('extra').value.trim();if(ex)t+=`മറ്റു വിവരങ്ങൾ: ${ex}\n`;
+ location.href='https://wa.me/'+DOC+'?text='+encodeURIComponent(t);
+};
+</script>
+</body>
+</html>
