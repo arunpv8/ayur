@@ -971,6 +971,7 @@ function home(){
   <button class="stat o" onclick="jump('s-od')"><b>${od.length}</b><span>മുടങ്ങിയവർ</span></button>
   <button class="stat w" onclick="jump('s-up')"><b>${up.length}</b><span>7 ദിവസം</span></button>
   <button class="stat a" onclick="jump('s-all')"><b>${pool.length}</b><span>ആകെ</span></button></div>
+ <div class="row" style="gap:8px;margin:10px 0 0"><button class="btn sec sm" style="flex:1" onclick="qSendSheet()">📋 ഓൺലൈൻ ചോദ്യാവലി അയക്കുക</button><button class="btn sec sm" style="flex:1" onclick="qImportSheet()">📥 മറുപടി ചേർക്കുക</button></div>
  <div class="search"><input id="q" type="search" placeholder="പേര് / ഫോൺ നമ്പർ തിരയുക"></div>
  <div class="cbar"><button class="${fc?'':'on'}" data-c="">🏠 സെന്ററുകൾ</button>${db.centres.map(c=>`<button class="${fc===c?'on':''}" data-c="${esc(c)}">${esc(c)}<i>${cnt(c)}</i></button>`).join('')}</div>
  ${fc?`<div class="fcwarn">📍 <b>${fc==='__none'?'സെന്റർ ഇല്ലാത്തവർ':esc(fc)}</b> · ${pool.length} രോഗികൾ <button onclick="fc='';render();scrollTo(0,0)">← എല്ലാ സെന്ററുകളും</button></div>`:''}${backupWarn()}<div id="res"></div><div id="dash">${intakeHome()}`;
@@ -1029,6 +1030,55 @@ function bulkSheet(k){
   else if(a==='reset'){delete db.msgTpl[k];save();draw()}};
  draw();document.body.appendChild(s);
 }
+/* ---------- Online pre-consultation questionnaire (v15) ---------- */
+const QURL='https://arunpv8.github.io/ayur/q.html';
+function qSendSheet(pid){const p=pid?getP(pid):null;const sel=new Set();const s=document.createElement('div');s.className='sheet';
+ const male=p?p.gender!=='Female':null;
+ const draw=()=>{const ids=[...sel];const sx=p?(p.gender==='Female'?'f':'m'):'';const url=QURL+'?c='+ids.join(',')+(p?'&n='+encodeURIComponent(p.name):'')+(sx?'&s='+sx:'')+(ids.length?'':'&pick=1');
+  const msg=`നമസ്കാരം 🙏${p?' '+p.name+',':''}\nഓൺലൈൻ കൺസൾട്ടേഷന് മുമ്പ് താഴെയുള്ള ലിങ്ക് തുറന്ന് ചോദ്യങ്ങൾക്ക് ടിക്ക് ചെയ്ത് അയക്കുക (2–3 മിനിറ്റ് മതി, എഴുതേണ്ടതില്ല):\n${url}\n\nകൂടുതൽ പറയാനുള്ളത് 🎤 voice message ആയും, റിപ്പോർട്ടുകളും ഇപ്പോൾ കഴിക്കുന്ന മരുന്നുകളും ഫോട്ടോ ആയും അയക്കുക. അതിനുശേഷം consultation സമയം അറിയിക്കാം.\n— Dr. Arun P V, 9745923872`;
+  s.innerHTML=`<div class="in"><div class="grab"></div><h3 style="margin:4px 0">📋 ഓൺലൈൻ ചോദ്യാവലി അയക്കുക</h3>
+  <div class="muted" style="font-size:12.5px">രോഗിയുടെ പരാതി ടിക്ക് ചെയ്യുക (ഒന്നുമില്ലെങ്കിൽ രോഗി തന്നെ തിരഞ്ഞെടുക്കും)</div>
+  <div class="bm-grp">${MP.filter(m=>!(m.sex==='m'&&male===false)&&!(m.sex==='f'&&male===true)).map(m=>`<button data-qc="${m.id}" class="${sel.has(m.id)?'on':''}">${esc(m.l)}</button>`).join('')}</div>
+  ${p?'':`<label class="muted" style="font-size:12.5px">ഫോൺ (WhatsApp) — ഇല്ലെങ്കിൽ contact തിരഞ്ഞെടുക്കാം</label><input id="qph" type="tel" inputmode="tel" placeholder="98xxxxxxxx" style="width:100%">`}
+  <textarea class="bm-ta" id="qmsg" style="margin-top:8px;min-height:130px">${esc(msg)}</textarea>
+  <div class="row" style="gap:6px;margin-top:8px"><button class="btn w" data-qa="wa">💬 WhatsApp-ൽ അയക്കുക</button><button class="btn sec" data-qa="cp">📋 കോപ്പി</button><button class="btn sec" data-qa="op">👁</button></div></div>`};
+ s.onclick=e=>{if(e.target===s){s.remove();return}const b=e.target.closest('[data-qc],[data-qa]');if(!b)return;
+  if(b.dataset.qc){const k=b.dataset.qc;sel.has(k)?sel.delete(k):sel.add(k);const ph=s.querySelector('#qph');const keep=ph?ph.value:'';draw();if(ph)s.querySelector('#qph').value=keep;return}
+  const t=s.querySelector('#qmsg').value;
+  if(b.dataset.qa==='wa'){const ph=phoneDigits(p?p.phone:(s.querySelector('#qph')||{}).value);window.open('https://wa.me/'+(ph||'')+'?text='+encodeURIComponent(t),'_blank')}
+  else if(b.dataset.qa==='cp'){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('കോപ്പി ചെയ്തു ✓')).catch(()=>prompt('കോപ്പി ചെയ്യുക:',t))}
+  else if(b.dataset.qa==='op'){const m=t.match(/https?:\/\/\S+/);if(m)window.open(m[0],'_blank')}};
+ draw();document.body.appendChild(s)}
+function qParse(txt){const m=String(txt).match(/#AYQ\s+([A-Za-z0-9+/=]+)/);if(!m)return null;try{return JSON.parse(decodeURIComponent(escape(atob(m[1]))))}catch(e){return null}}
+let PENDQ=null;
+function qImportSheet(){const s=document.createElement('div');s.className='sheet';
+ s.innerHTML=`<div class="in"><div class="grab"></div><h3 style="margin:4px 0">📥 ചോദ്യാവലി മറുപടി ചേർക്കുക</h3>
+ <div class="muted" style="font-size:12.5px">രോഗി WhatsApp-ൽ അയച്ച മെസ്സേജ് മുഴുവൻ കോപ്പി ചെയ്ത് ഇവിടെ ഒട്ടിക്കുക (long-press → Copy)</div>
+ <textarea class="bm-ta" id="qin" style="min-height:120px"></textarea><div id="qpv"></div></div>`;
+ const pv=s.querySelector('#qpv');
+ const show=()=>{const o=qParse(s.querySelector('#qin').value);if(!o){pv.innerHTML=s.querySelector('#qin').value.trim()?'<div class="dqalert r">#AYQ കോഡ് കണ്ടില്ല — മെസ്സേജ് മുഴുവൻ കോപ്പി ചെയ്യുക.</div>':'';return}
+  const nm=(o.n||'').toLowerCase().trim(),match=db.patients.filter(p=>(p.name||'').toLowerCase().trim()===nm);
+  pv.innerHTML=`<div class="mpay" style="margin-top:8px"><b>${esc(o.n)}</b> · ${o.ag} · ${o.sx==='F'?'സ്ത്രീ':'പുരുഷൻ'}${o.pl?' · '+esc(o.pl):''}<br>${(o.c||[]).map(c=>MPI[c]?esc(MPI[c].l):'').join(', ')}${Object.values(o.rf||{}).some(r=>r.some(x=>x!=='none'))?'<br><b style="color:#a3271b">⚠ അപകടസൂചന ടിക്ക് ചെയ്തിട്ടുണ്ട്</b>':''}</div>
+  <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn w" data-qi="new">＋ പുതിയ രോഗിയായി ചേർക്കുക</button>${match.map(p=>`<button class="btn sec" data-qi="${p.id}">↪ ${esc(p.name)} (${esc(p.phone||p.place||'')}) — പുതിയ visit</button>`).join('')}</div>`};
+ s.querySelector('#qin').oninput=show;
+ s.onclick=e=>{if(e.target===s){s.remove();return}const b=e.target.closest('[data-qi]');if(!b)return;const o=qParse(s.querySelector('#qin').value);if(!o)return;PENDQ=o;s.remove();
+  if(b.dataset.qi==='new')go(newPatient);else go(visitForm,b.dataset.qi);setTimeout(qFill,300)};
+ document.body.appendChild(s);setTimeout(()=>s.querySelector('#qin').focus(),100)}
+function qFill(){const o=PENDQ;PENDQ=null;if(!o)return;const F=(sel,v)=>{const e=app.querySelector(sel);if(e&&v!==undefined&&v!==''&&!e.value){e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}};
+ const chip=(fs,label)=>{const c=app.querySelector(fs);if(!c)return;const b=[...c.querySelectorAll('button')].find(x=>x.textContent.trim()===label);if(b&&!b.classList.contains('on'))b.click()};
+ if(app.querySelector('#pf')){F('#pf [data-f=name]',o.n);F('#pf [data-f=age]',o.ag);F('#pf [data-f=place]',o.pl);chip('#pf [data-f=gender]',o.sx==='F'?'Female':'Male');
+  (o.pm||[]).forEach(x=>chip('#pf [data-f=pmh]',x));if(o.al==='ഉണ്ട്')F('#pf [data-f=allergy]','ഉണ്ട് — ചോദിക്കുക');if(o.pg&&o.pg!=='ഇല്ല')chip('#pf [data-f=preg]',o.pg)}
+ chip('#vf [data-f=mode]','Online');
+ const L=(o.c||[]).map(c=>{const m=MPI[c];if(!m)return'';return m.l+(o.du&&o.du[c]?' — '+o.du[c]:'')}).filter(Boolean);
+ F('#vf [data-f=cc]',L.join('; '));
+ const hp=[];(o.c||[]).forEach(c=>{const m=MPI[c];if(!m)return;const y=m.q.filter(q=>(o.a||{})[c+':'+q[0]]===1).map(q=>'✓ '+q[1].replace(/\?$/,''));const rf=((o.rf||{})[c]||[]).filter(x=>x!=='none').map(i=>'⚠ '+m.rf[i][0]);if(y.length||rf.length)hp.push(m.l+':\n'+[...rf,...y].join('\n'))});
+ const G={ap:'വിശപ്പ്',bo:'മലശോധന',sl:'ഉറക്കം',th:'ദാഹം',cl:'ബുദ്ധിമുട്ട്'};const g=Object.keys(o.g||{}).map(k=>(G[k]||k)+': '+o.g[k]);if(g.length)hp.push(g.join(' · '));if(o.nt)hp.push('രോഗി: '+o.nt);
+ hp.push('(ഓൺലൈൻ ചോദ്യാവലിയിൽ നിന്ന്)');F('#vf [data-f=hpi]',hp.join('\n\n'));
+ F('#vf [data-f=wt]',o.wt);const sv=Object.values(o.sv||{});if(sv.length)F('#vf [data-f=pain]',Math.max(...sv));
+ if(typeof shGet==='function'&&app.querySelector('#shin')){const st=shGet(),mp=st.mp=st.mp||{};mp.on=[...new Set([...(mp.on||[]),...(o.c||[])])];mp.a=Object.assign(mp.a||{},o.a||{});mp.f=mp.f||{};
+  for(const c in (o.rf||{}))(o.rf[c]||[]).forEach(i=>{if(i!=='none')mp.f[c+':'+i]=1});shPut(st);shRender()}
+ toast('ചോദ്യാവലി ചേർത്തു ✓ — പരിശോധിച്ച് save ചെയ്യുക')}
+
 function jump(id){const e=document.getElementById(id);if(e)window.scrollTo({top:e.getBoundingClientRect().top+scrollY-70,behavior:'smooth'})}
 function pickCentre(){
  const s=document.createElement('div');s.className='sheet';
@@ -1072,7 +1122,7 @@ function patientView(id){
  const p=getP(id);if(!p){stack=[[home,[]]];render();return}
  setTitle(p.name);const d=due(p),vs=sortVisits(p),n=phoneDigits(p.phone);
  let h=`<div class="phead"><div class="top"><div class="av">${esc(ini(p.name))}</div><div style="min-width:0"><div class="nm">${esc(p.name)}</div><div class="meta">${[p.age&&p.age+' y',p.gender,p.occ,p.place].filter(Boolean).map(esc).join(' · ')}</div><div class="meta">${esc(p.phone)}${p.centre?' · 📍 '+esc(p.centre):''}</div></div></div>
- <div class="acts">${n?`<a href="tel:${esc(p.phone)}">${I.call}Call</a><a href="https://wa.me/${n}" target="_blank" rel="noopener">${I.wa}Chat</a><button onclick="videoSheet('${p.id}')">${I.vid}Video</button>`:''}<button onclick="go(editPatient,'${p.id}')">${I.edit}രോഗിവിവരം</button></div></div>`+profHTML(p);
+ <div class="acts">${n?`<a href="tel:${esc(p.phone)}">${I.call}Call</a><a href="https://wa.me/${n}" target="_blank" rel="noopener">${I.wa}Chat</a><button onclick="videoSheet('${p.id}')">${I.vid}Video</button>`:''}<button onclick="go(editPatient,'${p.id}')">${I.edit}രോഗിവിവരം</button><button onclick="qSendSheet('${p.id}')">📋 ചോദ്യാവലി</button></div></div>`+profHTML(p);
  if(d)h+=`<div class="due ${d<today()?'od':''}"><span>📅 അടുത്ത വരവ്: <b>${nice(d)}</b></span><button class="link" onclick="clearDue('${p.id}')">ഒഴിവാക്കുക</button></div>`;
  h+=`<button class="btn w" style="margin-top:14px" onclick="go(visitForm,'${p.id}')">＋ ${vs.length?'Review visit ചേർക്കുക':'First visit ചേർക്കുക'}</button>`;
  h+=trendHTML(p)+docsHTML(p);
@@ -1624,7 +1674,7 @@ async function docOpen(pid,id){const p=getP(pid),m=(p.docs||[]).find(d=>d.id===i
   else if(k==='o'&&data){window.open(URL.createObjectURL(blob()),'_blank')}
   else if(k==='d'){if(!confirm('ഈ രേഖ ഡിലീറ്റ് ചെയ്യട്ടെ?'))return;try{docsCol().doc(id).delete()}catch(x){}p.docs=(p.docs||[]).filter(d=>d.id!==id);touch(p);ov.remove();render()}}}
 
-const APPV='v14 · 11 Dec 2026';
+const APPV='v15 · 14 Dec 2026';
 /* ================= ശാസ്ത്രീയ നിദാനം (Shastra module) =================
    Independent of nadi: uses only questionnaire answers, complaint text, exam taps, vitals, age.
    Sources: Ch.Su.11 & Vi.8 (dashavidha pariksha), Ch.Vi.5 (srotodushti), Ch.Chi.28 (avarana),
@@ -2094,7 +2144,302 @@ const MP=[
  dx:{fro:['Adhesive capsulitis (frozen shoulder)','avabahuka','Capsule fibrosis → ശോഷം + കഫാവരണം (മുറുക്കം) → അവബാഹുകം.',{V:1,K:1}],
   cuff:['Rotator cuff tendinopathy / impingement','avabahuka','Tendon degeneration → വാതം.',{V:1}],
   cerv:['Referred pain — cervical spondylosis','manyagraha','Nerve root → വാതം.',{V:2}]},
- pm:{Diabetes:{fro:3},Thyroid:{fro:1}}}
+ pm:{Diabetes:{fro:3},Thyroid:{fro:1}}},
+{id:'bowel',l:'മലബന്ധം / Piles / വയറിളക്കം',re:/മലബന്ധ|constipat|piles|മൂലക്കുരു|അർശ|fissure|ഫിഷർ|വയറിളക്ക|loose\s*stool|diarr|മലത്തിൽ\s*രക്ത|bleeding\s*PR|മലശോധന/i,
+ rf:[['മലത്തിൽ രക്തം + ഭാരം കുറയൽ / 50+ ആദ്യമായി / മലശോധനാ രീതി മാറി','Colorectal malignancy — colonoscopy refer'],['കറുത്ത മലം / വിളർച്ച','GI bleed — refer'],['രാത്രി ഉണർത്തുന്ന വയറിളക്കം, പനി, ഭാരം കുറയൽ','IBD / infection — investigate']],
+ q:[['a','ആഴ്ചയിൽ 3 തവണയിൽ കുറവ് മലശോധന, കട്ടിയായ മലം, മുക്കേണ്ടി വരുന്നു?',{fc:4,V:2}],
+  ['b','മലശോധന സമയത്ത് വേദനയില്ലാതെ ചുവന്ന രക്തം തുള്ളിയായി / പുറത്തേക്ക് തള്ളിവരുന്ന മുഴ?',{pil:5}],
+  ['c','മലശോധന സമയത്തും ശേഷവും കീറുന്ന / എരിയുന്ന കടുത്ത വേദന, രക്തം പുരണ്ട്?',{fis:5,P:1}],
+  ['d','വയറുവേദന മലശോധനയോടെ മാറുന്നു; ചിലപ്പോൾ അയഞ്ഞും ചിലപ്പോൾ കട്ടിയായും?',{ibs:5,V:1}],
+  ['e','ദിവസം 3 തവണയിൽ കൂടുതൽ അയഞ്ഞ മലം, 4 ആഴ്ചയിലധികം?',{chd:4,P:1}],
+  ['f','വെള്ളവും നാരുള്ള ഭക്ഷണവും കുറവ്; ഇരുന്നുള്ള ജോലി?',{fc:2}],
+  ['g','Iron / calcium / വേദനസംഹാരി / BP മരുന്ന് (verapamil) കഴിക്കുന്നു?',{drug:4}],
+  ['h','ഗ്യാസ്, വയർ വീർപ്പ്, ഭാരം?',{V:1,K:1}],
+  ['i','മലം ഒട്ടുന്നത്, ദുർഗന്ധം, ദഹനക്കേട് (ആമം)?',{ama:2}],
+  ['j','എരിച്ചിൽ, ദാഹം, മഞ്ഞനിറത്തിലുള്ള അയഞ്ഞ മലം?',{P:2}]],
+ ex:[['x1','External / prolapsed pile mass',{pil:4}],['x2','Posterior midline fissure / sentinel tag',{fis:4}],['x3','Abdominal mass / tenderness',{chd:2}],['x4','Pallor',{chd:1,pil:1}]],
+ inv:[['cb','CBC (Hb)',1,'pil chd','n',[['<',11,{chd:1,pil:1},'Low'],['>=',11,{},'Normal']]],
+  ['ts','TSH',1,'fc','n',[['>',4.5,{fc:2},'High (hypothyroid)'],['<=',4.5,{},'Normal']]],
+  ['st','Stool routine + occult blood',1,'chd ibs','c',[['Positive / abnormal',{chd:3}],['Normal',{ibs:1}]]],
+  ['pr','Proctoscopy',1,'pil fis','c',[['Internal piles',{pil:4}],['Fissure',{fis:4}],['Normal',{}]]],
+  ['co','Colonoscopy',3,'chd','c',[['Abnormal',{chd:4}],['Normal',{ibs:2}]]]],
+ dx:{fc:['Functional constipation','vibandha','Colonic transit മന്ദം → രൂക്ഷ, ഖര → അപാന വാത വൈഗുണ്യം → വിബന്ധം.',{V:2}],
+  pil:['Haemorrhoids','arsha','Venous cushions prolapse → അപാന വാതം + രക്ത-പിത്തം (രക്തം വരുന്നുണ്ടെങ്കിൽ ആർദ്രാർശസ്) → അർശസ്.',{V:1,P:1}],
+  fis:['Anal fissure','parikartika','Mucosal tear + sphincter spasm → വാതം (വേദന) + പിത്തം (എരിച്ചിൽ) → പരികർത്തിക.',{V:1,P:1}],
+  ibs:['Irritable bowel syndrome','grahani','Gut-brain axis → അഗ്നിവൈഷമ്യം, വാതം → ഗ്രഹണി.',{V:2}],
+  chd:['Chronic diarrhoea (investigate)','atisara','Malabsorption / IBD / infection → അഗ്നിമാന്ദ്യം, പിത്തം.',{P:1,ama:1}],
+  drug:['Drug-induced constipation','vibandha','Physician-നോട് മരുന്ന് review ചെയ്യാൻ പറയുക.',{V:1}]},
+ pm:{Thyroid:{fc:1},Diabetes:{fc:1,chd:1}}},
+
+{id:'head',l:'തലവേദന / മൈഗ്രേൻ',re:/തലവേദന|headache|migrain|ചെന്നിക്കുത്ത്|അർധാവഭേദ|ശിരഃശൂല/i,
+ rf:[['ജീവിതത്തിലെ ഏറ്റവും കടുത്ത, പെട്ടെന്ന് (ഇടിമിന്നൽ പോലെ) വന്ന തലവേദന','Subarachnoid haemorrhage — അടിയന്തരം'],['പനി + കഴുത്ത് മുറുക്കം / ബോധക്ഷയം / ഫിറ്റ്സ്','Meningitis / CNS — അടിയന്തരം'],['ബലക്കുറവ്, സംസാര പ്രശ്നം, കാഴ്ച പോകൽ, 50+ പുതിയ തലവേദന, രാവിലെ ഛർദ്ദിയോടെ കൂടുന്നത്','Secondary headache — urgent refer / imaging']],
+ q:[['a','ഒരു വശത്ത് മിടിക്കുന്ന വേദന; ഓക്കാനം / ഛർദ്ദി; വെളിച്ചവും ശബ്ദവും സഹിക്കില്ല?',{mig:5,P:1}],
+  ['b','വേദനയ്ക്ക് മുമ്പ് കണ്ണിൽ മിന്നൽ / വര കാണൽ (aura)?',{mig:3}],
+  ['c','തല മുഴുവൻ ഇറുക്കി കെട്ടിയതുപോലെ; ടെൻഷൻ, ഉറക്കക്കുറവ്, ദീർഘനേരം സ്ക്രീൻ?',{tth:5,V:1}],
+  ['d','മൂക്കടപ്പ്, മുഖത്തും കണ്ണിന് താഴെയും ഭാരം, കുനിയുമ്പോൾ കൂടും?',{sin:5,K:2}],
+  ['e','മാസത്തിൽ 15 ദിവസത്തിലധികം വേദനസംഹാരി കഴിക്കുന്നു?',{moh:5}],
+  ['f','കണ്ണിന് ചുറ്റും കടുത്ത വേദന, കണ്ണ് ചുവക്കലും വെള്ളം വരലും, ദിവസവും ഒരേ സമയം?',{clu:5}],
+  ['g','കഴുത്തിൽ നിന്ന് തലയുടെ പിൻഭാഗത്തേക്ക്?',{cer:4}],
+  ['h','വെയിലിലും വിശപ്പിലും കൂടുന്നു; എരിച്ചിൽ, കണ്ണ് ചുവക്കൽ?',{P:2}],
+  ['i','രാവിലെ / തണുപ്പിൽ കൂടുന്നു; ഭാരം, മന്ദത?',{K:2}],
+  ['j','ഉറക്കമില്ലായ്മ, യാത്ര, ചിന്തയിൽ കൂടുന്നു; വരൾച്ച?',{V:2}]],
+ ex:[['x1','BP high',{tth:1}],['x2','Sinus tenderness',{sin:3}],['x3','Neck / occipital tenderness',{cer:2,tth:1}],['x4','Focal neuro deficit / papilloedema',{}]],
+ inv:[['bp','BP recording',1,'','c',[['High (≥160/100)',{tth:1}],['Normal',{}]]],
+  ['cb','CBC',1,'','c',[['Anaemia',{tth:1}],['Normal',{}]]],
+  ['ey','Refraction (eye test)',1,'tth','c',[['Refractive error',{tth:2}],['Normal',{}]]],
+  ['xs','X-ray PNS',1,'sin','c',[['Sinusitis',{sin:4}],['Normal',{sin:-2}]]],
+  ['ct','CT / MRI brain',3,'','c',[['Abnormal',{}],['Normal',{mig:1,tth:1}]]]],
+ dx:{mig:['Migraine','shirashoola','Neurovascular, trigeminal activation → പിത്തം (തീക്ഷ്ണ, പ്രകാശാസഹത) + വാതം (ഏകപാർശ്വ, മിടിപ്പ്) → അർധാവഭേദകം.',{P:2,V:1}],
+  tth:['Tension-type headache','shirashoola','പേശി മുറുക്കം, സമ്മർദ്ദം → വാതജ ശിരഃശൂലം.',{V:2}],
+  sin:['Sinusitis headache','pratishyaya','Sinus congestion → കഫജ ശിരോരോഗം / പീനസം.',{K:2}],
+  moh:['Medication-overuse headache','shirashoola','വേദനസംഹാരി ക്രമേണ കുറയ്ക്കണം; വാത-പിത്തം.',{V:1,P:1}],
+  clu:['Cluster headache','shirashoola','Neurology opinion വേണം; പിത്ത-വാതം.',{P:1,V:1}],
+  cer:['Cervicogenic headache','manyagraha','കഴുത്തിൽ നിന്നുള്ള വാതം.',{V:1}]},
+ pm:{BP:{tth:1}}},
+
+{id:'vertigo',l:'തലകറക്കം',re:/തലകറക്ക|തലചുറ്റ|vertigo|giddi|dizz|ഭ്രമ/i,
+ rf:[['തലകറക്കത്തോടൊപ്പം സംസാര പ്രശ്നം, ഇരട്ടക്കാഴ്ച, ബലക്കുറവ്, നടക്കാൻ പറ്റാത്തത്','Stroke (posterior circulation) — അടിയന്തരം'],['നെഞ്ചുവേദന, ഹൃദയമിടിപ്പ്, ബോധം പോകൽ','Cardiac — ECG ഉടൻ'],['പെട്ടെന്ന് ഒരു ചെവിയുടെ കേൾവി പോയി','Sudden hearing loss — ENT ഉടൻ']],
+ q:[['a','തല തിരിക്കുമ്പോഴും കിടക്കയിൽ ചരിയുമ്പോഴും സെക്കൻഡുകൾ മാത്രം നീളുന്ന കറക്കം?',{bppv:5,V:1}],
+  ['b','ചെവിയിൽ മുഴക്കം, കേൾവിക്കുറവ്, ചെവി അടഞ്ഞ തോന്നൽ — മണിക്കൂറുകൾ നീളുന്ന കറക്കം?',{men:5,K:1}],
+  ['c','ജലദോഷത്തിന് ശേഷം ദിവസങ്ങളോളം നിൽക്കുന്ന കറക്കം?',{vn:4}],
+  ['d','കറക്കമല്ല, കണ്ണിൽ ഇരുട്ട് കയറൽ — പ്രത്യേകിച്ച് എഴുന്നേൽക്കുമ്പോൾ?',{ohy:5}],
+  ['e','ക്ഷീണം, വിളർച്ച, കിതപ്പ്?',{ana:4}],
+  ['f','ഷുഗർ മരുന്ന് / BP മരുന്ന് കഴിക്കുന്നു; വിയർപ്പ്, വിറയൽ?',{ohy:2,hypo:3}],
+  ['g','കഴുത്തുവേദനയോടൊപ്പം?',{cerv:3}],
+  ['h','ഉത്കണ്ഠ, നെഞ്ചിടിപ്പ്, ശ്വാസം കിട്ടാത്ത തോന്നൽ?',{anx:4,V:1}],
+  ['i','എരിച്ചിൽ, ദാഹം, വെയിലിൽ കൂടുന്നു?',{P:2}],
+  ['j','ഭാരം, ഉറക്കം, ഛർദ്ദിക്കാൻ തോന്നൽ?',{K:2}]],
+ ex:[['x1','Dix-Hallpike positive',{bppv:5}],['x2','Postural BP drop (>20 mmHg)',{ohy:4}],['x3','Pallor',{ana:3}],['x4','Nystagmus / gait ataxia',{vn:2}]],
+ inv:[['bp','Lying + standing BP',1,'ohy','c',[['Drop ≥20 mmHg',{ohy:4}],['Normal',{ohy:-2}]]],
+  ['cb','CBC (Hb)',1,'','n',[['<',10,{ana:4},'Low'],['>=',10,{ana:-2},'Normal']]],
+  ['rb','RBS',1,'hypo','n',[['<',70,{hypo:5},'Low sugar'],['>=',70,{hypo:-2},'Normal']]],
+  ['ec','ECG',1,'','c',[['Arrhythmia',{ohy:2}],['Normal',{}]]],
+  ['au','Audiometry',2,'men','c',[['Sensorineural loss',{men:4}],['Normal',{men:-2}]]]],
+ dx:{bppv:['BPPV (positional vertigo)','bhrama','Otoconia displacement → ചല ഗുണം (വാതം) → ഭ്രമം; Epley manoeuvre.',{V:2}],
+  men:['Ménière’s disease','bhrama','Endolymph കൂടൽ → കഫ-വാതം; കർണനാദം.',{K:1,V:1}],
+  vn:['Vestibular neuritis','bhrama','Post-viral → വാത-കഫം.',{V:1}],
+  ohy:['Orthostatic hypotension','bhrama','Postural BP drop → വാതം, രസക്ഷയം; BP മരുന്ന് review.',{V:1}],
+  ana:['Anaemia','pandu','രക്തക്ഷയം → പാണ്ഡു.',{V:1,P:1}],
+  hypo:['Hypoglycaemia','prameha','ഷുഗർ മരുന്ന് dose review — physician.',{V:1}],
+  cerv:['Cervicogenic dizziness','manyagraha','കഴുത്തിലെ വാതം.',{V:1}],
+  anx:['Anxiety-related dizziness','chittodvega','മനോവഹ സ്രോതസ് — വാതം.',{V:2}]},
+ pm:{BP:{ohy:2},Diabetes:{hypo:2,ohy:1}}},
+
+{id:'neck',l:'കഴുത്തുവേദന',re:/കഴുത്ത|neck|cervical|മന്യാ|ഗ്രീവ/i,
+ rf:[['കൈകാലുകൾക്ക് ബലക്കുറവ്, നടത്തം പതറൽ, മലമൂത്ര നിയന്ത്രണം കുറയൽ','Cervical myelopathy — refer'],['പനി + കഴുത്ത് മുറുക്കം + തലവേദന','Meningitis — അടിയന്തരം'],['വീഴ്ച / അപകടത്തിന് ശേഷം','Fracture — X-ray']],
+ q:[['a','കൈയിലേക്ക് വേദന / തരിപ്പ് ഇറങ്ങുന്നു?',{rad:5,V:1}],
+  ['b','രാവിലെ മുറുക്കം, കഴുത്ത് തിരിക്കുമ്പോൾ കിരുകിരുപ്പ് (50+)?',{spo:4,V:1}],
+  ['c','ദീർഘനേരം ഫോൺ / കമ്പ്യൂട്ടർ, തെറ്റായ തലയണ; ഉറങ്ങിയെഴുന്നേറ്റപ്പോൾ തുടങ്ങി?',{mech:5}],
+  ['d','തോളിലും കഴുത്തിലും പേശികളിൽ മുഴ പോലെ വേദനാ പോയിന്റുകൾ?',{myo:4}],
+  ['e','തലവേദനയോടൊപ്പം?',{mech:1,spo:1}],
+  ['f','തണുപ്പിലും രാവിലെയും കൂടുന്നു; ഭാരം, മുറുക്കം?',{K:1,kav:2}],
+  ['g','ചൂട് പിടിച്ചാൽ / മസാജിൽ ആശ്വാസം; വരൾച്ച?',{V:2}]],
+ ex:[['x1','Spurling test +',{rad:4}],['x2','Restricted rotation, crepitus',{spo:3}],['x3','Trigger points in trapezius',{myo:3}],['x4','Dermatomal sensory loss / weak grip',{rad:3}]],
+ inv:[['x','X-ray cervical spine',1,'','c',[['Spondylosis / osteophytes',{spo:3}],['Loss of lordosis only',{mech:2}],['Normal',{}]]],
+  ['mr','MRI cervical spine',3,'rad','c',[['Disc / root compression',{rad:5}],['Normal',{rad:-2}]]]],
+ dx:{mech:['Mechanical neck pain (posture)','manyagraha','പേശി strain → വാതം; കഫാവരണം (മുറുക്കം).',{V:1}],
+  spo:['Cervical spondylosis','manyagraha','Degeneration → ധാതുക്ഷയജ വാതം.',{V:2}],
+  rad:['Cervical radiculopathy','manyagraha','Nerve root compression → വാതം (വിശ്വാചി).',{V:2}],
+  myo:['Myofascial pain','mamsavata','മാംസഗത വാതം.',{V:1}]},
+ pm:{}},
+
+{id:'urine',l:'മൂത്ര പ്രശ്നങ്ങൾ',re:/മൂത്ര|urin|UTI|prostat|BPH|മൂത്രച്ചൂട്|മൂത്രക്കല്ല്|kidney\s*stone|polyuria|incontin/i,
+ rf:[['മൂത്രത്തിൽ രക്തം (വേദനയില്ലാതെ), 50+','Malignancy — urology refer'],['പനി, വിറയൽ, നടുവിന്റെ വശത്ത് വേദന','Pyelonephritis — urgent'],['മൂത്രം തീരെ പോകുന്നില്ല','Acute retention — അടിയന്തരം']],
+ q:[['a','മൂത്രമൊഴിക്കുമ്പോൾ എരിച്ചിൽ, ഇടയ്ക്കിടെ പോകണം, കുറച്ച് മാത്രം?',{uti:5,P:2}],
+  ['b','(പുരുഷൻ, 50+) മൂത്രം തുടങ്ങാൻ താമസം, ധാര ദുർബലം, മുഴുവൻ പോയില്ലെന്ന തോന്നൽ, രാത്രി പലതവണ?',{bph:5,V:1}],
+  ['c','നടുവിന്റെ വശത്ത് നിന്ന് മുന്നോട്ട് ഇറങ്ങുന്ന കടുത്ത വേദന, തിരമാല പോലെ?',{stone:5,V:1}],
+  ['d','അമിത ദാഹവും കൂടുതൽ മൂത്രവും, ഭാരം കുറയൽ?',{dm:5}],
+  ['e','ചുമയ്ക്കുമ്പോഴും തുമ്മുമ്പോഴും മൂത്രം പോകുന്നു (സ്ത്രീ)?',{sui:5}],
+  ['f','പെട്ടെന്ന് പോകണം, പിടിച്ചുനിർത്താൻ പറ്റില്ല?',{oab:4}],
+  ['g','മൂത്രം മഞ്ഞ, കട്ടി, ദുർഗന്ധം; വെള്ളം കുറച്ച് കുടിക്കുന്നു?',{uti:1,stone:1,P:1}]],
+ ex:[['x1','Suprapubic tenderness',{uti:2}],['x2','Renal angle tenderness',{stone:2,uti:1}],['x3','Distended bladder',{bph:3}]],
+ inv:[['ur','Urine routine',1,'','c',[['Pus cells / nitrite +',{uti:4}],['RBC +',{stone:3}],['Sugar +',{dm:4}],['Normal',{uti:-2}]]],
+  ['rb','RBS / HbA1c',1,'dm','c',[['High',{dm:4}],['Normal',{dm:-2}]]],
+  ['us','USG KUB (+ PVR, prostate)',2,'stone bph','c',[['Calculus',{stone:5}],['Enlarged prostate / high PVR',{bph:5}],['Normal',{}]]],
+  ['ps','PSA (men 50+)',2,'bph','c',[['Raised',{bph:1}],['Normal',{}]]],
+  ['uc','Urine culture',2,'uti','c',[['Growth +',{uti:3}],['Sterile',{uti:-2}]]]],
+ dx:{uti:['Urinary tract infection','mutrakrichra','Infection, mucosal inflammation → ഉഷ്ണ, തീക്ഷ്ണ → പിത്തജ മൂത്രകൃച്ഛ്രം.',{P:2}],
+  bph:['Benign prostatic hyperplasia','vatashthila','Prostate വളർച്ച → കഫ-വാതം (സ്ഥിര ഗ്രന്ഥി) → വാതാഷ്ഠീല / മൂത്രാഘാതം.',{V:1,K:1}],
+  stone:['Urinary calculus','ashmari','Crystal deposition → കഫ (ഘന) + വാത (ശൂലം) → അശ്മരി.',{V:1,K:1}],
+  dm:['Diabetes (polyuria)','prameha','കഫ-മേദോ ദുഷ്ടി → പ്രമേഹം.',{K:1}],
+  sui:['Stress urinary incontinence','mutrakrichra','Pelvic floor ദൗർബല്യം → വാതം; Kegel exercise.',{V:1}],
+  oab:['Overactive bladder','mutrakrichra','വാതപ്രധാനം.',{V:1}]},
+ pm:{Diabetes:{uti:1,dm:2}}},
+
+{id:'mens',l:'ആർത്തവ പ്രശ്നങ്ങൾ / PCOS',sex:'f',re:/ആർത്തവ|menstru|period|PCOS|PCOD|മാസമുറ|വെള്ളപോക്ക്|white\s*discharge|menopaus|ആർത്തവവിരാമ|dysmenor|menorrh/i,
+ rf:[['ആർത്തവവിരാമത്തിന് ശേഷം രക്തസ്രാവം','Endometrial malignancy — gynaec refer'],['ഗർഭ സാധ്യത + വയറുവേദന + രക്തസ്രാവം','Ectopic — അടിയന്തരം'],['വളരെ കൂടുതൽ രക്തം (മണിക്കൂറിൽ പാഡ് നനയുന്നു), തലകറക്കം','Acute menorrhagia — urgent']],
+ q:[['a','ആർത്തവം 35 ദിവസത്തിലധികം വൈകുന്നു / ക്രമമില്ല; മുഖക്കുരു, അമിത രോമവളർച്ച, ഭാരം കൂടൽ?',{pcos:5,K:2}],
+  ['b','ആർത്തവ സമയത്ത് കടുത്ത വയറുവേദന?',{dys:5,V:2}],
+  ['c','7 ദിവസത്തിലധികം / വളരെ കൂടുതൽ രക്തം, കട്ടകൾ?',{hmb:5,P:1}],
+  ['d','വേദന കൂടിക്കൂടി വരുന്നു; ബന്ധപ്പെടുമ്പോൾ വേദന; ഗർഭധാരണം വൈകുന്നു?',{endo:4}],
+  ['e','45+ ; ചൂട് പൊങ്ങൽ, വിയർപ്പ്, ഉറക്കക്കുറവ്, മൂഡ് മാറ്റം?',{meno:5,V:1}],
+  ['f','വെള്ളപോക്ക് — ചൊറിച്ചിൽ / ദുർഗന്ധം / നിറം?',{wd:5,K:1}],
+  ['g','ആർത്തവത്തിന് മുമ്പ് ദേഷ്യം, മാറിടവേദന, വയർ വീർപ്പ്?',{pms:4}],
+  ['h','ക്ഷീണം, വിളർച്ച, കിതപ്പ്?',{hmb:1}],
+  ['i','എരിച്ചിൽ, ചൂട്, ചുവന്ന രക്തം കൂടുതൽ?',{P:2}],
+  ['j','കുറഞ്ഞ, ഇരുണ്ട, കട്ടയുള്ള രക്തം; വേദന; വരൾച്ച?',{V:2}]],
+ ex:[['x1','Acne / hirsutism / acanthosis',{pcos:3}],['x2','Pallor',{hmb:2}],['x3','BMI > 25',{pcos:1}],['x4','Pelvic tenderness / mass (on referral)',{endo:2}]],
+ inv:[['cb','CBC (Hb)',1,'hmb','n',[['<',11,{hmb:2},'Low Hb'],['>=',11,{},'Normal']]],
+  ['ts','TSH',1,'','n',[['>',4.5,{hmb:1,pcos:1},'High'],['<=',4.5,{},'Normal']]],
+  ['us','USG pelvis',2,'','c',[['Polycystic ovaries',{pcos:4}],['Fibroid / adenomyosis',{hmb:3,dys:1}],['Endometrioma',{endo:5}],['Normal',{}]]],
+  ['hm','LH / FSH / testosterone / prolactin',2,'pcos meno','c',[['LH:FSH high / androgen high',{pcos:3}],['FSH high',{meno:4}],['Normal',{}]]],
+  ['hv','High vaginal swab',2,'wd','c',[['Infection',{wd:3}],['Normal',{}]]]],
+ dx:{pcos:['PCOS','pcos','Insulin resistance, anovulation → കഫ-മേദോ ആവരണം (ആർതവവഹ സ്രോതോരോധം) → ആർതവക്ഷയം.',{K:2,ama:1}],
+  dys:['Primary dysmenorrhoea','kashtartava','Prostaglandin, uterine spasm → അപാന വാത വൈഗുണ്യം → ഉദാവർത്തിനി / കഷ്ടാർതവം.',{V:2}],
+  hmb:['Heavy menstrual bleeding (fibroid / hormonal)','asrigdara','പിത്ത-രക്ത വൃദ്ധി → അസൃഗ്ദരം.',{P:2}],
+  endo:['Endometriosis','kashtartava','Ectopic endometrium → വാത-കഫം; gynaec opinion.',{V:1,K:1}],
+  meno:['Perimenopause / menopause','rajonivritti','ധാതുക്ഷയം, വാതവൃദ്ധി.',{V:2}],
+  wd:['Vaginal discharge (infection)','shwetapradara','കഫജ ശ്വേതപ്രദരം.',{K:2}],
+  pms:['Premenstrual syndrome','kashtartava','വാത-പിത്തം.',{V:1,P:1}]},
+ pm:{Obesity:{pcos:2},Thyroid:{hmb:1,pcos:1},Diabetes:{wd:1,pcos:1}}},
+
+{id:'hair',l:'മുടികൊഴിച്ചിൽ / താരൻ',re:/മുടി|hair|താരൻ|dandruff|alopec|കഷണ്ടി|ഖാലിത്യ/i,
+ rf:[['വട്ടത്തിൽ മുടി പോയി, ചർമ്മം ചുവന്ന് പഴുപ്പ്','Fungal kerion — treat urgently'],['പുരികവും ശരീരരോമവും ഒപ്പം പോകുന്നു','Systemic / autoimmune — investigate']],
+ q:[['a','ചീകുമ്പോൾ ധാരാളം മുടി, തല മുഴുവൻ കനം കുറയൽ; 2–3 മാസം മുമ്പ് പനി / പ്രസവം / ഭാരം കുറയൽ / ടെൻഷൻ?',{te:5,V:1}],
+  ['b','(പുരുഷൻ) മുൻവശവും മുകൾഭാഗവും കയറൽ; കുടുംബത്തിലും ഉണ്ട്?',{aga:5}],
+  ['c','(സ്ത്രീ) നടുവരിയിൽ വീതി കൂടുന്നു; ക്രമമില്ലാത്ത ആർത്തവം?',{aga:3,pcos:3}],
+  ['d','വട്ടത്തിൽ മിനുസമുള്ള കഷണ്ടി ഭാഗങ്ങൾ?',{aa:5}],
+  ['e','താരൻ, ചൊറിച്ചിൽ, എണ്ണമയമുള്ള ശൽക്കം?',{sd:5,K:1}],
+  ['f','ക്ഷീണം, വിളർച്ച, നഖം പൊട്ടൽ; സസ്യാഹാരി?',{def:4}],
+  ['g','തണുപ്പ് സഹിക്കില്ല, ഭാരം കൂടൽ, വരണ്ട ചർമ്മം?',{thy:4}],
+  ['h','അകാല നര, തലയിൽ ചൂട് / എരിച്ചിൽ, ദേഷ്യം?',{P:2}],
+  ['i','വരണ്ട, പൊട്ടുന്ന മുടി; രൂക്ഷത?',{V:2}]],
+ ex:[['x1','Diffuse thinning, positive pull test',{te:3}],['x2','Patterned recession / vertex thinning',{aga:3}],['x3','Smooth patches, exclamation hairs',{aa:4}],['x4','Greasy yellow scales',{sd:3}]],
+ inv:[['cb','CBC + ferritin',1,'te def','c',[['Low Hb / ferritin',{def:5}],['Normal',{def:-2}]]],
+  ['ts','TSH',1,'','n',[['>',4.5,{thy:5},'High'],['<=',4.5,{thy:-2},'Normal']]],
+  ['vd','Vitamin D / B12',2,'def te','c',[['Low',{def:3}],['Normal',{}]]],
+  ['hm','Hormones (testosterone, LH/FSH) — women',2,'pcos','c',[['Abnormal',{pcos:4}],['Normal',{pcos:-2}]]]],
+ dx:{te:['Telogen effluvium','khalitya','Stress / illness → കൂട്ടമായി telogen → പിത്ത-വാതം, ധാതുക്ഷയം.',{P:1,V:1}],
+  aga:['Androgenetic alopecia','khalitya','DHT sensitivity, follicle miniaturisation → പിത്തം (ഭ്രാജക) + വാതം → ഖാലിത്യം.',{P:2}],
+  aa:['Alopecia areata','khalitya','Autoimmune → ഇന്ദ്രലുപ്തം (പിത്ത-വാതം, കഫ-രക്ത രോധം).',{P:1,K:1}],
+  sd:['Seborrhoeic dermatitis (dandruff)','khalitya','കഫ-വാതജ ദാരുണകം.',{K:1,V:1}],
+  def:['Nutritional (iron / Vit D / B12)','pandu','ധാതുക്ഷയം.',{V:1}],
+  thy:['Thyroid-related hair loss','galaganda','കഫ-മേദോവൃതം.',{K:1}],
+  pcos:['PCOS-related hair loss','pcos','കഫ-മേദോ ആവരണം.',{K:1}]},
+ pm:{Thyroid:{thy:3}}},
+
+{id:'sleep',l:'ഉറക്കക്കുറവ് / ഉത്കണ്ഠ / വിഷാദം',re:/ഉറക്ക|sleep|insomn|anxiety|ഉത്കണ്ഠ|ടെൻഷൻ|depress|വിഷാദ|stress|മനോവിഷമ|panic/i,
+ rf:[['മരണചിന്ത / സ്വയം ഉപദ്രവിക്കാനുള്ള ചിന്ത','ഉടൻ സഹായം — psychiatrist / counsellor-ലേക്ക് refer; ഒറ്റയ്ക്കാക്കരുത്'],['യാഥാർത്ഥ്യമല്ലാത്ത കാര്യങ്ങൾ കേൾക്കൽ / കാണൽ, അമിത ഉത്സാഹം, ഉറങ്ങാതെ ദിവസങ്ങൾ','Psychosis / mania — refer']],
+ q:[['a','ഉറങ്ങാൻ 30 മിനിറ്റിലധികം എടുക്കുന്നു / രാത്രി ഉണർന്നാൽ പിന്നെ ഉറങ്ങില്ല — 3 മാസത്തിലധികം?',{ins:5,V:2}],
+  ['b','2 ആഴ്ചയിലധികം മനസ്സ് മടുപ്പ്, ഒന്നിലും താല്പര്യമില്ല?',{dep:5}],
+  ['c','എപ്പോഴും വേവലാതി, നെഞ്ചിടിപ്പ്, പേടി, വിറയൽ?',{anx:5,V:1}],
+  ['d','ഉറക്കെ കൂർക്കംവലി, ഉറക്കത്തിൽ ശ്വാസം നിൽക്കൽ, പകൽ ഉറക്കം (ഭാരം കൂടുതൽ)?',{osa:5,K:2}],
+  ['e','രാത്രി കാലിൽ അസ്വസ്ഥത, അനക്കാതിരിക്കാൻ പറ്റാത്തത്?',{rls:5}],
+  ['f','ചായ / കാപ്പി വൈകുന്നേരം, രാത്രി വൈകി ഫോൺ, ക്രമമില്ലാത്ത ഉറക്കസമയം?',{ins:2}],
+  ['g','വേദന / രാത്രി മൂത്രശങ്ക / ചുമ കാരണം ഉണരുന്നു?',{sec:4}],
+  ['h','മനസ്സ് ഓടിക്കൊണ്ടിരിക്കും, ചിന്ത, വരൾച്ച, മലബന്ധം?',{V:2}],
+  ['i','ദേഷ്യം, ചൂട്, വിയർപ്പ്, പുലർച്ചെ 2–3-ന് ഉണരൽ?',{P:2}],
+  ['j','അമിത ഉറക്കം, മന്ദത, ഭാരം?',{K:2}]],
+ ex:[['x1','Tremor, tachycardia',{anx:2}],['x2','Neck > 40 cm, BMI > 30',{osa:3}],['x3','Flat affect, psychomotor slowing',{dep:3}]],
+ inv:[['ts','TSH',1,'anx dep','c',[['Abnormal',{anx:1,dep:1}],['Normal',{}]]],
+  ['cb','CBC + ferritin',1,'rls','c',[['Low ferritin',{rls:3}],['Normal',{}]]],
+  ['sc','PHQ-9 / GAD-7 score',1,'dep anx','c',[['PHQ-9 ≥ 10',{dep:4}],['GAD-7 ≥ 10',{anx:4}],['Low',{dep:-2,anx:-2}]]],
+  ['ps','Sleep study',3,'osa','c',[['OSA',{osa:5}],['Normal',{osa:-3}]]]],
+ dx:{ins:['Primary insomnia','anidra','Hyperarousal → വാതവൃദ്ധി (ചല, രൂക്ഷ) + കഫക്ഷയം → അനിദ്ര.',{V:2}],
+  dep:['Depression','chittodvega','മനോവഹ സ്രോതോ ദുഷ്ടി — കഫ-തമസ് (മന്ദത) / വാതം.',{K:1,V:1}],
+  anx:['Anxiety disorder','chittodvega','വാത-രജസ് വൃദ്ധി → ചിത്തോദ്വേഗം.',{V:2}],
+  osa:['Obstructive sleep apnoea','sthaulya','കഫ-മേദോ വൃദ്ധി → നിദ്രാധിക്യം; ഭാരം കുറയ്ക്കൽ പ്രധാനം.',{K:2}],
+  rls:['Restless legs syndrome','anidra','Iron കുറവ് → വാതം.',{V:1}],
+  sec:['Secondary insomnia (pain / nocturia)','anidra','മൂലരോഗം ചികിത്സിക്കുക.',{V:1}]},
+ pm:{Obesity:{osa:2}}},
+
+{id:'meta',l:'പൊണ്ണത്തടി / Fatty liver / കൊളസ്ട്രോൾ',re:/തടി|obes|weight\s*gain|ഭാരം\s*കൂട|fatty\s*liver|കൊളസ്ട്ര|cholest|lipid|metabolic|BMI/i,
+ rf:[['നെഞ്ചുവേദന / അദ്ധ്വാനത്തിൽ കിതപ്പ്','Cardiac — ECG'],['മഞ്ഞനിറം, വയർ വീർക്കൽ','Advanced liver disease — refer']],
+ q:[['a','BMI 25-ന് മുകളിൽ / അരവണ്ണം (പുരുഷൻ 90, സ്ത്രീ 80 cm) കൂടുതൽ?',{ob:5,K:2}],
+  ['b','Scan-ൽ fatty liver എന്ന് പറഞ്ഞിട്ടുണ്ട്?',{nafld:5}],
+  ['c','കൊളസ്ട്രോൾ കൂടുതലാണെന്ന് പറഞ്ഞിട്ടുണ്ട് / മരുന്ന് കഴിക്കുന്നു?',{dl:5}],
+  ['d','തണുപ്പ് സഹിക്കില്ല, മലബന്ധം, ക്ഷീണം?',{thy:4}],
+  ['e','(സ്ത്രീ) ക്രമമില്ലാത്ത ആർത്തവം, മുഖക്കുരു, രോമവളർച്ച?',{pcos:4}],
+  ['f','കഴുത്തിന്റെ പിൻഭാഗം / കക്ഷം കറുത്ത് കട്ടിയായി (acanthosis)?',{ir:5}],
+  ['g','വ്യായാമമില്ല; രാത്രി വൈകി ഭക്ഷണം, പകലുറക്കം?',{ob:2,K:1}],
+  ['h','ഭക്ഷണശേഷം മന്ദത, ഭാരം, അമിത വിശപ്പ് / ദാഹം?',{K:1,ama:1}],
+  ['i','മദ്യപാനം?',{nafld:1}]],
+ ex:[['x1','BMI ≥ 30',{ob:3}],['x2','Waist ≥ 90 / 80 cm',{ir:2,ob:1}],['x3','Acanthosis nigricans',{ir:3}],['x4','Hepatomegaly',{nafld:2}]],
+ inv:[['fb','FBS / HbA1c',1,'','c',[['Prediabetes / diabetes range',{ir:4}],['Normal',{}]]],
+  ['lp','Lipid profile',1,'','c',[['High LDL / TG',{dl:5}],['Normal',{dl:-3}]]],
+  ['lf','LFT (SGPT)',1,'nafld','c',[['Raised',{nafld:3}],['Normal',{}]]],
+  ['ts','TSH',1,'thy','n',[['>',4.5,{thy:5},'High'],['<=',4.5,{thy:-2},'Normal']]],
+  ['us','USG abdomen',2,'nafld','c',[['Fatty liver',{nafld:5}],['Normal',{nafld:-3}]]]],
+ dx:{ob:['Obesity','sthaulya','Energy surplus, adiposity → ഗുരു, സ്നിഗ്ധ, മന്ദ → കഫ-മേദോ വൃദ്ധി + മേദോവൃത വാതം → സ്ഥൗല്യം.',{K:2}],
+  ir:['Insulin resistance / metabolic syndrome','prameha','കഫ-മേദോ ദുഷ്ടി → പ്രമേഹ പൂർവരൂപം.',{K:2,ama:1}],
+  nafld:['Fatty liver (NAFLD)','kamala','യകൃത്തിൽ മേദസ് → കഫ-മേദോ + പിത്ത ദുഷ്ടി.',{K:1,P:1}],
+  dl:['Dyslipidaemia','sthaulya','മേദോ ദുഷ്ടി (ആമ-മേദസ്).',{K:1,ama:1}],
+  thy:['Hypothyroidism','galaganda','കഫ-മേദോവൃതം.',{K:2}],
+  pcos:['PCOS','pcos','കഫ-മേദോ ആവരണം.',{K:2}]},
+ pm:{Diabetes:{ir:3},Cholesterol:{dl:3},Thyroid:{thy:3},Obesity:{ob:3}}},
+
+{id:'thyroid',l:'Thyroid ലക്ഷണങ്ങൾ',re:/thyro|തൈറോ|goit|ഗോയിറ്റർ|കഴുത്തിൽ\s*മുഴ|TSH/i,
+ rf:[['കഴുത്തിലെ മുഴ വേഗം വലുതാകുന്നു, ശബ്ദം മാറുന്നു, ഇറക്കാൻ ബുദ്ധിമുട്ട്','Thyroid malignancy — FNAC / refer'],['കടുത്ത നെഞ്ചിടിപ്പ്, പനി, ആശയക്കുഴപ്പം','Thyroid storm — അടിയന്തരം']],
+ q:[['a','ക്ഷീണം, തണുപ്പ് സഹിക്കില്ല, ഭാരം കൂടൽ, മലബന്ധം, വരണ്ട ചർമ്മം?',{hypo:5,K:2}],
+  ['b','നെഞ്ചിടിപ്പ്, ചൂട് സഹിക്കില്ല, ഭാരം കുറയൽ, വിറയൽ, അമിത വിശപ്പ്?',{hyper:5,P:2}],
+  ['c','കഴുത്തിന്റെ മുൻവശത്ത് മുഴ / വീക്കം?',{goit:5}],
+  ['d','ഇപ്പോൾ thyroxine കഴിക്കുന്നു — ലക്ഷണങ്ങൾ ഇപ്പോഴും ഉണ്ട്?',{hypo:2,und:3}],
+  ['e','പ്രസവശേഷം ഒരു വർഷത്തിനകം തുടങ്ങി?',{pp:4}],
+  ['f','ശബ്ദം പരുക്കൻ, മുഖം വീർക്കൽ, മുടികൊഴിച്ചിൽ?',{hypo:2,K:1}],
+  ['g','ഉത്കണ്ഠ, ഉറക്കക്കുറവ്, അയഞ്ഞ മലം?',{hyper:2,V:1}]],
+ ex:[['x1','Goitre (diffuse / nodular)',{goit:4}],['x2','Bradycardia, dry skin, delayed reflexes',{hypo:3}],['x3','Tachycardia, tremor, eye signs',{hyper:4}]],
+ inv:[['ts','TSH',1,'','n',[['>',4.5,{hypo:5,und:1},'High (hypo)'],['<',0.4,{hyper:5},'Low (hyper)'],['>=',0.4,{hypo:-2,hyper:-2},'Normal']]],
+  ['t4','Free T4',1,'hypo hyper','c',[['Low',{hypo:2}],['High',{hyper:3}],['Normal',{}]]],
+  ['ab','Anti-TPO',2,'hypo pp','c',[['Positive',{hypo:2}],['Negative',{}]]],
+  ['us','USG thyroid',2,'goit','c',[['Nodule',{goit:3}],['Diffuse',{goit:2}],['Normal',{goit:-2}]]]],
+ dx:{hypo:['Hypothyroidism','galaganda','Metabolism മന്ദം → ഗുരു, ശീത, മന്ദ → കഫ-മേദോവൃതം; ധാത്വഗ്നിമാന്ദ്യം.',{K:2}],
+  hyper:['Hyperthyroidism','daurbalya','Metabolism തീവ്രം → ഉഷ്ണ, തീക്ഷ്ണ → പിത്ത-വാതം; ധാതുക്ഷയം. Endocrinology refer.',{P:2,V:1}],
+  goit:['Goitre / thyroid nodule','galaganda','കഫ-മേദോജ ഗളഗണ്ഡം; FNAC ആവശ്യമെങ്കിൽ.',{K:2}],
+  und:['Under-treated hypothyroidism','galaganda','Thyroxine dose physician-നോട് review.',{K:1}],
+  pp:['Postpartum thyroiditis','galaganda','പ്രസവാനന്തര ധാതുക്ഷയം + കഫം.',{K:1,V:1}]},
+ pm:{Thyroid:{hypo:2,und:2}}},
+
+{id:'cardio',l:'നെഞ്ചിടിപ്പ് / കിതപ്പ് / നെഞ്ചുവേദന',re:/നെഞ്ചിടിപ്പ്|palpitat|നെഞ്ചുവേദന|chest\s*pain|chest|കിതപ്പ്|breathless|dyspn|ശ്വാസതടസ്സം/i,
+ rf:[['ഇപ്പോൾ നെഞ്ചുവേദന — അമർത്തുന്ന, കൈയിലേക്കും താടിയിലേക്കും, വിയർപ്പോടെ','Heart attack — ഉടൻ ആശുപത്രി'],['ബോധം പോകൽ / വിശ്രമത്തിലും ശ്വാസംമുട്ട്','Arrhythmia / heart failure — അടിയന്തരം'],['പെട്ടെന്ന് ശ്വാസംമുട്ട് + നെഞ്ചുവേദന + കാലിൽ നീര് (ഒരു വശം)','Pulmonary embolism — അടിയന്തരം']],
+ q:[['a','നടക്കുമ്പോഴും പടി കയറുമ്പോഴും നെഞ്ചിൽ ഭാരം / വേദന, വിശ്രമിച്ചാൽ മാറും?',{ang:6}],
+  ['b','കിടക്കുമ്പോൾ ശ്വാസംമുട്ട്, രാത്രി ഉണർന്ന് ഇരിക്കേണ്ടി വരുന്നു, കാലിൽ നീര്?',{hf:5,K:1}],
+  ['c','പെട്ടെന്ന് തുടങ്ങി പെട്ടെന്ന് നിൽക്കുന്ന വേഗത്തിലുള്ള നെഞ്ചിടിപ്പ്?',{arr:5,V:1}],
+  ['d','ക്ഷീണം, വിളർച്ച, തലകറക്കം?',{ana:4}],
+  ['e','ടെൻഷനിൽ വരുന്ന നെഞ്ചിടിപ്പ്, കൈ തരിപ്പ്, ശ്വാസം കിട്ടാത്ത തോന്നൽ?',{anx:5,V:1}],
+  ['f','ഭക്ഷണശേഷം / കിടക്കുമ്പോൾ നെഞ്ചെരിച്ചിൽ, പുളിച്ചുതികട്ടൽ?',{gerd:5,P:1}],
+  ['g','അമർത്തുമ്പോഴും തിരിയുമ്പോഴും വേദന കൂടുന്ന നെഞ്ചിൻകൂട് ഭാഗം?',{msk:5}],
+  ['h','ചൂട് സഹിക്കില്ല, ഭാരം കുറയൽ, വിറയൽ?',{thy:4}],
+  ['i','പുകവലി / DM / BP / കൊളസ്ട്രോൾ / കുടുംബത്തിൽ ഹൃദ്രോഗം?',{ang:2,hf:1}]],
+ ex:[['x1','Irregular pulse / HR > 100',{arr:3}],['x2','Raised JVP, basal crepts, oedema',{hf:4}],['x3','Chest wall tenderness',{msk:3}],['x4','Pallor',{ana:3}]],
+ inv:[['ec','ECG',1,'','c',[['Ischaemic changes',{ang:5}],['Arrhythmia',{arr:5}],['Normal',{msk:1,anx:1}]]],
+  ['cb','CBC (Hb)',1,'ana','n',[['<',10,{ana:4},'Low'],['>=',10,{ana:-2},'Normal']]],
+  ['ts','TSH',1,'arr thy','n',[['<',0.4,{thy:5},'Low (hyper)'],['>=',0.4,{thy:-2},'Normal']]],
+  ['eh','ECHO',2,'hf ang','c',[['Low EF / wall motion abnormality',{hf:4,ang:2}],['Normal',{hf:-3}]]],
+  ['tm','TMT / Holter',2,'ang arr','c',[['Positive',{ang:3,arr:3}],['Negative',{ang:-3,arr:-2}]]]],
+ dx:{ang:['Angina / coronary artery disease','shotha','Refer — cardiology നിർബന്ധം. (ഹൃദ്രോഗം: വാത-കഫ, സ്രോതോരോധം.) ആയുർവേദം അനുബന്ധമായി മാത്രം.',{}],
+  hf:['Heart failure','shotha','Refer — cardiology.',{}],
+  arr:['Arrhythmia','chittodvega','Refer — ECG / cardiology. (ഹൃദ്ദ്രവം — വാതം.)',{V:1}],
+  ana:['Anaemia','pandu','രക്തക്ഷയം → പാണ്ഡു.',{V:1,P:1}],
+  anx:['Anxiety / panic','chittodvega','വാത-രജസ് → ചിത്തോദ്വേഗം.',{V:2}],
+  gerd:['Reflux (non-cardiac chest pain)','amlapitta','ECG normal ആണെന്ന് ഉറപ്പാക്കിയ ശേഷം മാത്രം — പിത്തം.',{P:2}],
+  msk:['Musculoskeletal chest wall pain','mamsavata','മാംസഗത വാതം.',{V:1}],
+  thy:['Hyperthyroidism','daurbalya','Endocrinology refer; പിത്ത-വാതം.',{P:1,V:1}]},
+ pm:{Diabetes:{ang:2},BP:{ang:1,hf:1},Cholesterol:{ang:1},'Heart disease':{ang:3,hf:2}}},
+
+{id:'legv',l:'വെരിക്കോസ് വെയിൻ / കാലുവേദന',re:/വെരിക്കോസ്|varicos|ഞരമ്പ്\s*തടി|calf\s*pain|leg\s*pain|കാലുവേദന|കാൽകഴപ്പ്|കാലിൽ\s*കറുപ്പ്|venous\s*ulcer|claudic|muscle\s*cramp|കോച്ചിപ്പിടുത്ത/i,
+ rf:[['ഒരു കാലിൽ പെട്ടെന്ന് വേദന, ചൂട്, വീക്കം','DVT — അടിയന്തര Doppler'],['കാൽ തണുത്ത്, വിളറി, പൾസ് ഇല്ല, കടുത്ത വേദന','Acute limb ischaemia — അടിയന്തരം'],['ഉണങ്ങാത്ത വ്രണം / കറുത്ത വിരൽ','Gangrene — refer']],
+ q:[['a','കാലിൽ ഞരമ്പ് തടിച്ച് പിണഞ്ഞ് കാണുന്നു; ദീർഘനേരം നിന്നാൽ കഴപ്പും ഭാരവും?',{vv:5,V:1,K:1}],
+  ['b','കണങ്കാലിന് ചുറ്റും കറുപ്പ്, ചൊറിച്ചിൽ, വ്രണം?',{cvi:5}],
+  ['c','കുറച്ച് ദൂരം നടക്കുമ്പോൾ കാൽവണ്ണയിൽ വേദന, നിന്നാൽ മാറും (പുകവലി / DM)?',{pad:6}],
+  ['d','രാത്രി കാൽവണ്ണ കോച്ചിപ്പിടിക്കൽ?',{cr:5,V:1}],
+  ['e','നടുവേദനയോടൊപ്പം കാലിലേക്ക് ഇറങ്ങുന്ന വേദന?',{rad:5}],
+  ['f','പാദത്തിൽ തരിപ്പ് / എരിച്ചിൽ?',{neu:4}],
+  ['g','Statin / diuretic മരുന്ന്; അമിത വിയർപ്പ് / വെള്ളം കുറവ്?',{cr:2}],
+  ['h','എരിച്ചിൽ, ചുവപ്പ്, ചൂട്?',{P:2}],
+  ['i','ഭാരം, നീര്, തണുപ്പ്?',{K:2}]],
+ ex:[['x1','Visible tortuous varicosities',{vv:4}],['x2','Pigmentation / lipodermatosclerosis / ulcer',{cvi:4}],['x3','Weak / absent foot pulses',{pad:5}],['x4','SLR +',{rad:3}],['x5','Sensory loss (glove-stocking)',{neu:3}]],
+ inv:[['ca','Serum calcium / Mg / K',1,'cr','c',[['Low',{cr:4}],['Normal',{}]]],
+  ['ab','Ankle-brachial index',1,'pad','n',[['<',0.9,{pad:5},'Low (PAD)'],['>=',0.9,{pad:-3},'Normal']]],
+  ['fb','FBS / HbA1c',1,'pad neu','c',[['High',{pad:1,neu:2}],['Normal',{}]]],
+  ['dp','Venous / arterial Doppler',3,'vv cvi pad','c',[['Venous reflux',{vv:3,cvi:3}],['Arterial stenosis',{pad:5}],['Normal',{}]]]],
+ dx:{vv:['Varicose veins','shotha','Valve incompetence, venous stasis → വാതം (സിരാ ശിഥിലത) + കഫ (ഭാരം) → സിരാഗ്രന്ഥി / ശോഥം.',{V:1,K:1}],
+  cvi:['Chronic venous insufficiency (skin changes)','vicharchika','Stasis dermatitis → രക്ത-പിത്ത-കഫ ദുഷ്ടി.',{P:1,K:1}],
+  pad:['Peripheral arterial disease','vatarakta','Refer — vascular surgeon. (സ്രോതോരോധം, വാതരക്ത.)',{V:1}],
+  cr:['Nocturnal muscle cramps','mamsavata','ഖല്ലി — വാതം, ധാതുക്ഷയം.',{V:2}],
+  rad:['Lumbar radiculopathy','gridhrasi','വാതം.',{V:2}],
+  neu:['Peripheral neuropathy','prameha','വാത-പിത്തം.',{V:1,P:1}]},
+ pm:{Diabetes:{pad:2,neu:2},Obesity:{vv:1}}}
+
 ];
 const MPI={};MP.forEach(m=>MPI[m.id]=m);
 
