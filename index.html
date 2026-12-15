@@ -65,6 +65,7 @@ table.tr{border-collapse:collapse;font-size:12.5px;margin-top:8px}table.tr td,ta
 .ddx{border-bottom:1px solid #eee;padding:4px 0 6px}.kf{font-size:12px;color:#345;margin:2px 4px}.evp{font-size:11.5px;color:#1e5c3a;margin:1px 4px}.evn{font-size:11.5px;color:#8a3b2b;margin:1px 4px}
 table.mict{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}table.mict th,table.mict td{border:1px solid #d6e6d6;padding:4px 5px;text-align:left;vertical-align:top}table.mict th{background:#e5f4e4}
 .aylock{background:#f6f6f2;border:1px dashed #bbb;border-radius:10px;padding:12px;font-size:13px;color:#555;line-height:1.6}
+.mpprev{background:#fff8e6;border:1px solid #ecd9a6;border-radius:10px;padding:8px 10px;font-size:13px;margin:4px 0 8px;line-height:1.5}.mpcont{background:#eef4ff;border-radius:10px;padding:8px 10px;font-size:13px;margin:4px 0}
 .mpm{border:1px solid #dfe6dc;border-radius:12px;padding:8px 10px;margin:8px 0;background:#fbfdfb}.mph{display:flex;justify-content:space-between;align-items:center;font-size:14.5px;margin-bottom:4px}
 .mprf summary,.mpsub summary{font-size:12.5px;color:#555;cursor:pointer;margin:6px 0 4px}.mpc{border:1px solid #ccc;background:#fff;border-radius:14px;padding:5px 10px;margin:3px 3px 0 0;font-size:12.5px;text-align:left}.mpc.on{background:var(--g7);color:#fff;border-color:var(--g7)}.mpc.on.r{background:#c62828;border-color:#c62828}.mpc.sm{padding:3px 8px;font-size:12px}
 .mpans{display:flex;flex-direction:column;gap:2px;margin:4px 0}.mpa{border:0;background:none;text-align:left;font-size:12.5px;color:#456;padding:2px 0}
@@ -365,7 +366,7 @@ const S={
   ['X','＋ Obstetric history (G P L A)'],['og','n','G (Gravida)'],['op','n','P (Para)'],['ol','n','L (Living)'],['oa','n','A (Abortion)'],['deliv','multi','Delivery',['Normal','LSCS']],['obnote','text','Notes'],['/X'],['/F'],
   ['h','Other notes'],['other','area','മറ്റു വിവരങ്ങൾ'],['sh','sh','ശാസ്ത്രീയ നിദാനം'],
   ...DQ,...NADI,...TAIL],
- review:[...MODE,['h','Review'],['gl','chips','മൊത്തത്തിൽ',['👍 കുറവുണ്ട്','➖ മാറ്റമില്ല','👎 കൂടി']],['adh','chips','മരുന്ന് കഴിച്ചത്',['കൃത്യമായി','ഇടയ്ക്ക് മുടങ്ങി','നിർത്തി']],['ae','multi','പാർശ്വഫലം',['ഇല്ല','വയറിളക്കം','അസിഡിറ്റി / എരിച്ചിൽ','ഓക്കാനം','ചൊറിച്ചിൽ / തിണർപ്പ്','മറ്റുള്ളവ']],['review','area','Progress / ഇപ്പോഴത്തെ അവസ്ഥ'],['appetite','chips','Appetite',O.appetite],['bowel','chips','Bowel',O.bowel],['mict','multi','Micturition',O.mict],['sleep','chips','Sleep',O.sleep],...VITALS,['sh','sh','ശാസ്ത്രീയ നിദാനം'],...DQ,...NADI,...TAIL]
+ review:[...MODE,['h','Review'],['gl','chips','മൊത്തത്തിൽ',['👍 കുറവുണ്ട്','➖ മാറ്റമില്ല','👎 കൂടി']],['adh','chips','മരുന്ന് കഴിച്ചത്',['കൃത്യമായി','ഇടയ്ക്ക് മുടങ്ങി','നിർത്തി']],['ae','multi','പാർശ്വഫലം',['ഇല്ല','വയറിളക്കം','അസിഡിറ്റി / എരിച്ചിൽ','ഓക്കാനം','ചൊറിച്ചിൽ / തിണർപ്പ്','മറ്റുള്ളവ']],['review','area','Progress / ഇപ്പോഴത്തെ അവസ്ഥ'],['ncc','area','പുതിയ പരാതികൾ (ഉണ്ടെങ്കിൽ)'],['appetite','chips','Appetite',O.appetite],['bowel','chips','Bowel',O.bowel],['mict','multi','Micturition',O.mict],['sleep','chips','Sleep',O.sleep],...VITALS,['sh','sh','ശാസ്ത്രീയ നിദാനം'],...DQ,...NADI,...TAIL]
 };
 const MARK=new Set(['h','F','/F','N','/N','O','/O','X','/X']);
 for(const k of ['first','review'])S[k]=S[k].map(x=>MARK.has(x[0])?['_'+x[0],x[0],x[1]]:x);
@@ -536,7 +537,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.vbar [data-vm]'
 
 /* ---------- form rendering ---------- */
 const SMALL={n:1,s:1,p:1,d:1};
-const QUICK=new Set(['gl','adh','ae','pain','sh','inv','date','mode','consent','cc','review','bp','pr','wt','rbs','fbs','ie_q','ie_i','ie_m','ie_r','ie_rh','ie_v','ie_t','se_ip','se_i','se_mp','se_m','se_rp','se_r','pk_i','pk_m','pk_r','prakriti','sd_v','sd_p','sd_k','dhatu','nnote','dx','meds','advice','fee','paid','next']);
+const QUICK=new Set(['ncc','gl','adh','ae','pain','sh','inv','date','mode','consent','cc','review','bp','pr','wt','rbs','fbs','ie_q','ie_i','ie_m','ie_r','ie_rh','ie_v','ie_t','se_ip','se_i','se_mp','se_m','se_rp','se_r','pk_i','pk_m','pk_r','prakriti','sd_v','sd_p','sd_k','dhatu','nnote','dx','meds','advice','fee','paid','next']);
 const QMARK=new Set(['h','F','/F','N','/N','O','/O','X','/X']);
 function fields(sch,v,fem){const onl=v.mode==='Online';let h='',g=false;
  const hq=sch.map((f,i)=>{if(f[1]!=='h')return 0;for(let j=i+1;j<sch.length&&sch[j][1]!=='h';j++)if(QUICK.has(sch[j][0]))return 1;return 0});
@@ -788,7 +789,7 @@ const RXREGOF=(()=>{const m={},ad=(n,r)=>{const c=rxCore(n);(m[c]=m[c]||new Set(
  SYM.forEach(S_=>{if(S_[3]>=0)rxSplit(S_[4]).forEach(x=>ad(x.n,S_[3]))});RXO.forEach(o=>o[2].forEach(r=>ad(o[0],r)));RXCAT.forEach(x=>x.r.forEach(r=>ad(x.n,r)));return m})();
 const PREGW=/GULGULU|GUGGULU|BHASMA|KSHARAM|SINDHOORAM|LOHAM|KANKAYANA|RAJAPRAVARTHINI|AROGYAVARDHINI|AVIPATHI|ERANDA|ABHAYARISHTAM|KUMARYASAVAM|KANCHANARA|CHITRAKASAVAM|SANKHA VATI|GANDHARVAHASTADI|VETTUMARAN/;
 function rxNeg(t,i,len){const a=t.slice(Math.max(0,i-12),i),b=t.slice(i+len,i+len+14);return /\b(no|nil|denies|without|not)\s*$/i.test(a)||/^\s*(ഇല്ല|ഒന്നുമില്ല|absent|nil)/i.test(b)}
-function rxSymText(){return ['cc','hpi','review','dx','other','vnote'].map(k=>{const e=app.querySelector(`[data-f=${k}]`);return e?e.value:''}).join(' \n ')}
+function rxSymText(){return ['cc','ncc','hpi','review','dx','other','vnote'].map(k=>{const e=app.querySelector(`[data-f=${k}]`);return e?e.value:''}).join(' \n ')}
 function rxSymDetect(){const t=rxSymText(),out=[];
  SYM.forEach(s=>{const re=new RegExp(s[2].source,'gi');let m,hit=false;while((m=re.exec(t))){if(!rxNeg(t,m.index,m[0].length)){hit=true;break}}if(hit)out.push(s[0])});
  if(out.some(k=>['jnt','bck','gout','head'].includes(k)))return out.filter(k=>k!=='pain');return out}
@@ -941,7 +942,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('.chips button');if(b&&/^(sd_|se_|pk_|dhatu|mode|prakriti)/.test(b.parentElement.dataset.f||''))setTimeout(()=>{ngRender();rxRefresh()},0);
  const vb=e.target.closest('#vf button');if(vb&&!vb.closest('#rxs'))setTimeout(rxRender,0);
 });
-document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#vf')&&(e.target.matches('#meds .mn')||/^(fbs|rbs|ppbs|bp|dx|hpi|other|cc|review|vnote|prakriti|prevtx)$/.test(e.target.dataset.f||'')))rxRefresh()});
+document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#vf')&&(e.target.matches('#meds .mn')||/^(fbs|rbs|ppbs|bp|dx|hpi|other|cc|ncc|review|vnote|prakriti|prevtx)$/.test(e.target.dataset.f||'')))rxRefresh()});
 
 /* ---------- data helpers ---------- */
 const getP=id=>db.patients.find(p=>p.id===id);
@@ -1186,7 +1187,7 @@ function visitForm(pid,vid){
  const vm=db.vmode||'d';
  app.innerHTML=top+`<div class="vbar"><div class="seg"><button type="button" data-vm="q" class="${vm==='q'?'on':''}">⚡ വേഗം</button><button type="button" data-vm="d" class="${vm==='q'?'':'on'}">📋 വിശദം</button></div>${SRC?`<button type="button" class="lang" onclick="srLang()">🎙️ ${(db.srLang||'ml-IN')==='ml-IN'?'മലയാളം':'English'}</button>`:''}</div><div class="card${vm==='q'?' quick':''}" id="vf" style="margin-top:12px">${fields([['date','date','Visit date']].concat(sch),vMerge(ex||{date:today(),mode:'Clinic',dq:prevA(p)}),p.gender==='Female')}</div>`+saveBar();
  if(!ex&&lv&&lv.meds&&lv.meds.length)$('#meds').insertAdjacentHTML('beforebegin',`<button type="button" class="btn sec sm" style="margin:8px 0" onclick="this.remove();lastVisit(getP('${pid}')).meds.forEach(m=>addMed(m))">↻ മുൻ മരുന്നുകൾ ആവർത്തിക്കുക</button>`);
- const sv=sortVisits(p);PROGPREV=ex?sv[sv.indexOf(ex)+1]||null:lv;
+ const sv=sortVisits(p);PROGPREV=ex?sv[sv.indexOf(ex)+1]||null:lv;window.CURVID=ex?ex.id:'';
  window.SHLAST=null;ngRender();ncRender();progRender(PROGPREV);rxRefresh();invRender();
  $('#saveBtn').onclick=()=>{
   const o=collect($('#vf'));if(!o.date){alert('Date നൽകുക');return}
@@ -1683,7 +1684,7 @@ async function docOpen(pid,id){const p=getP(pid),m=(p.docs||[]).find(d=>d.id===i
   else if(k==='o'&&data){window.open(URL.createObjectURL(blob()),'_blank')}
   else if(k==='d'){if(!confirm('ഈ രേഖ ഡിലീറ്റ് ചെയ്യട്ടെ?'))return;try{docsCol().doc(id).delete()}catch(x){}p.docs=(p.docs||[]).filter(d=>d.id!==id);touch(p);ov.remove();render()}}}
 
-const APPV='v16 · 15 Dec 2026';
+const APPV='v17 · 15 Dec 2026';
 /* ================= ശാസ്ത്രീയ നിദാനം (Shastra module) =================
    Independent of nadi: uses only questionnaire answers, complaint text, exam taps, vitals, age.
    Sources: Ch.Su.11 & Vi.8 (dashavidha pariksha), Ch.Vi.5 (srotodushti), Ch.Chi.28 (avarana),
@@ -2896,6 +2897,20 @@ const EXH={
 'Suprapubic tenderness ':['',''],
 };
 
+/* ---------- v17 follow-up: carry previous complaints / diagnosis into the pathway ---------- */
+function mpPrevInfo(){if(typeof PROGPREV==='undefined'||!PROGPREV||typeof RXP!=='object'||!RXP||!RXP.visits)return null;
+ const lim=PROGPREV.date||'9999',vs=sortVisits(RXP).filter(v=>(v.date||'')<=lim&&v.id!==(window.CURVID||''));
+ const mods=new Set(),dx={},txt=[];
+ vs.slice().reverse().forEach(v=>{txt.push([v.cc,v.ncc].filter(Boolean).join(' '));const mp=v.sh&&v.sh.mp;if(!mp)return;(mp.on||[]).forEach(x=>mods.add(x));
+  for(const k in (mp.dx||{})){mods.add(k);dx[k]={d:mp.dx[k],sg:(mp.stg||{})[k],mp,date:v.date}}});
+ const T=txt.join(' \n ');MP.forEach(m=>{if(m.re.test(T))mods.add(m.id)});
+ const first=vs[vs.length-1];return {mods,dx,cc:first&&first.cc||'',date:first&&first.date}}
+function mpCopyMod(dst,src,m,withDx){['a','h','e','r','f'].forEach(k=>{const S=src[k]||{};for(const key in S)if(key.indexOf(m+':')===0){dst[k]=dst[k]||{};dst[k][key]=S[key]}});
+ ['rfok','invok'].forEach(k=>{if((src[k]||{})[m]){dst[k]=dst[k]||{};dst[k][m]=1}});
+ if(withDx){dst.dx=dst.dx||{};dst.dx[m]=src.dx[m];if((src.stg||{})[m]!==undefined){dst.stg=dst.stg||{};dst.stg[m]=src.stg[m]}}}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-mpcont]');if(!b||!b.closest('#dxw'))return;const [m,v]=b.dataset.mpcont.split(':');const PI=mpPrevInfo();if(!PI||!PI.dx[m])return;
+ const st=shGet(),mp=st.mp=st.mp||{};mp.cont=mp.cont||{};mp.cont[m]=+v;mpCopyMod(mp,PI.dx[m].mp,m,v==='1');mp.step=mp.step||{};mp.step[m]=v==='1'?'dx':'q';shPut(st);shRender();if(typeof rxRender==='function'&&$('#rxs'))rxRender()});
+
 /* ---------- v16 Diagnosis wizard: Modern (red flags → history → questions → exam → tests → Dx) → Ayurveda ---------- */
 MP.forEach(m=>{const x=(typeof MPX!=='undefined'&&MPX[m.id])||{};m.hx=x.hx||[];m.dd=x.d||{};m.tt=x.t||{}});
 const WST=[['rf','🚩','അപകടസൂചന'],['hx','📝','History'],['q','❓','ചോദ്യങ്ങൾ'],['ex','🔍','പരിശോധന'],['inv','🔬','ടെസ്റ്റുകൾ'],['dx','✅','Diagnosis']];
@@ -2927,10 +2942,12 @@ function mpStepDone(m,mp,k){const a=mp.a||{},f=mp.f||{},h=mp.h||{};
  if(k==='dx')return !!(mp.dx||{})[m.id];return false}
 function mpCurStep(m,mp){const s=(mp.step||{})[m.id];if(s)return s;const order=WST.map(w=>w[0]).filter(k=>!(mpQuick()&&k==='hx'));for(const k of order)if(!mpStepDone(m,mp,k))return k;return 'dx'}
 function mpDxMini(m,sc,cf){const L=sc.list.filter(c=>c.s>0).slice(0,3);if(!L.length)return'';return `<div class="mpmini">ഇപ്പോൾ: ${L.map(c=>`<span class="t${c.tier==='ശക്തമായ സാധ്യത'?3:c.tier==='സാധ്യത'?2:1}">${esc(m.dx[c.id][0])}</span>`).join(' ')}</div>`}
-function mpHTML(st){const mp=st.mp||{},t=shText(),male=shMale(),act=mpActive(mp,t,male),it=(invGet().t||[]);let h='';
+function mpHTML(st){const mp=st.mp||{},t=shText(),male=shMale(),act=mpActive(mp,t,male),it=(invGet().t||[]);let h='';const PI=mpPrevInfo();
+ if(PI)h+=`<div class="mpprev">↩ Review — മുൻ പരാതി${PI.date?' ('+nice(PI.date)+')':''}: <b>${esc(PI.cc||'—')}</b><br><span class="muted">പഴയ പരാതികൾ താഴെ തുടരുന്നു; പുതിയവ ഉണ്ടെങ്കിൽ "പുതിയ പരാതികൾ" ഫീൽഡിൽ എഴുതുക.</span></div>`;
  if(!act.length){h+=`<div class="muted" style="font-size:13px;margin:4px 0 6px">Chief complaint എഴുതുമ്പോൾ ബന്ധപ്പെട്ട pathway തനിയെ വരും — അല്ലെങ്കിൽ താഴെ നിന്ന് തിരഞ്ഞെടുക്കുക.</div>`}
  act.forEach(m=>{const sc=mpScore(m,mp),cf=(mp.dx||{})[m.id],cur=mpCurStep(m,mp),a=mp.a||{},e=mp.e||{},r=mp.r||{},f=mp.f||{},H=mp.h||{};
   h+=`<div class="mpm${cf?' cf':''}"><div class="mph"><b>${esc(m.l)}</b>${cf?`<span class="mpok">✓ ${esc(m.dx[cf][0])}</span>`:''}<button type="button" class="link" data-mpoff="${m.id}">✕</button></div>`;
+  const pd=PI&&PI.dx[m.id],cn=(mp.cont||{})[m.id];if(pd&&cn===undefined){const dd=(m.dd||{})[pd.d]||[];h+=`<div class="mpcont">മുൻ diagnosis (${nice(pd.date)}): <b>${esc((m.dx[pd.d]||[''])[0])}</b>${pd.sg!==undefined&&dd[1]&&dd[1][pd.sg]?' · '+esc(dd[1][pd.sg]):''}<div class="row" style="gap:6px;margin-top:6px"><button type="button" class="btn sm" data-mpcont="${m.id}:1">✓ അതുതന്നെ — തുടരുന്നു</button><button type="button" class="btn sec sm" data-mpcont="${m.id}:0">↻ വീണ്ടും പരിശോധിക്കുക</button></div></div>`}else if(!pd&&PI&&PI.mods.has(m.id)&&!(mp.dx||{})[m.id])h+=`<div class="mpcont">മുൻ visit-ലെ പരാതി — ഈ visit-ൽ pathway പൂർത്തിയാക്കി diagnosis ഉറപ്പിക്കാം.</div>`;
   h+=`<div class="wst">${WST.filter(w=>!(mpQuick()&&w[0]==='hx')).map(w=>`<button type="button" data-mpst="${m.id}:${w[0]}" class="${cur===w[0]?'cur':''}${mpStepDone(m,mp,w[0])?' done':''}">${w[1]}<small>${w[2]}</small></button>`).join('')}</div>`;
   if(sc.rf.length)h+=`<div class="dqalert r">🚩 ${sc.rf.map(esc).join('<br>🚩 ')}</div>`;
   h+='<div class="wbody">';
@@ -2996,8 +3013,8 @@ document.addEventListener('change',ev=>{const i=ev.target.closest&&ev.target.clo
 
 
 function mpPmh(){const c=app.querySelector('#pf [data-f=pmh]');if(c)return [...c.querySelectorAll('.on')].map(b=>b.textContent);return (typeof RXP==='object'&&RXP&&RXP.pmh)||[]}
-function mpActive(mp,t,male){const on=new Set(mp.on||[]),off=new Set(mp.off||[]);
- return MP.filter(m=>!off.has(m.id)&&!(m.sex==='m'&&!male)&&(on.has(m.id)||m.re.test(t)))}
+function mpActive(mp,t,male){const on=new Set(mp.on||[]),off=new Set(mp.off||[]),PI=mpPrevInfo();
+ return MP.filter(m=>!off.has(m.id)&&!(m.sex==='m'&&!male)&&(on.has(m.id)||m.re.test(t)||!!(PI&&PI.mods.has(m.id))))}
 function mpApplyN(o,v){const x=parseFloat(v);if(isNaN(x))return null;for(const r of o){const [op,th]=r;if((op==='>'&&x>th)||(op==='>='&&x>=th)||(op==='<'&&x<th)||(op==='<='&&x<=th))return r}return null}
 /* score one module → {list:[{id,s,tier}], rf:[], dos:{eff…}, nq, cnt} */
 function mpNextQ(m,mp,sc){const a=mp.a||{};const top=new Set(sc.list.slice(0,3).filter(c=>c.s>0).map(c=>c.id));const strong=sc.list[0]&&sc.list[0].tier==='ശക്തമായ സാധ്യത';
