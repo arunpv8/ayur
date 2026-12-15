@@ -56,6 +56,15 @@ main{max-width:680px;margin:auto;padding:0 14px 120px}
 .sh .n{background:var(--g1);color:var(--g7);border-radius:10px;padding:1px 9px;font-size:12.5px}
 .pf{display:flex;flex-wrap:wrap;gap:5px;margin:10px 2px 0}.pf-c{background:#eef4ff;color:#2a4a8a;border-radius:12px;padding:2px 9px;font-size:12.5px;font-weight:600}.pf-c.w{background:#fdecea;color:#a3271b}.pf-m{font-size:12.5px;color:#555;margin:6px 2px 0}.pf-e{font-size:12.5px;color:var(--g7);margin:10px 2px 0;text-decoration:underline;cursor:pointer}
 table.tr{border-collapse:collapse;font-size:12.5px;margin-top:8px}table.tr td,table.tr th{border-bottom:1px solid #eee;padding:4px 7px;text-align:center;white-space:nowrap}table.tr td:first-child{text-align:left;font-weight:700}
+.dxbox>summary{background:#1f4d33!important;color:#fff!important}.mpm.cf{border-color:#9fd3a9}.mpok{font-size:12px;background:#e5f4e4;color:#1e5c3a;border-radius:10px;padding:1px 8px;margin-left:6px}
+.wst{display:flex;gap:3px;margin:6px 0;overflow-x:auto}.wst button{flex:1;min-width:48px;border:1px solid #d6ded5;background:#fff;border-radius:9px;padding:4px 2px;font-size:15px;line-height:1.1;color:#333}.wst button small{display:block;font-size:9.5px;color:#666}.wst button.done{background:#eef6ee}.wst button.cur{border:2px solid var(--g7);background:#fff}
+.wbody{margin-top:4px}.wh{font-size:12.5px;font-weight:800;color:#456;margin:8px 0 4px}.wnext{margin-top:10px;width:100%}.rfc{display:block;width:100%}
+.hxr{margin:6px 0}.hxl{font-size:12.5px;font-weight:700;color:#555}.exr{border-top:1px solid #eee;padding:6px 0}.exn{display:flex;align-items:center;gap:6px;font-size:13px}.exb{margin-left:auto;display:flex;gap:4px}.exb button{width:36px;height:30px;border:1px solid #ccc;background:#fff;border-radius:8px;font-weight:800}.exb button.on.y{background:var(--g7);color:#fff}.exb button.on.n{background:#777;color:#fff}
+.exh{font-size:12.5px;color:#345;margin:3px 0;line-height:1.5}.exh summary{color:var(--g7);cursor:pointer;font-size:12px}.ivnote{font-size:11.5px;color:#6b5a00;margin-top:2px}
+.mpmini{font-size:11.5px;color:#555;margin-top:8px}.mpmini span{border-radius:8px;padding:1px 6px;margin-right:3px}.mpmini .t3{background:#1e5c3a;color:#fff}.mpmini .t2{background:#d8ecd9}.mpmini .t1{background:#eee}
+.ddx{border-bottom:1px solid #eee;padding:4px 0 6px}.kf{font-size:12px;color:#345;margin:2px 4px}.evp{font-size:11.5px;color:#1e5c3a;margin:1px 4px}.evn{font-size:11.5px;color:#8a3b2b;margin:1px 4px}
+table.mict{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}table.mict th,table.mict td{border:1px solid #d6e6d6;padding:4px 5px;text-align:left;vertical-align:top}table.mict th{background:#e5f4e4}
+.aylock{background:#f6f6f2;border:1px dashed #bbb;border-radius:10px;padding:12px;font-size:13px;color:#555;line-height:1.6}
 .mpm{border:1px solid #dfe6dc;border-radius:12px;padding:8px 10px;margin:8px 0;background:#fbfdfb}.mph{display:flex;justify-content:space-between;align-items:center;font-size:14.5px;margin-bottom:4px}
 .mprf summary,.mpsub summary{font-size:12.5px;color:#555;cursor:pointer;margin:6px 0 4px}.mpc{border:1px solid #ccc;background:#fff;border-radius:14px;padding:5px 10px;margin:3px 3px 0 0;font-size:12.5px;text-align:left}.mpc.on{background:var(--g7);color:#fff;border-color:var(--g7)}.mpc.on.r{background:#c62828;border-color:#c62828}.mpc.sm{padding:3px 8px;font-size:12px}
 .mpans{display:flex;flex-direction:column;gap:2px;margin:4px 0}.mpa{border:0;background:none;text-align:left;font-size:12.5px;color:#456;padding:2px 0}
@@ -551,7 +560,7 @@ function one([k,t,l,o],val,fem,onl){
  case'int':return `<div class="irow"><span>${l}</span><div class="chips int" data-f="${k}" data-m="0">${['0','1','2','3'].map(x=>`<button type="button" class="${String(val)===x?'on':''}">${x}</button>`).join('')}</div></div>`;
  case'quiz':return quizHTML(val&&typeof val==='object'?val:{},onl);
  case'pk':return `<label>${l}</label><input data-f="${k}" type="text" placeholder="V0 P0 K0" value="${esc(Array.isArray(val)?val.join(', '):val)}">`;
- case'sh':{const q=db.vmode==='q';return `<details class="shbox"${q?'':' open'}><summary>🩺 ശാസ്ത്രീയ നിദാനം — ചോദ്യാവലി<b id="shsum"></b></summary><div id="shin"></div><input type="hidden" data-f="sh" data-json="1" value="${esc(JSON.stringify(val||{}))}"></details>`}
+ case'sh':{const q=db.vmode==='q';return `<details class="shbox dxbox" open><summary>🩺 Diagnosis — Modern pathway<b id="dxsum"></b></summary><div id="dxw"></div></details><details class="shbox"${q?'':' open'}><summary>🌿 ആയുർവേദ വിലയിരുത്തൽ<b id="shsum"></b></summary><div id="shin"></div><input type="hidden" data-f="sh" data-json="1" value="${esc(JSON.stringify(val||{}))}"></details>`}
  case'inv':{const n=(val&&val.t||[]).length;return `<details class="invbox"${n?' open':''}><summary>🔬 Investigation / ടെസ്റ്റുകൾ <b>${n?'('+n+')':''}</b></summary><div id="invin"></div><input type="hidden" data-f="inv" data-json="1" value="${esc(JSON.stringify(val||{}))}"></details>`}
  case'area':return `<label>${l}</label><div class="ta"><textarea data-f="${k}" rows="2">${esc(val)}</textarea><button type="button" class="mic" data-for="${k}" aria-label="സംസാരിച്ച് എഴുതുക">🎙️</button></div>`;
  case'meds':return `<div class="fsec">${l}</div><div id="rxs" class="rxs"></div><input type="hidden" data-f="fx" data-json="1" value="${esc(JSON.stringify(RXFX||{}))}"><div id="meds">${(val||[]).map(medRow).join('')}</div><button type="button" class="btn sec sm" onclick="addMed()">＋ മരുന്ന് ചേർക്കുക</button>`;
@@ -1071,11 +1080,11 @@ function qFill(){const o=PENDQ;PENDQ=null;if(!o)return;const F=(sel,v)=>{const e
  chip('#vf [data-f=mode]','Online');
  const L=(o.c||[]).map(c=>{const m=MPI[c];if(!m)return'';return m.l+(o.du&&o.du[c]?' — '+o.du[c]:'')}).filter(Boolean);
  F('#vf [data-f=cc]',L.join('; '));
- const hp=[];(o.c||[]).forEach(c=>{const m=MPI[c];if(!m)return;const y=m.q.filter(q=>(o.a||{})[c+':'+q[0]]===1).map(q=>'✓ '+q[1].replace(/\?$/,''));const rf=((o.rf||{})[c]||[]).filter(x=>x!=='none').map(i=>'⚠ '+m.rf[i][0]);if(y.length||rf.length)hp.push(m.l+':\n'+[...rf,...y].join('\n'))});
+ const hp=[];(o.c||[]).forEach(c=>{const m=MPI[c];if(!m)return;const y=[...(m.hx||[]).map(row=>{const sel=((o.h||{})[c+':'+row[0]]||[]);return sel.length?'• '+row[1]+': '+sel.map(i=>row[2][i]&&row[2][i][0]).join(', '):''}).filter(Boolean),...m.q.filter(q=>(o.a||{})[c+':'+q[0]]===1).map(q=>'✓ '+q[1].replace(/\?$/,''))];const rf=((o.rf||{})[c]||[]).filter(x=>x!=='none').map(i=>'⚠ '+m.rf[i][0]);if(y.length||rf.length)hp.push(m.l+':\n'+[...rf,...y].join('\n'))});
  const G={ap:'വിശപ്പ്',bo:'മലശോധന',sl:'ഉറക്കം',th:'ദാഹം',cl:'ബുദ്ധിമുട്ട്'};const g=Object.keys(o.g||{}).map(k=>(G[k]||k)+': '+o.g[k]);if(g.length)hp.push(g.join(' · '));if(o.nt)hp.push('രോഗി: '+o.nt);
  hp.push('(ഓൺലൈൻ ചോദ്യാവലിയിൽ നിന്ന്)');F('#vf [data-f=hpi]',hp.join('\n\n'));
  F('#vf [data-f=wt]',o.wt);const sv=Object.values(o.sv||{});if(sv.length)F('#vf [data-f=pain]',Math.max(...sv));
- if(typeof shGet==='function'&&app.querySelector('#shin')){const st=shGet(),mp=st.mp=st.mp||{};mp.on=[...new Set([...(mp.on||[]),...(o.c||[])])];mp.a=Object.assign(mp.a||{},o.a||{});mp.f=mp.f||{};
+ if(typeof shGet==='function'&&app.querySelector('#shin')){const st=shGet(),mp=st.mp=st.mp||{};mp.on=[...new Set([...(mp.on||[]),...(o.c||[])])];mp.a=Object.assign(mp.a||{},o.a||{});mp.h=Object.assign(mp.h||{},o.h||{});mp.rfok=mp.rfok||{};(o.c||[]).forEach(c=>{const r=(o.rf||{})[c]||[];if(r.includes('none'))mp.rfok[c]=1});mp.f=mp.f||{};
   for(const c in (o.rf||{}))(o.rf[c]||[]).forEach(i=>{if(i!=='none')mp.f[c+':'+i]=1});shPut(st);shRender()}
  toast('ചോദ്യാവലി ചേർത്തു ✓ — പരിശോധിച്ച് save ചെയ്യുക')}
 
@@ -1674,7 +1683,7 @@ async function docOpen(pid,id){const p=getP(pid),m=(p.docs||[]).find(d=>d.id===i
   else if(k==='o'&&data){window.open(URL.createObjectURL(blob()),'_blank')}
   else if(k==='d'){if(!confirm('ഈ രേഖ ഡിലീറ്റ് ചെയ്യട്ടെ?'))return;try{docsCol().doc(id).delete()}catch(x){}p.docs=(p.docs||[]).filter(d=>d.id!==id);touch(p);ov.remove();render()}}}
 
-const APPV='v15 · 14 Dec 2026';
+const APPV='v16 · 15 Dec 2026';
 /* ================= ശാസ്ത്രീയ നിദാനം (Shastra module) =================
    Independent of nadi: uses only questionnaire answers, complaint text, exam taps, vitals, age.
    Sources: Ch.Su.11 & Vi.8 (dashavidha pariksha), Ch.Vi.5 (srotodushti), Ch.Chi.28 (avarana),
@@ -2442,26 +2451,555 @@ const MP=[
 
 ];
 const MPI={};MP.forEach(m=>MPI[m.id]=m);
+/* ---------- v16 depth: history (SOCRATES) · key features · staging · micro-pathophysiology ---------- */
+/* hx:[[key,label,[[option,eff]...]]] · d:{dx:[keyFeature, [stages], [[component, guna, dosha]]]} · t:{inv:[tier,note]} (tier 1 first-line, 2 confirm, 3 only-if) */
+const MPX={
+joint:{hx:[['on','തുടക്കം',[['ക്രമേണ (മാസങ്ങൾ / വർഷങ്ങൾ)',{oa:2,ra:1}],['ദിവസങ്ങൾക്കുള്ളിൽ',{ra:1}],['മണിക്കൂറുകൾക്കുള്ളിൽ, പെട്ടെന്ന്',{gout:3}],['പരിക്കിന് ശേഷം',{inj:4}]]],
+  ['si','സ്ഥലം',[['കാൽമുട്ട് / ഇടുപ്പ് (വലിയ സന്ധി)',{oa:2}],['കൈവിരലുകൾ, മണിബന്ധം — രണ്ട് വശത്തും',{ra:3}],['പെരുവിരൽ / കണങ്കാൽ — ഒരു സന്ധി',{gout:3}],['പല സന്ധികൾ മാറിമാറി',{ra:1,gout:1}]]],
+  ['ti','സമയം / രീതി',[['നടക്കുമ്പോൾ കൂടും, വിശ്രമിച്ചാൽ കുറയും',{oa:3}],['രാവിലെയും വിശ്രമശേഷവും കൂടും, നീങ്ങിയാൽ കുറയും',{ra:3,ama:1}],['ആക്രമണം പോലെ വന്ന് ദിവസങ്ങൾക്കകം മാറും',{gout:3}],['വളയ്ക്കുമ്പോഴും തിരിയുമ്പോഴും',{inj:2}]]],
+  ['ch','സ്വഭാവം',[['ഉണക്കം, കിരുകിരുപ്പ്, കുത്തുന്ന വേദന',{V:2,oa:1}],['ചൂട്, എരിച്ചിൽ, ചുവപ്പ്',{P:2,gout:1}],['ഭാരം, നീര്, മുറുക്കം',{K:2,kav:1}]]],
+  ['as','കൂടെയുള്ളവ',[['പനി / ക്ഷീണം / ഭാരം കുറയൽ',{ra:2,ama:1}],['ചർമ്മത്തിൽ ശൽക്കം (psoriasis)',{ra:1}],['മദ്യം / മാംസം കൂടുതൽ',{gout:2}],['ഒന്നുമില്ല',{oa:1}]]]],
+ d:{oa:['45+; പ്രവർത്തിക്കുമ്പോൾ വേദന; രാവിലെ മുറുക്കം 30 മിനിറ്റിൽ താഴെ; crepitus',['KL grade 1 — സംശയം','KL 2 — ചെറിയ osteophyte','KL 3 — joint space കുറവ്','KL 4 — കടുത്ത തേയ്മാനം, deformity'],[['Cartilage proteoglycan നഷ്ടം','രൂക്ഷ, ഖര','വാതം (ധാതുക്ഷയം)'],['Synovial fluid viscosity കുറവ്','സ്നേഹക്ഷയം, ചല','ശ്ലേഷക കഫ ക്ഷയം'],['Subchondral sclerosis, osteophyte','കഠിന, സ്ഥിര','അസ്ഥി-മജ്ജ ധാതു'],['Effusion / synovitis (ഉണ്ടെങ്കിൽ)','ഗുരു, പിച്ഛില','കഫാവരണം']]],
+  ra:['സമമിതമായി ചെറിയ സന്ധികൾ; രാവിലെ മുറുക്കം 1 മണിക്കൂറിൽ കൂടുതൽ; RF / Anti-CCP +',['ആദ്യഘട്ടം (< 6 മാസം)','Established — erosion ഇല്ല','Erosive / deformity'],[['Autoimmune synovitis, pannus','ഗുരു, പിച്ഛില, സ്ഥിര','ആമം'],['Inflammatory cytokines, ചൂട്','ഉഷ്ണ, തീക്ഷ്ണ','പിത്താനുബന്ധം'],['Joint destruction, deformity','ചല, രൂക്ഷ','വാതം']]],
+  gout:['പെട്ടെന്ന് ഒരു സന്ധി (പലപ്പോഴും പെരുവിരൽ), കടുത്ത ചുവപ്പ്; uric acid ഉയർന്നത്',['Acute flare','Intercritical (ആക്രമണങ്ങൾക്കിടയിൽ)','Chronic tophaceous'],[['Urate crystal deposition','ഗുരു, സ്ഥിര','കഫ-മേദസ്'],['Neutrophil inflammation','ഉഷ്ണ, തീക്ഷ്ണ, രക്ത','രക്ത-പിത്തം'],['Pain, migration','ചല','വാതം']]],
+  inj:['പരിക്കിന്റെ ചരിത്രം; locking, giving way; joint-line tenderness',['Partial tear','Complete tear / unstable'],[['Mechanical tear','ചല, ഖര','അഭിഘാതജ വാതം'],['Post-traumatic effusion','ഗുരു, ദ്രവ','കഫം + രക്തം']]]},
+ t:{u:[1],e:[1],x:[1,'ക്ലിനിക്കലായി OA വ്യക്തമെങ്കിലും grade അറിയാൻ'],rf:[2],cc:[2,'RA സംശയമുണ്ടെങ്കിൽ മാത്രം'],mr:[3,'Locking / instability ഉണ്ടെങ്കിൽ മാത്രം; OA-ക്ക് MRI വേണ്ട']}},
+
+back:{hx:[['on','തുടക്കം',[['ഭാരം എടുത്തതിന് / വളഞ്ഞതിന് ശേഷം പെട്ടെന്ന്',{mech:3,pivd:1}],['ക്രമേണ, മാസങ്ങളായി',{sten:2,infl:1}],['40 വയസ്സിന് മുമ്പ്, ക്രമേണ',{infl:3}]]],
+  ['si','വേദന എവിടെ',[['നടുവിൽ മാത്രം',{mech:2}],['മുട്ടിന് താഴേക്ക് ഒരു കാലിലേക്ക്',{pivd:4}],['രണ്ട് കാലിലും കഴപ്പ് (നടക്കുമ്പോൾ)',{sten:3}],['വശത്ത് (വാരിയെല്ലിന് താഴെ)',{visc:3}],['പൃഷ്ഠം / ഇടുപ്പ് മാറിമാറി',{infl:2}]]],
+  ['ti','കൂടുന്നത്',[['ഇരിക്കുമ്പോൾ / കുനിയുമ്പോൾ / ചുമയ്ക്കുമ്പോൾ',{pivd:3}],['നടക്കുമ്പോഴും നിൽക്കുമ്പോഴും; ഇരുന്നാൽ ആശ്വാസം',{sten:3}],['രാവിലെ / വിശ്രമത്തിൽ; വ്യായാമത്തിൽ കുറയും',{infl:3,ama:1}],['ചലനത്തിൽ; വിശ്രമത്തിൽ കുറയും',{mech:2}],['ചലനവുമായി ബന്ധമില്ല',{visc:3}]]],
+  ['ch','സ്വഭാവം',[['വൈദ്യുതി പോലെ, തരിപ്പോടെ',{pivd:2,V:2}],['കഴപ്പ്, മുറുക്കം, ഭാരം',{K:2,kav:1}],['എരിച്ചിൽ',{P:2}],['കുത്തൽ, സ്ഥലം മാറൽ',{V:2}]]]],
+ d:{mech:['ചലനത്തിൽ വേദന, കാലിലേക്ക് ഇറങ്ങുന്നില്ല, neuro deficit ഇല്ല',['Acute (< 6 ആഴ്ച)','Subacute','Chronic (> 12 ആഴ്ച)'],[['Muscle / ligament strain','ചല, രൂക്ഷ','വാതം'],['Muscle spasm, stiffness','സ്ഥിര, ശീത','കഫാവരണം (ഉണ്ടെങ്കിൽ)']]],
+  pivd:['മുട്ടിന് താഴേക്ക് dermatomal വേദന; SLR +; ചുമയിൽ കൂടും',['Radicular pain മാത്രം','Sensory deficit ഉണ്ട്','Motor weakness (foot drop) — refer'],[['Annulus tear, nucleus herniation','ചല, രൂക്ഷ','വാതം (ഗൃധ്രസി)'],['Nerve root inflammation, oedema','ഗുരു, ഉഷ്ണ','കഫ / പിത്ത അനുബന്ധം'],['Paraesthesia, numbness','സുപ്തി','വാതം']]],
+  sten:['50+; നടക്കുമ്പോൾ രണ്ട് കാലിലും കഴപ്പ്, കുനിഞ്ഞാലോ ഇരുന്നാലോ ആശ്വാസം (neurogenic claudication)',['Mild','Moderate','Severe — refer'],[['Disc / facet degeneration','രൂക്ഷ, ഖര','ധാതുക്ഷയജ വാതം'],['Ligamentum flavum thickening','സ്ഥിര, ഗുരു','കഫം']]],
+  infl:['40-ന് മുമ്പ് തുടക്കം; രാവിലെ മുറുക്കം; വ്യായാമത്തിൽ കുറയും; രാത്രി ഉണർത്തും',['Non-radiographic','Radiographic sacroiliitis'],[['Enthesitis, sacroiliitis','ഗുരു, പിച്ഛില','ആമം'],['Inflammation','ഉഷ്ണ','പിത്തം'],['Stiffness, fusion','സ്ഥിര, രൂക്ഷ','വാതം']]],
+  visc:['ചലനവുമായി ബന്ധമില്ലാത്ത വേദന; മൂത്ര / വയർ / ആർത്തവ ലക്ഷണങ്ങൾ',[],[['Visceral cause (stone / pelvic)','—','മൂലരോഗം അനുസരിച്ച്']]]},
+ t:{x:[1,'60+, പരിക്ക്, red flags ഉണ്ടെങ്കിൽ; സാധാരണ mechanical LBP-ക്ക് 6 ആഴ്ച വരെ വേണ്ട'],e:[1],ur:[1],hl:[2],mr:[3,'Neuro deficit / 6 ആഴ്ച ചികിത്സയ്ക്ക് ശേഷവും sciatica / red flags']}},
+
+skin:{hx:[['on','തുടക്കം / ദൈർഘ്യം',[['മണിക്കൂറുകളിൽ വന്നുമാറുന്നു',{urt:3}],['ആഴ്ചകളായി, ക്രമേണ പടരുന്നു',{ecz:1,fun:2}],['വർഷങ്ങളായി, ഇടയ്ക്ക് കൂടും',{pso:2,ecz:2}],['പുതിയ മരുന്ന് / സോപ്പ് തുടങ്ങിയ ശേഷം',{drug:4}]]],
+  ['si','സ്ഥലം',[['ശരീരം മുഴുവൻ, മാറിമാറി',{urt:2,sys:1}],['തുട ഇടുക്ക്, അരക്കെട്ട്, മടക്കുകൾ',{fun:3}],['തല, കൈമുട്ട്, കാൽമുട്ട്, നടുവ്',{pso:3}],['കൈ, കാൽ, മുഖം, മടക്കുകൾ (കൈമുട്ടിന്റെ ഉൾവശം)',{ecz:3}],['വിരലിടുക്ക്, കൈത്തണ്ട, ഗുഹ്യഭാഗം',{scab:3}],['പാട് ഇല്ല, ചൊറിച്ചിൽ മാത്രം',{sys:3}]]],
+  ['lk','കാഴ്ച',[['തടിച്ച വീക്കം (wheal)',{urt:3}],['വെള്ളി ശൽക്കമുള്ള ചുവന്ന പാട്',{pso:3}],['വട്ടം, അരിക് ചുവന്ന്',{fun:3}],['ഒലിക്കുന്ന / കറുത്ത് കട്ടിയായ',{ecz:3}],['ചെറിയ കുരുക്കൾ, രാത്രി ചൊറിച്ചിൽ',{scab:2}]]],
+  ['ch','കൂടുന്നത്',[['ചൂട് / വെയിൽ / വിയർപ്പ്',{P:2,fun:1}],['തണുപ്പ് / മഞ്ഞ് / വരൾച്ച',{V:2,pso:1}],['മഴ / നനവ്',{K:2,fun:1}],['ഭക്ഷണം (മീൻ, മുട്ട…)',{urt:2,P:1}]]]],
+ d:{urt:['വന്ന് 24 മണിക്കൂറിനുള്ളിൽ മാഞ്ഞുപോകുന്ന wheal; dermographism',['Acute (< 6 ആഴ്ച)','Chronic (> 6 ആഴ്ച)'],[['Mast cell histamine release','ഉഷ്ണ, തീക്ഷ്ണ','പിത്തം'],['Wheal വന്നുമാറൽ','ചല','വാതം'],['Oedema, വീക്കം','ഗുരു, ദ്രവ','കഫം']]],
+  ecz:['ചൊറിച്ചിൽ ആദ്യം, പിന്നെ പാട്; ഒലിക്കൽ / lichenification; atopy',['Acute (ഒലിക്കുന്ന)','Subacute','Chronic (കട്ടിയായ)'],[['Barrier dysfunction, TEWL','രൂക്ഷ','വാതം'],['Spongiosis, oozing','ദ്രവ, പിച്ഛില','കഫം (ക്ലേദം)'],['Inflammation, ചുവപ്പ്','ഉഷ്ണ','പിത്തം']]],
+  pso:['വ്യക്തമായ അരികുള്ള വെള്ളി ശൽക്ക plaque; nail pitting; Auspitz sign',['Limited (< 3% BSA)','Moderate (3–10%)','Extensive (> 10%) / arthritis'],[['Keratinocyte hyperproliferation, scaling','രൂക്ഷ, ഖര','വാതം'],['Plaque thickness','ഗുരു, സ്ഥിര','കഫം'],['T-cell inflammation, ചുവപ്പ്','ഉഷ്ണ','പിത്ത-രക്തം']]],
+  fun:['വട്ടത്തിൽ, അരിക് സജീവം, നടുവിൽ മാറിവരുന്നു; നനവുള്ള മടക്കുകൾ; KOH +',['Localised','Extensive / recurrent'],[['Fungal growth in moist folds','ക്ലേദ, പിച്ഛില','കഫം'],['Inflammation, എരിച്ചിൽ','ഉഷ്ണ','പിത്തം']]],
+  scab:['രാത്രി ചൊറിച്ചിൽ; വീട്ടിലെ മറ്റുള്ളവർക്കും; burrows',[],[['Mite infestation','—','ക്രിമി'],['Hypersensitivity itch','ചല, ഉഷ്ണ','കഫ-പിത്തം']]],
+  drug:['പുതിയ മരുന്ന് / വസ്തു തുടങ്ങിയ ശേഷം; ഒഴിവാക്കിയാൽ മാറും',[],[['Allergen exposure','ഉഷ്ണ, തീക്ഷ്ണ','പിത്ത-രക്തം']]],
+  sys:['പാട് ഇല്ലാത്ത ചൊറിച്ചിൽ; വരൾച്ച; DM / CKD / കരൾ / thyroid',[],[['Xerosis','രൂക്ഷ','വാതം'],['Systemic toxins (urea, bile)','—','മൂലരോഗം']]]},
+ t:{k:[1,'വട്ടത്തിലുള്ള പാടിന് ആദ്യം'],cb:[1],f:[1,'പാടില്ലാത്ത ചൊറിച്ചിൽ / ആവർത്തിക്കുന്ന fungal'],lt:[2,'Chronic urticaria / systemic itch'],bx:[3,'Diagnosis സംശയമുള്ളപ്പോൾ മാത്രം']}},
+
+gastric:{hx:[['si','വേദന / അസ്വസ്ഥത എവിടെ',[['നെഞ്ചിന് പിന്നിൽ എരിച്ചിൽ',{gerd:3}],['നടുവയർ മുകളിൽ (epigastrium)',{pu:2,fd:2}],['വലതുവശം മുകളിൽ',{gall:3}],['വയർ മുഴുവൻ / താഴെ',{ibs:3}]]],
+  ['ti','ഭക്ഷണവുമായി ബന്ധം',[['ഭക്ഷണശേഷം കൂടും; കിടന്നാൽ കൂടും',{gerd:3}],['കാലിവയറ്റിൽ കൂടും, കഴിച്ചാൽ കുറയും',{pu:3}],['കഴിച്ച ഉടൻ വയർ നിറയൽ, ഭാരം',{fd:3}],['എണ്ണ / ഫ്രൈ കഴിച്ച ശേഷം',{gall:3}],['മലശോധനയോടെ മാറും',{ibs:3}]]],
+  ['ch','സ്വഭാവം',[['എരിച്ചിൽ, പുളിപ്പ്',{P:2,gerd:1}],['ഭാരം, വീർപ്പ്, ഓക്കാനം',{K:2,fd:1}],['ഗ്യാസ്, കൊളുത്തിപ്പിടുത്തം',{V:2,ibs:1}]]],
+  ['dr','മരുന്ന് / ശീലം',[['വേദനസംഹാരി / aspirin / steroid',{nsaid:4}],['പുകവലി / മദ്യം',{pu:1,gerd:1}],['ഭക്ഷണസമയം ക്രമമില്ല, ടെൻഷൻ',{fd:1,ibs:1,V:1}],['ഒന്നുമില്ല',{}]]]],
+ d:{gerd:['നെഞ്ചിന് പിന്നിൽ എരിച്ചിലും പുളിച്ചുതികട്ടലും; കിടക്കുമ്പോൾ കൂടും',['Non-erosive (NERD)','Erosive oesophagitis','Complicated (stricture / Barrett) — refer'],[['LES relaxation, acid reflux','ദ്രവ, ചല','സമാന വാത ഊർധ്വഗതി'],['Acid mucosal injury','അമ്ല, തീക്ഷ്ണ, ഉഷ്ണ','പാചക പിത്തം'],['Mucus barrier കുറവ്','—','ക്ലേദക കഫ ക്ഷയം']]],
+  fd:['ഭക്ഷണശേഷം നിറവ്, epigastric അസ്വസ്ഥത; endoscopy normal',['Postprandial distress','Epigastric pain syndrome'],[['Delayed gastric emptying','മന്ദ, ഗുരു','കഫം / അഗ്നിമാന്ദ്യം'],['Visceral hypersensitivity','ചല','വാതം'],['ദഹിക്കാത്ത അന്നരസം','പിച്ഛില','ആമം']]],
+  pu:['കാലിവയറ്റിൽ / രാത്രി epigastric വേദന, ഭക്ഷണത്തിൽ കുറയൽ; H. pylori / NSAID',['Gastritis','Ulcer (uncomplicated)','Bleeding / perforation — അടിയന്തരം'],[['Acid-pepsin mucosal erosion','തീക്ഷ്ണ, ഉഷ്ണ','പിത്തം'],['Mucosal defence കുറവ്','രൂക്ഷ','കഫക്ഷയം + വാതം']]],
+  ibs:['വയറുവേദന മലശോധനയുമായി ബന്ധം; മലത്തിന്റെ രീതി മാറൽ; red flags ഇല്ല',['IBS-C (മലബന്ധം)','IBS-D (വയറിളക്കം)','IBS-M (മാറിമാറി)'],[['Altered motility','ചല','വാതം'],['Gut-brain axis, anxiety','ചല, രജസ്','വാതം'],['Malabsorption / loose stool','ദ്രവ, ഉഷ്ണ','പിത്തം (IBS-D)']]],
+  gall:['എണ്ണ ഭക്ഷണശേഷം വലതുവശം മുകളിൽ വേദന; Murphy +; USG-ൽ കല്ല്',['Asymptomatic stones','Biliary colic','Cholecystitis — refer'],[['Cholesterol supersaturation, stone','ഗുരു, സ്ഥിര, സ്നിഗ്ധ','കഫം'],['Bile stasis, inflammation','ഉഷ്ണ','പിത്തം']]],
+  nsaid:['NSAID / steroid ഉപയോഗവുമായി ബന്ധം',[],[['Prostaglandin inhibition, mucosal injury','തീക്ഷ്ണ, ഉഷ്ണ','പിത്തം']]]},
+ t:{cb:[1],hp:[1,'50-ന് താഴെ, red flags ഇല്ലെങ്കിൽ endoscopy-ക്ക് പകരം'],lf:[1],us:[2,'വലതുവശം വേദന / ഫ്രൈ ഭക്ഷണ ബന്ധം'],en:[3,'Red flags / 50+ പുതിയ ലക്ഷണം / ചികിത്സയിൽ മാറ്റമില്ല']}},
+
+resp:{hx:[['du','ചുമ എത്ര നാളായി',[['3 ആഴ്ചയിൽ താഴെ',{pv:2}],['3–8 ആഴ്ച',{pv:2,asth:1}],['8 ആഴ്ചയിൽ കൂടുതൽ',{asth:1,copd:1,gerdc:1,rhin:1}],['വർഷങ്ങളായി, ഇടയ്ക്ക് കൂടും',{asth:2,copd:2}]]],
+  ['ty','ചുമയുടെ സ്വഭാവം',[['വരണ്ട ചുമ',{V:2,pv:1,ace:1,gerdc:1}],['കഫത്തോടെ — വെള്ള, കൊഴുത്ത',{K:2,copd:1}],['മഞ്ഞ / പച്ച കഫം',{P:2}],['രക്തം കലർന്ന്',{tb:3}]]],
+  ['ti','കൂടുന്ന സമയം',[['രാത്രി / പുലർച്ചെ',{asth:3}],['രാവിലെ ഉണരുമ്പോൾ കഫം',{copd:2,rhin:1}],['ഭക്ഷണശേഷം / കിടക്കുമ്പോൾ',{gerdc:2,hf:1}],['സംസാരിക്കുമ്പോൾ / ചിരിക്കുമ്പോൾ',{pv:1}]]],
+  ['tr','കൂട്ടുന്ന കാരണങ്ങൾ',[['പൊടി / പുക / തണുപ്പ് / മണം',{asth:2,rhin:2}],['അദ്ധ്വാനം',{asth:1,hf:2,copd:1}],['കാലാവസ്ഥാ മാറ്റം',{rhin:2,asth:1}]]]],
+ d:{asth:['ആവർത്തിക്കുന്ന wheeze, രാത്രി ചുമ, trigger-കൾ; reversible obstruction',['Intermittent','Mild persistent','Moderate persistent','Severe persistent'],[['Airway hyperreactivity, bronchospasm','ചല','പ്രാണ / ഉദാന വാതം'],['Mucus hypersecretion','ഗുരു, പിച്ഛില','കഫം (അവരോധം)'],['Eosinophilic inflammation','ഉഷ്ണ','പിത്താനുബന്ധം']]],
+  rhin:['തുമ്മൽ, മൂക്കൊലിപ്പ്, മൂക്കടപ്പ്, കണ്ണ് ചൊറിച്ചിൽ; allergen ബന്ധം',['Intermittent','Persistent'],[['IgE-mediated mucosal reaction','ദ്രവ, ശീത','കഫം'],['Sneezing, irritation','ചല','വാതം']]],
+  copd:['പുകവലി, 40+; ദിനംപ്രതി കഫം, ക്രമേണ കൂടുന്ന കിതപ്പ്; fixed obstruction',['GOLD 1 (mild)','GOLD 2','GOLD 3','GOLD 4 (very severe)'],[['Chronic mucus hypersecretion','ഗുരു, പിച്ഛില','കഫം'],['Alveolar destruction','രൂക്ഷ, ക്ഷയ','വാതം (ധാതുക്ഷയം)']]],
+  pv:['അണുബാധയ്ക്ക് ശേഷം 3–8 ആഴ്ച വരണ്ട ചുമ; examination normal',[],[['Airway hypersensitivity','ചല, രൂക്ഷ','വാതജ കാസം']]],
+  gerdc:['നെഞ്ചെരിച്ചിലോടൊപ്പം; ഭക്ഷണശേഷം / കിടക്കുമ്പോൾ ചുമ',[],[['Reflux micro-aspiration','ഉഷ്ണ, ദ്രവ','പിത്തം + ഉദാന വാതം']]],
+  ace:['ACE inhibitor തുടങ്ങിയ ശേഷം വരണ്ട ചുമ',[],[['Bradykinin accumulation','ചല','വാതം']]],
+  tb:['3 ആഴ്ചയിലധികം ചുമ, പനി, രാത്രി വിയർപ്പ്, ഭാരം കുറയൽ; AFB / CBNAAT +',[],[['Mycobacterial infection','—','refer — രാജയക്ഷ്മ']]],
+  hf:['അദ്ധ്വാന കിതപ്പ്, orthopnoea, കാലിൽ നീര്, raised JVP',['NYHA I','NYHA II','NYHA III','NYHA IV'],[['Pulmonary congestion','ദ്രവ, ഗുരു','കഫം'],['Pump failure','—','refer']]]},
+ t:{pf:[1,'Asthma / COPD ഉറപ്പിക്കാൻ — bronchodilator-ന് മുമ്പും ശേഷവും'],cb:[1],cx:[1,'3 ആഴ്ചയിലധികം ചുമ / പുകവലി / പനി / ഭാരം കുറയൽ'],af:[2,'TB സംശയമെങ്കിൽ നിർബന്ധം'],ec:[2,'Orthopnoea / നീര് / cardiac സംശയം']}},
+
+numb:{hx:[['si','എവിടെ',[['രണ്ട് പാദങ്ങളിലും (സോക്സ് പോലെ)',{dpn:3,b12:2,alc:1}],['ഒരു കൈയിൽ — തള്ളവിരൽ മുതൽ 3 വിരൽ',{cts:4}],['ഒരു കൈ മുഴുവൻ, കഴുത്തിൽ നിന്ന്',{radc:4}],['ഒരു കാൽ, നടുവിൽ നിന്ന്',{radl:4}],['കൈകളിലും കാലുകളിലും',{b12:2,dpn:1,thy:1}]]],
+  ['on','തുടക്കം',[['ക്രമേണ, മാസങ്ങൾ',{dpn:2,b12:1}],['പെട്ടെന്ന്',{}],['കഴുത്ത് / നടുവേദനയോടൊപ്പം',{radc:1,radl:1}]]],
+  ['ti','കൂടുന്ന സമയം',[['രാത്രി',{dpn:1,cts:2}],['കൈ ഉപയോഗിക്കുമ്പോൾ / ഫോൺ പിടിക്കുമ്പോൾ',{cts:2}],['നടക്കുമ്പോൾ',{radl:1}],['എപ്പോഴും',{dpn:1,b12:1}]]],
+  ['ch','സ്വഭാവം',[['എരിച്ചിൽ, പുകച്ചിൽ',{P:2,dpn:1}],['മരവിപ്പ്, തണുപ്പ്',{V:1,K:1}],['സൂചി കുത്തൽ, വൈദ്യുതി പോലെ',{V:2}],['ബലക്കുറവ് കൂടെ',{radc:1,radl:1}]]]],
+ d:{dpn:['DM രോഗി; രണ്ട് പാദങ്ങളിലും length-dependent; monofilament / vibration കുറവ്',['Mild (symptoms only)','Moderate (sensory loss)','Severe (ulcer risk / motor)'],[['Axonal degeneration','രൂക്ഷ, ക്ഷയ','വാതം (ധാതുക്ഷയം)'],['Microvascular ischaemia','സ്രോതോരോധം','കഫ-മേദോ ആവരണം'],['Burning (small fibre)','ഉഷ്ണ, തീക്ഷ്ണ','പിത്തം']]],
+  b12:['Metformin / സസ്യാഹാരം; B12 < 200; anaemia; കൈകാലുകളിൽ',[],[['Myelin synthesis കുറവ്','ക്ഷയ, രൂക്ഷ','വാതം (മജ്ജാ ക്ഷയം)']]],
+  cts:['Median nerve distribution, രാത്രി; Tinel / Phalen +',['Mild','Moderate','Severe (thenar wasting) — refer'],[['Median nerve compression','—','വാതം'],['Tenosynovial swelling','ഗുരു, ദ്രവ','കഫാവരണം']]],
+  radc:['കഴുത്തുവേദനയോടെ dermatomal കൈ തരിപ്പ്; Spurling +',[],[['Nerve root compression','ചല, രൂക്ഷ','വാതം']]],
+  radl:['നടുവേദനയോടെ dermatomal കാൽ തരിപ്പ്; SLR +',[],[['Nerve root compression','ചല, രൂക്ഷ','വാതം']]],
+  thy:['Hypothyroid ലക്ഷണങ്ങൾ; TSH ഉയർന്നത്',[],[['Myxoedematous nerve compression','ഗുരു, ശീത','കഫ-മേദോവൃത വാതം']]],
+  alc:['മദ്യപാന ചരിത്രം; പോഷകക്കുറവ്',[],[['Toxic axonopathy','തീക്ഷ്ണ, ഉഷ്ണ','പിത്തം + വാതം']]]},
+ t:{h:[1],ts:[1],b:[2,'Metformin / സസ്യാഹാരി / കൈകാലുകൾ രണ്ടിലും'],nc:[3,'Diagnosis സംശയമെങ്കിലോ CTS surgery ആലോചിക്കുമ്പോഴോ']}},
+
+edema:{hx:[['si','എവിടെ',[['രണ്ട് കാലിലും',{hf:1,ren:1,drug:1,ven:1}],['ഒരു കാലിൽ മാത്രം',{ven:2}],['മുഖം / കൺപോള (രാവിലെ)',{ren:3,thy:1}],['വയറിലും കാലിലും',{liv:3,hf:1}]]],
+  ['ti','സമയം',[['വൈകുന്നേരം കൂടും, രാവിലെ കുറയും',{ven:3,drug:1}],['രാവിലെ കൂടുതൽ',{ren:2,thy:1}],['എപ്പോഴും',{hf:1,liv:1}]]],
+  ['on','തുടക്കം',[['പുതിയ മരുന്ന് തുടങ്ങിയ ശേഷം',{drug:4}],['ക്രമേണ, മാസങ്ങൾ',{ven:1,thy:1}],['ആഴ്ചകൾക്കുള്ളിൽ, കിതപ്പോടെ',{hf:3}]]],
+  ['ch','സ്വഭാവം',[['അമർത്തിയാൽ കുഴി, ഭാരം, തണുപ്പ്',{K:2}],['ചുവപ്പ്, ചൂട്, എരിച്ചിൽ',{P:2}],['വേദന, വരൾച്ച, കറുപ്പ്',{V:2}]]]],
+ d:{ven:['വൈകുന്നേരം കൂടുന്ന നീര്, varicosities, pigmentation',['C3 (oedema)','C4 (skin changes)','C5–6 (ulcer)'],[['Venous valve incompetence','ചല, ശിഥില','വാതം'],['Venous stasis, oedema','ഗുരു, ദ്രവ, സ്ഥിര','കഫം']]],
+  hf:['Orthopnoea, അദ്ധ്വാന കിതപ്പ്, raised JVP',['NYHA I–II','NYHA III–IV — urgent'],[['Fluid overload','ദ്രവ, ഗുരു','കഫം'],['Pump failure','—','refer']]],
+  ren:['മുഖം വീർക്കൽ, പതയുന്ന മൂത്രം, albuminuria, creatinine ഉയർന്നത്',['CKD 1–2','CKD 3','CKD 4–5 — nephrology'],[['Protein loss / sodium retention','ദ്രവ, ഗുരു','കഫം'],['Nephron loss','ക്ഷയ','വാതം']]],
+  drug:['Amlodipine / NSAID / steroid / pioglitazone തുടങ്ങിയ ശേഷം',[],[['Vasodilation / fluid retention','ദ്രവ','കഫം']]],
+  anae:['Pallor, Hb കുറവ്',['Mild','Moderate','Severe'],[['Oncotic pressure കുറവ്','ദ്രവ','രസ-രക്ത ക്ഷയം']]],
+  liv:['Ascites, jaundice, മദ്യം',[],[['Hypoalbuminaemia, portal hypertension','ദ്രവ, ഗുരു','കഫ-പിത്തം']]],
+  thy:['Non-pitting; hypothyroid ലക്ഷണങ്ങൾ',[],[['Mucopolysaccharide deposition','ഗുരു, ശീത, സ്ഥിര','കഫം']]]},
+ t:{ua:[1],cb:[1],rf:[1],ts:[1],lf:[2],ec:[2,'Orthopnoea / കിതപ്പ് / ECG abnormal'],dp:[3,'ഒരു കാലിൽ മാത്രം നീര് (DVT ഒഴിവാക്കാൻ — urgent) / ulcer']}},
+
+fatigue:{hx:[['du','എത്ര നാളായി',[['2 ആഴ്ചയിൽ താഴെ',{pv:2}],['1–6 മാസം',{anae:1,thy:1,dep:1}],['6 മാസത്തിലധികം',{thy:1,dep:1,vit:1}]]],
+  ['ti','ഏത് സമയം',[['രാവിലെ മുതൽ തന്നെ, ഉറക്കം കൊണ്ട് മാറില്ല',{dep:2,thy:1}],['ഉച്ചയ്ക്ക് / ഭക്ഷണശേഷം',{dm:1,ama:2}],['അദ്ധ്വാനിച്ചാൽ, കിതപ്പോടെ',{anae:2}],['വൈകുന്നേരം കൂടും',{vit:1}]]],
+  ['as','കൂടെയുള്ളവ',[['ഭാരം കൂടൽ, തണുപ്പ് സഹിക്കില്ല',{thy:3}],['ഭാരം കുറയൽ, ദാഹം, മൂത്രം കൂടുതൽ',{dm:3}],['ദേഹവേദന, പേശിവേദന',{vit:2,med:1}],['മനസ്സ് മടുപ്പ്, ഉറക്കപ്രശ്നം',{dep:3}],['വിളർച്ച, കിതപ്പ്',{anae:3}]]]],
+ d:{anae:['Pallor, Hb കുറവ്; അദ്ധ്വാന കിതപ്പ്',['Mild (Hb 10–11)','Moderate (8–10)','Severe (< 8) — refer'],[['Oxygen-carrying capacity കുറവ്','ക്ഷയ','രക്തധാതു ക്ഷയം'],['Pallor, കിതപ്പ്','ചല, രൂക്ഷ','വാതം'],['Iron / B12 malabsorption','—','അഗ്നിമാന്ദ്യം']]],
+  thy:['തണുപ്പ് അസഹ്യത, ഭാരം കൂടൽ, മലബന്ധം; TSH ഉയർന്നത്',['Subclinical (TSH 4.5–10, T4 normal)','Overt'],[['Basal metabolism കുറവ്','മന്ദ, ശീത','കഫം, ധാത്വഗ്നിമാന്ദ്യം'],['Myxoedema, ഭാരം','ഗുരു, സ്ഥിര','കഫ-മേദസ്']]],
+  dm:['ദാഹം, polyuria, ഭാരം കുറയൽ; HbA1c ഉയർന്നത്',['HbA1c 7–8 (fair)','8–10 (poor)','> 10 (very poor)'],[['Hyperglycaemia','ഗുരു, സ്നിഗ്ധ, പിച്ഛില','കഫ-മേദോ ദുഷ്ടി'],['Cellular glucose deprivation','ക്ഷയ','ഓജക്ഷയം (വാതം)']]],
+  vit:['ദേഹവേദന, വെയിൽ കുറവ്, metformin; Vit D / B12 കുറവ്',[],[['Micronutrient deficiency','ക്ഷയ','ധാതുക്ഷയം (വാതം)']]],
+  dep:['മനസ്സ് മടുപ്പ്, താല്പര്യക്കുറവ് ≥ 2 ആഴ്ച; PHQ-9 ≥ 10',['Mild','Moderate','Severe — refer'],[['Monoamine dysregulation','തമസ്, ഗുരു','കഫം (മനസ്)'],['ചിന്ത, ഉറക്കക്കുറവ്','ചല, രജസ്','വാതം']]],
+  pv:['അണുബാധയ്ക്ക് ശേഷം; ക്രമേണ മാറുന്നു',[],[['Post-viral asthenia','ക്ഷയ','ജ്വരാനന്തര ധാതുക്ഷയം']]],
+  med:['Statin / beta-blocker തുടങ്ങിയ ശേഷം',[],[['Drug effect','—','physician review']]],
+  ckd:['Creatinine ഉയർന്നത്; നീര്, anaemia',[],[['Uraemia','—','refer']]]},
+ t:{cb:[1],h:[1],ts:[1],rf:[1],b:[2,'ദേഹവേദന / metformin / സസ്യാഹാരം']}},
+
+ed:{hx:[['on','തുടക്കം',[['ക്രമേണ, മാസങ്ങൾ / വർഷങ്ങൾ',{vasc:3,horm:1}],['പെട്ടെന്ന്, ഒരു സംഭവത്തിന് ശേഷം',{psy:3}],['പുതിയ മരുന്നിന് ശേഷം',{drug:4}]]],
+  ['pt','രീതി',[['എല്ലാ സാഹചര്യത്തിലും',{vasc:2,horm:1}],['ചില സാഹചര്യത്തിൽ മാത്രം',{psy:3}],['താല്പര്യം തന്നെ കുറവ്',{horm:3}],['ഉദ്ധാരണം ശരി, സ്ഖലനം വേഗം',{pe:4}]]],
+  ['rf','Risk factors',[['ഷുഗർ / BP / കൊളസ്ട്രോൾ',{vasc:3}],['പുകവലി / മദ്യം',{vasc:2}],['ടെൻഷൻ / ബന്ധത്തിലെ പ്രശ്നം',{psy:2,V:1}],['ഒന്നുമില്ല',{psy:1}]]]],
+ d:{vasc:['ക്രമേണ, എല്ലാ സാഹചര്യത്തിലും; രാവിലെ ഉദ്ധാരണം കുറവ്; DM / BP / പുകവലി',['Mild','Moderate','Severe'],[['Endothelial dysfunction, arterial insufficiency','സ്രോതോരോധം, ഗുരു','കഫ-മേദസ്'],['ശുക്രവഹ സ്രോതോ ദൗർബല്യം','ക്ഷയ','വാതം']]],
+  psy:['പെട്ടെന്ന്, സാഹചര്യബന്ധം; രാവിലെ ഉദ്ധാരണം ശരി',[],[['Performance anxiety, sympathetic overdrive','ചല, രജസ്','വാതം (മനോജ ക്ലൈബ്യം)']]],
+  horm:['Libido കുറവ്, ക്ഷീണം; testosterone < 300',[],[['Hypogonadism','ക്ഷയ','ശുക്രക്ഷയം (വാതം)']]],
+  drug:['Beta-blocker / SSRI / finasteride / thiazide',[],[['Drug effect','—','physician review']]],
+  pe:['സ്ഖലനം 1 മിനിറ്റിനുള്ളിൽ, നിയന്ത്രണമില്ല',['Lifelong','Acquired'],[['Serotonergic / hypersensitivity','ഉഷ്ണ, തീക്ഷ്ണ, ചല','പിത്ത-വാതം']]]},
+ t:{h:[1],lp:[1],t:[2,'Libido കുറവ് / ക്ഷീണം ഉണ്ടെങ്കിൽ'],pr:[2,'Testosterone കുറവെങ്കിൽ']}},
+
+heel:{hx:[['ti','വേദന കൂടുന്ന സമയം',[['രാവിലെ ആദ്യ ചുവടുകൾ / ഇരുന്ന് എഴുന്നേൽക്കുമ്പോൾ',{pf:4}],['ദീർഘനേരം നടന്നശേഷം',{pf:1}],['രാത്രി, എരിച്ചിൽ / തരിപ്പ്',{neu:3}],['വിശ്രമത്തിലും രാവിലെ മുറുക്കം + മറ്റ് സന്ധികളും',{spa:3,ama:1}]]],
+  ['si','കൃത്യം എവിടെ',[['മടമ്പിന്റെ അടിഭാഗം, ഉള്ളിൽ',{pf:3}],['മടമ്പിന്റെ പിൻഭാഗം (Achilles)',{spa:2}],['പാദം മുഴുവൻ',{neu:2}]]],
+  ['ch','സ്വഭാവം',[['കുത്തുന്ന, കീറുന്ന വേദന',{V:2}],['ഭാരം, നീര്',{K:1,kav:1}],['എരിച്ചിൽ',{P:1,neu:1}]]]],
+ d:{pf:['രാവിലെ ആദ്യ ചുവടുകളിൽ കടുത്ത വേദന; medial calcaneal tubercle tenderness',['Acute (< 3 മാസം)','Chronic (> 3 മാസം)'],[['Fascia micro-tear, degeneration (fasciosis)','ഖര, രൂക്ഷ, ചല','വാതം'],['Morning stiffness, thickening','സ്ഥിര, ഗുരു','കഫാവരണം']]],
+  neu:['എരിച്ചിൽ, തരിപ്പ്, രാത്രി; DM',[],[['Small-fibre neuropathy','ഉഷ്ണ, ചല','വാത-പിത്തം']]],
+  spa:['Achilles insertion / പല സന്ധികൾ; രാവിലെ മുറുക്കം; HLA-B27',[],[['Enthesitis','ഗുരു, പിച്ഛില','ആമം + വാതം']]]},
+ t:{u:[1],f:[1],x:[2,'സാധാരണ വേണ്ട; spur കണ്ടാലും വേദനയുടെ കാരണം fascia ആണ്'],e:[2,'പല സന്ധികളിലും / നടുവേദന ഉണ്ടെങ്കിൽ']}},
+
+shoulder:{hx:[['on','തുടക്കം',[['ക്രമേണ, കാരണമില്ലാതെ (40–60, DM)',{fro:3}],['ഭാരം എടുത്തതിന് / ഉപയോഗത്തിന് ശേഷം',{cuff:3}],['കഴുത്തുവേദനയോടൊപ്പം',{cerv:3}],['വീഴ്ചയ്ക്ക് ശേഷം',{cuff:2}]]],
+  ['mv','ചലനം',[['എല്ലാ ദിശയിലും പരിമിതം — മറ്റാൾ ഉയർത്തിയാലും പോകില്ല',{fro:4}],['സ്വയം ഉയർത്താൻ വേദന; മറ്റാൾ ഉയർത്തിയാൽ പോകും',{cuff:4}],['ചലനം ശരി; കൈയിലേക്ക് തരിപ്പ്',{cerv:4}]]],
+  ['ti','സമയം',[['രാത്രി, ആ വശത്ത് കിടക്കാൻ പറ്റില്ല',{cuff:2,fro:1}],['എപ്പോഴും മുറുക്കം',{fro:2,kav:1}],['കഴുത്ത് തിരിക്കുമ്പോൾ',{cerv:2}]]]],
+ d:{fro:['എല്ലാ ദിശയിലും active + passive ചലനം കുറവ്, പ്രത്യേകിച്ച് external rotation; DM',['Freezing (വേദന കൂടുതൽ)','Frozen (മുറുക്കം കൂടുതൽ)','Thawing (മാറിവരുന്നു)'],[['Capsular inflammation → fibrosis','സ്ഥിര, കഠിന','കഫാവരണം'],['Pain, muscle wasting','ചല, രൂക്ഷ','വാതം (അംസശോഷം)']]],
+  cuff:['Painful arc 60–120°; passive ചലനം ശരി; Neer / Hawkins +',['Tendinopathy','Partial tear','Full-thickness tear — refer'],[['Tendon degeneration','രൂക്ഷ, ക്ഷയ','വാതം'],['Subacromial bursitis','ഉഷ്ണ, ഗുരു','പിത്ത-കഫം']]],
+  cerv:['കഴുത്തുവേദനയോടെ കൈയിലേക്ക്; Spurling +; തോൾ ചലനം ശരി',[],[['Nerve root compression','ചല','വാതം']]]},
+ t:{h:[1,'Frozen shoulder-ൽ DM screening'],x:[1],us:[2,'Rotator cuff സംശയം'],mr:[3,'Tear സംശയിച്ച് surgery ആലോചിക്കുമ്പോൾ']}}
+};
+
+Object.assign(MPX,{
+bowel:{hx:[['pt','മലശോധനാ രീതി',[['ആഴ്ചയിൽ 3-ൽ താഴെ, കട്ടി',{fc:3}],['ദിവസം 3-ൽ കൂടുതൽ, അയഞ്ഞത്',{chd:3}],['മാറിമാറി — ചിലപ്പോൾ കട്ടി, ചിലപ്പോൾ അയഞ്ഞത്',{ibs:3}],['സാധാരണ; രക്തം / വേദന മാത്രം',{pil:1,fis:1}]]],
+  ['bl','രക്തം',[['ഇല്ല',{}],['വേദനയില്ലാതെ, ചുവന്ന തുള്ളി / ഒഴുക്ക്',{pil:3}],['കടുത്ത വേദനയോടെ, മലത്തിൽ വര',{fis:3}],['കറുത്ത / മലത്തിൽ കലർന്ന്',{chd:2}]]],
+  ['pa','വേദന',[['മലശോധന സമയത്തും ശേഷം മണിക്കൂറുകളും',{fis:3,P:1}],['വയറുവേദന, മലശോധനയോടെ മാറും',{ibs:3,V:1}],['ഇല്ല',{pil:1,fc:1}]]],
+  ['ch','സ്വഭാവം',[['വരണ്ട, കട്ടി, ഗ്യാസ്',{V:2}],['ദുർഗന്ധം, ഒട്ടുന്ന, ദഹനക്കേട്',{ama:2}],['അയഞ്ഞ, മഞ്ഞ, എരിച്ചിൽ',{P:2}]]]],
+ d:{fc:['Rome IV: ആഴ്ചയിൽ < 3, കട്ടി, മുക്കൽ, അപൂർണ ശോധന',[],[['Colonic transit മന്ദം','രൂക്ഷ, ഖര','അപാന വാതം'],['ജലാംശം കുറവ്','രൂക്ഷ','വാതം']]],
+  pil:['വേദനയില്ലാത്ത ചുവന്ന രക്തം; prolapse; proctoscopy-യിൽ കാണാം',['Grade I (prolapse ഇല്ല)','Grade II (തനിയെ തിരിച്ചുകയറും)','Grade III (കൈകൊണ്ട് കയറ്റണം)','Grade IV (കയറ്റാൻ പറ്റില്ല) — refer'],[['Vascular cushion engorgement','ഗുരു, സ്ഥിര','കഫം (ശുഷ്കാർശസ്)'],['Bleeding','ഉഷ്ണ, ദ്രവ','രക്ത-പിത്തം (ആർദ്രാർശസ്)'],['Straining, constipation','രൂക്ഷ, ചല','അപാന വാതം']]],
+  fis:['മലശോധനയിൽ കടുത്ത കീറുന്ന വേദന; posterior midline tear',['Acute (< 6 ആഴ്ച)','Chronic (sentinel tag)'],[['Mucosal tear','ഖര, രൂക്ഷ','വാതം'],['Sphincter spasm, ischaemia','ചല, തീക്ഷ്ണ','വാതം + പിത്തം (എരിച്ചിൽ)']]],
+  ibs:['വയറുവേദന മലശോധനയുമായി ബന്ധം; രീതി മാറൽ; red flags ഇല്ല',['IBS-C','IBS-D','IBS-M'],[['Altered motility','ചല','വാതം'],['Visceral hypersensitivity','ചല, രജസ്','വാതം'],['Loose stool','ദ്രവ, ഉഷ്ണ','പിത്തം']]],
+  chd:['4 ആഴ്ചയിലധികം വയറിളക്കം — malabsorption / IBD / infection ഒഴിവാക്കണം',[],[['Malabsorption / inflammation','ദ്രവ, ഉഷ്ണ','പിത്തം, അഗ്നിമാന്ദ്യം']]],
+  drug:['Iron / calcium / opioid / verapamil',[],[['Drug effect','രൂക്ഷ','വാതം']]]},
+ t:{cb:[1],ts:[1,'Constipation-ൽ'],st:[1],pr:[1,'രക്തം വരുന്നവർക്ക് — clinic-ൽ ചെയ്യാവുന്നത്'],co:[3,'50+ / രക്തം + ഭാരം കുറയൽ / anaemia / രീതി മാറൽ']}},
+
+head:{hx:[['si','എവിടെ',[['ഒരു വശം',{mig:3,clu:2}],['തല മുഴുവൻ / നെറ്റി ചുറ്റും ബാൻഡ് പോലെ',{tth:3}],['കണ്ണിന് ചുറ്റും / നെറ്റി, മുഖം',{sin:2,clu:2}],['തലയുടെ പിൻഭാഗം, കഴുത്തിൽ നിന്ന്',{cer:3,tth:1}]]],
+  ['ch','സ്വഭാവം',[['മിടിക്കുന്ന / തുടിക്കുന്ന',{mig:3,P:1}],['ഇറുക്കം, ഭാരം',{tth:2,K:1}],['കുത്തുന്ന, തുളയ്ക്കുന്ന (കടുത്തത്)',{clu:3,V:1}],['ഭാരം, മന്ദത',{sin:2,K:2}]]],
+  ['du','ഓരോ തവണയും എത്ര നേരം',[['15 മിനിറ്റ് – 3 മണിക്കൂർ',{clu:3}],['4 – 72 മണിക്കൂർ',{mig:3}],['ദിവസങ്ങൾ, ഏറ്റക്കുറച്ചിലോടെ',{tth:2,moh:2}]]],
+  ['tr','കൂട്ടുന്നത്',[['വെളിച്ചം, ശബ്ദം, വിശപ്പ്, വെയിൽ, ഉറക്കക്കുറവ്',{mig:2,P:1}],['ടെൻഷൻ, സ്ക്രീൻ, ഉറക്കക്കുറവ്',{tth:2,V:1}],['കുനിയൽ, ജലദോഷം',{sin:3}],['കഴുത്ത് ചലനം',{cer:3}]]]],
+ d:{mig:['ഒരു വശം, മിടിപ്പ്, 4–72 മണിക്കൂർ; ഓക്കാനം / പ്രകാശ-ശബ്ദ അസഹ്യത',['Episodic (< 15 ദിവസം / മാസം)','Chronic (≥ 15 ദിവസം)','With aura'],[['Trigeminovascular activation, vasodilation','ഉഷ്ണ, തീക്ഷ്ണ','പിത്തം'],['Neuronal hyperexcitability, ഏകപാർശ്വ','ചല','വാതം']]],
+  tth:['ഇരുവശവും ഇറുക്കം; ഓക്കാനമില്ല; ടെൻഷൻ ബന്ധം',['Episodic','Chronic'],[['Pericranial muscle tension','സ്ഥിര, ഖര','വാതം'],['Stress, sleep loss','ചല, രജസ്','വാതം']]],
+  sin:['മുഖഭാരം, മൂക്കടപ്പ്, കുനിയുമ്പോൾ കൂടും; sinus tenderness',['Acute','Chronic (> 12 ആഴ്ച)'],[['Mucosal congestion, ostial block','ഗുരു, പിച്ഛില','കഫം'],['Infection (purulent)','ഉഷ്ണ','പിത്തം']]],
+  moh:['മാസത്തിൽ ≥ 15 ദിവസം വേദനസംഹാരി; ദിവസേനയുള്ള തലവേദന',[],[['Central sensitisation','ചല, ഉഷ്ണ','വാത-പിത്തം']]],
+  clu:['ഒരു കണ്ണിന് ചുറ്റും അതികഠിനം, 15–180 മിനിറ്റ്, കണ്ണീർ / മൂക്കൊലിപ്പ്',[],[['Hypothalamic / trigeminal-autonomic','തീക്ഷ്ണ','പിത്ത-വാതം']]],
+  cer:['കഴുത്തിൽ നിന്ന് തലയുടെ പിന്നിലേക്ക്; കഴുത്ത് ചലനത്തിൽ',[],[['Upper cervical referral','ചല','വാതം']]]},
+ t:{bp:[1],cb:[1],ey:[1,'Screen ഉപയോഗം / വായനയിൽ തലവേദന'],xs:[2,'Sinus ലക്ഷണങ്ങൾ 10 ദിവസത്തിലധികം'],ct:[3,'Red flags മാത്രം — സാധാരണ migraine / TTH-ക്ക് വേണ്ട']}},
+
+vertigo:{hx:[['ty','എങ്ങനെയുള്ള അനുഭവം',[['ചുറ്റും കറങ്ങുന്നു (vertigo)',{bppv:1,men:1,vn:1}],['കണ്ണിൽ ഇരുട്ട്, വീഴാൻ പോകുന്ന പോലെ',{ohy:2,ana:2,hypo:2}],['ആടുന്ന പോലെ, ബാലൻസ് ഇല്ല',{cerv:1,anx:1}],['തല ഭാരം, അസ്വസ്ഥത',{anx:2}]]],
+  ['du','ഓരോ തവണയും എത്ര നേരം',[['സെക്കൻഡുകൾ (< 1 മിനിറ്റ്)',{bppv:4}],['മിനിറ്റുകൾ – മണിക്കൂറുകൾ',{men:3}],['ദിവസങ്ങളോളം തുടർച്ചയായി',{vn:3}],['എഴുന്നേൽക്കുമ്പോൾ മാത്രം, കുറച്ച് നിമിഷം',{ohy:4}]]],
+  ['tr','കൂട്ടുന്നത്',[['കിടക്കയിൽ തിരിയൽ, തല ഉയർത്തൽ / താഴ്ത്തൽ',{bppv:4}],['എഴുന്നേൽക്കൽ',{ohy:3}],['വിശപ്പ് / ഭക്ഷണം വൈകൽ',{hypo:3}],['ടെൻഷൻ, ആൾക്കൂട്ടം',{anx:3}],['കഴുത്ത് ചലനം',{cerv:3}]]],
+  ['as','കൂടെ',[['ചെവിയിൽ മുഴക്കം / കേൾവിക്കുറവ്',{men:4}],['ഛർദ്ദി',{vn:1,bppv:1,men:1}],['വിയർപ്പ്, വിറയൽ',{hypo:3}],['ഒന്നുമില്ല',{}]]]],
+ d:{bppv:['തല സ്ഥാനം മാറ്റുമ്പോൾ സെക്കൻഡുകൾ മാത്രം; Dix-Hallpike +',['Posterior canal (ഏറ്റവും സാധാരണ)','Horizontal canal'],[['Otoconia canal-ൽ ചലിക്കൽ','ചല, ലഘു','വാതം (ഭ്രമം)']]],
+  men:['മണിക്കൂറുകൾ നീളുന്ന vertigo + tinnitus + കേൾവിക്കുറവ് + ചെവി നിറവ്',[],[['Endolymphatic hydrops','ദ്രവ, ഗുരു','കഫം'],['Vertigo, tinnitus','ചല','വാതം (കർണനാദം)']]],
+  vn:['അണുബാധയ്ക്ക് ശേഷം ദിവസങ്ങൾ നീളുന്ന vertigo, കേൾവി ശരി',[],[['Vestibular nerve inflammation','ചല, ഉഷ്ണ','വാത-പിത്തം']]],
+  ohy:['എഴുന്നേൽക്കുമ്പോൾ ഇരുട്ട്; standing BP 20 mmHg കുറയും',[],[['Autonomic / volume deficit','ചല, ക്ഷയ','വാതം, രസക്ഷയം']]],
+  ana:['Pallor, Hb കുറവ്',[],[['Cerebral hypoxia','ക്ഷയ','രക്തക്ഷയം']]],
+  hypo:['ഷുഗർ മരുന്ന്; വിയർപ്പ്, വിറയൽ; RBS < 70',[],[['Neuroglycopenia','ക്ഷയ','ഓജക്ഷയം']]],
+  cerv:['കഴുത്ത് ചലനത്തോടെ; cervical spondylosis',[],[['Proprioceptive mismatch','ചല','വാതം']]],
+  anx:['ടെൻഷനിൽ; ആടുന്ന തോന്നൽ; examination normal',[],[['Autonomic arousal','ചല, രജസ്','വാതം']]]},
+ t:{bp:[1,'എല്ലാവർക്കും — കിടന്നും നിന്നും'],cb:[1],rb:[1,'DM രോഗി'],ec:[1,'Palpitation / ബോധക്ഷയം / 60+'],au:[2,'Tinnitus / കേൾവിക്കുറവ്']}},
+
+neck:{hx:[['on','തുടക്കം',[['ഉറങ്ങിയെഴുന്നേറ്റപ്പോൾ / ജോലിക്ക് ശേഷം',{mech:3}],['ക്രമേണ, വർഷങ്ങളായി (50+)',{spo:3}],['അപകടം / വീഴ്ച',{mech:1}]]],
+  ['si','വേദന പടരുന്നത്',[['കഴുത്തിൽ മാത്രം',{mech:2,spo:1}],['തോളിലേക്കും പുറത്തേക്കും',{myo:2,mech:1}],['കൈയിലേക്ക്, വിരലുകൾ വരെ',{rad:4}],['തലയുടെ പിന്നിലേക്ക്',{spo:1,mech:1}]]],
+  ['ch','സ്വഭാവം',[['മുറുക്കം, ഭാരം, രാവിലെ കൂടുതൽ',{K:1,kav:2}],['കുത്തൽ, തരിപ്പ്',{V:2,rad:1}],['എരിച്ചിൽ',{P:1}]]]],
+ d:{mech:['Posture / ജോലി ബന്ധം; neuro deficit ഇല്ല',['Acute','Chronic'],[['Muscle / ligament strain','ചല, സ്ഥിര','വാതം (മന്യാഗ്രഹം)']]],
+  spo:['50+; രാവിലെ മുറുക്കം, crepitus; X-ray-ൽ osteophyte',[],[['Disc / facet degeneration','രൂക്ഷ, ഖര','ധാതുക്ഷയജ വാതം'],['Stiffness','സ്ഥിര, ശീത','കഫാവരണം']]],
+  rad:['Dermatomal കൈ വേദന / തരിപ്പ്; Spurling +',['Sensory only','Motor weakness — refer'],[['Nerve root compression','ചല, രൂക്ഷ','വാതം (വിശ്വാചി)']]],
+  myo:['Trapezius trigger points; referred pain',[],[['Muscle knots, ischaemia','സ്ഥിര, ഖര','മാംസഗത വാതം']]]},
+ t:{x:[2,'50+ / 6 ആഴ്ചയിലധികം / പരിക്ക്'],mr:[3,'Motor deficit / myelopathy ലക്ഷണം']}},
+
+urine:{hx:[['ty','പ്രധാന ബുദ്ധിമുട്ട്',[['എരിച്ചിൽ, ഇടയ്ക്കിടെ',{uti:3}],['ധാര ദുർബലം, താമസം, രാത്രി പലതവണ (പുരുഷൻ)',{bph:4}],['കടുത്ത വശംവേദന',{stone:4}],['അളവ് കൂടുതൽ + ദാഹം',{dm:4}],['അറിയാതെ പോകൽ',{sui:2,oab:2}]]],
+  ['du','ദൈർഘ്യം',[['ദിവസങ്ങൾ',{uti:2,stone:1}],['മാസങ്ങൾ / വർഷങ്ങൾ',{bph:2,oab:1,sui:1}]]],
+  ['ch','സ്വഭാവം',[['എരിച്ചിൽ, മഞ്ഞ, ചൂട്',{P:2}],['കലങ്ങിയ, കൊഴുത്ത, ഭാരം',{K:2}],['വേദന, ഇടയ്ക്ക് നിൽക്കൽ',{V:2}]]]],
+ d:{uti:['Dysuria + frequency + urgency; urine-ൽ pus cells / nitrite',['Uncomplicated cystitis','Recurrent (≥ 3 / വർഷം)','Pyelonephritis — urgent'],[['Bacterial mucosal inflammation','ഉഷ്ണ, തീക്ഷ്ണ','പിത്തം (മൂത്രകൃച്ഛ്രം)']]],
+  bph:['50+ പുരുഷൻ; obstructive LUTS; USG-ൽ prostate വലുത്, PVR കൂടുതൽ',['Mild (IPSS ≤ 7)','Moderate (8–19)','Severe (≥ 20) — urology'],[['Stromal / glandular hyperplasia','ഗുരു, സ്ഥിര, കഠിന','കഫം (ഗ്രന്ഥി)'],['Obstruction, retention','ചല വിരോധം','അപാന വാതം']]],
+  stone:['തിരമാല പോലെ വശംവേദന; haematuria; USG-ൽ കല്ല്',['< 5 mm (തനിയെ പോകാം)','5–10 mm','> 10 mm / obstruction — urology'],[['Crystal nucleation','ഗുരു, കഠിന, സ്ഥിര','കഫം'],['Colic','ചല, രൂക്ഷ','വാതം'],['Concentrated urine','ഉഷ്ണ','പിത്തം']]],
+  dm:['Polyuria + polydipsia; urine sugar / RBS ഉയർന്നത്',[],[['Osmotic diuresis','ദ്രവ, ഗുരു','കഫ-മേദസ് (പ്രമേഹം)']]],
+  sui:['ചുമ / തുമ്മൽ / ചാട്ടത്തിൽ ചോർച്ച',[],[['Pelvic floor weakness','ശിഥില','വാതം']]],
+  oab:['Urgency ± ചോർച്ച, frequency; അണുബാധ ഇല്ല',[],[['Detrusor overactivity','ചല','വാതം']]]},
+ t:{ur:[1,'എല്ലാവർക്കും ആദ്യം'],rb:[1],us:[2,'വശംവേദന / പുരുഷൻ 50+ obstructive ലക്ഷണം'],ps:[2,'50+ പുരുഷൻ, LUTS'],uc:[2,'Recurrent UTI / ചികിത്സയിൽ മാറ്റമില്ല']}},
+
+mens:{hx:[['cy','ആർത്തവ ചക്രം',[['ക്രമമായി (21–35 ദിവസം)',{dys:1,hmb:1}],['35 ദിവസത്തിലധികം / ക്രമമില്ല',{pcos:3,meno:1}],['21 ദിവസത്തിൽ താഴെ',{hmb:1,meno:1}],['നിന്നു (12 മാസത്തിലധികം)',{meno:3}]]],
+  ['fl','രക്തത്തിന്റെ അളവ്',[['സാധാരണ',{}],['കൂടുതൽ / കട്ടകൾ / 7 ദിവസത്തിലധികം',{hmb:3,P:1}],['വളരെ കുറവ്',{pcos:1,V:1}]]],
+  ['pa','വേദന',[['ആർത്തവത്തിന് മുമ്പും ആദ്യ 1–2 ദിവസവും',{dys:3}],['കൂടിക്കൂടി വരുന്നു; ബന്ധപ്പെടുമ്പോഴും',{endo:3}],['ഇല്ല',{}]]],
+  ['ot','മറ്റുള്ളവ',[['മുഖക്കുരു, രോമവളർച്ച, ഭാരം കൂടൽ',{pcos:3,K:1}],['ചൂട് പൊങ്ങൽ, വിയർപ്പ്, ഉറക്കക്കുറവ് (45+)',{meno:3}],['വെള്ളപോക്ക്, ചൊറിച്ചിൽ',{wd:3}],['ആർത്തവത്തിന് മുമ്പ് ദേഷ്യം, വീർപ്പ്',{pms:3}]]]],
+ d:{pcos:['Rotterdam: ക്രമമില്ലാത്ത ആർത്തവം + hyperandrogenism + polycystic ovaries (3-ൽ 2)',['Phenotype A (എല്ലാം)','B (ovaries normal)','C (ആർത്തവം ക്രമം)','D (androgen ഇല്ല)'],[['Insulin resistance, hyperinsulinaemia','ഗുരു, സ്നിഗ്ധ, പിച്ഛില','കഫ-മേദസ്'],['Anovulation, follicle arrest','സ്രോതോരോധം','കഫാവൃത അപാന വാതം'],['Androgen excess (acne, hirsutism)','ഉഷ്ണ','പിത്താനുബന്ധം']]],
+  dys:['ആർത്തവത്തോടൊപ്പം വേദന; pelvic pathology ഇല്ല',['Mild','Moderate','Severe'],[['Prostaglandin, myometrial spasm','ചല, രൂക്ഷ','അപാന വാതം (ഉദാവർത്തം)']]],
+  hmb:['> 80 ml / > 7 ദിവസം / കട്ടകൾ; fibroid / hormonal',[],[['Endometrial / vascular excess','ഉഷ്ണ, ദ്രവ, തീക്ഷ്ണ','പിത്ത-രക്തം']]],
+  endo:['കൂടിവരുന്ന വേദന, dyspareunia, infertility; endometrioma',[],[['Ectopic endometrium, inflammation','ഉഷ്ണ, സ്ഥിര','പിത്ത-കഫം'],['Pain','ചല','വാതം']]],
+  meno:['45+; ആർത്തവം ക്രമംതെറ്റൽ / നിൽക്കൽ; vasomotor ലക്ഷണങ്ങൾ',['Perimenopause','Postmenopause'],[['Oestrogen decline','ക്ഷയ, രൂക്ഷ','വാതം (ധാതുക്ഷയം)'],['Hot flushes','ഉഷ്ണ','പിത്തം']]],
+  wd:['ചൊറിച്ചിൽ / ദുർഗന്ധമുള്ള വെള്ളപോക്ക്',[],[['Vaginal infection / discharge','പിച്ഛില, ശ്വേത','കഫം']]],
+  pms:['ആർത്തവത്തിന് മുമ്പ് മാത്രം; ആർത്തവത്തോടെ മാറും',[],[['Hormonal sensitivity','ചല, ഉഷ്ണ','വാത-പിത്തം']]]},
+ t:{cb:[1],ts:[1],us:[2,'ആർത്തവം ക്രമംതെറ്റൽ / വേദന / അമിത രക്തം'],hm:[2,'PCOS / menopause സംശയം — ആർത്തവത്തിന്റെ 2–5 ദിവസം'],hv:[2,'വെള്ളപോക്ക് ചികിത്സയിൽ മാറാത്തത്']}},
+
+hair:{hx:[['pt','രീതി',[['തല മുഴുവൻ കനം കുറയൽ, ചീകുമ്പോൾ ധാരാളം',{te:3,def:1,thy:1}],['മുൻവശം / മുകൾഭാഗം',{aga:3}],['വട്ടത്തിലുള്ള പാടുകൾ',{aa:4}],['താരൻ, ചൊറിച്ചിൽ കൂടുതൽ',{sd:3}]]],
+  ['on','തുടക്കം',[['2–3 മാസം മുമ്പ് പനി / പ്രസവം / സർജറി / ടെൻഷൻ / ഡയറ്റ്',{te:4}],['വർഷങ്ങളായി ക്രമേണ',{aga:3}],['പെട്ടെന്ന്, ആഴ്ചകൾക്കുള്ളിൽ',{aa:2,te:1}]]],
+  ['ch','സ്വഭാവം',[['വരണ്ട, പൊട്ടുന്ന',{V:2}],['അകാല നര, തലയിൽ ചൂട്',{P:2}],['എണ്ണമയം, താരൻ, ഭാരം',{K:2}]]]],
+ d:{te:['Trigger-ന് 2–3 മാസം ശേഷം diffuse shedding; pull test +',['Acute (< 6 മാസം)','Chronic'],[['Anagen → telogen shift','ചല, ഉഷ്ണ','പിത്ത-വാതം'],['Nutritional depletion','ക്ഷയ','അസ്ഥി ധാതു (കേശം മലം)']]],
+  aga:['Pattern: പുരുഷന് മുൻവശം / vertex; സ്ത്രീക്ക് നടുവരി വീതി',['Norwood / Ludwig I','II','III+'],[['DHT follicle miniaturisation','ഉഷ്ണ, തീക്ഷ്ണ','ഭ്രാജക പിത്തം'],['Follicle atrophy','ക്ഷയ','വാതം']]],
+  aa:['വട്ടത്തിലുള്ള മിനുസമുള്ള കഷണ്ടി; exclamation-mark hairs',['Patchy','Totalis / universalis'],[['Autoimmune follicle attack','ഉഷ്ണ','പിത്തം'],['Follicle blockage','സ്ഥിര','കഫ-രക്ത (ഇന്ദ്രലുപ്തം)']]],
+  sd:['എണ്ണമയമുള്ള മഞ്ഞ ശൽക്കം, ചൊറിച്ചിൽ',[],[['Malassezia, sebum','സ്നിഗ്ധ, പിച്ഛില','കഫം'],['Itch, scaling','രൂക്ഷ, ചല','വാതം (ദാരുണകം)']]],
+  def:['Iron (ferritin < 30) / Vit D / B12 കുറവ്',[],[['Nutritional deficiency','ക്ഷയ','ധാതുക്ഷയം']]],
+  thy:['Thyroid ലക്ഷണങ്ങൾ; TSH abnormal',[],[['Hypothyroid follicle arrest','മന്ദ, ശീത','കഫം']]],
+  pcos:['സ്ത്രീ; PCOS ലക്ഷണങ്ങൾ',[],[['Androgen excess','ഉഷ്ണ','പിത്തം + കഫ-മേദസ്']]]},
+ t:{cb:[1,'Ferritin ഉൾപ്പെടെ'],ts:[1],vd:[2],hm:[2,'സ്ത്രീ, PCOS / androgen ലക്ഷണങ്ങൾ']}},
+
+sleep:{hx:[['ty','ഉറക്കപ്രശ്നം',[['ഉറക്കം വരാൻ താമസം',{ins:2,anx:2}],['ഇടയ്ക്ക് ഉണരും',{ins:2,sec:1}],['പുലർച്ചെ നേരത്തെ ഉണരും, പിന്നെ ഉറക്കമില്ല',{dep:3}],['ഉറങ്ങിയാലും ക്ഷീണം, പകൽ ഉറക്കം',{osa:3}],['കാലിൽ അസ്വസ്ഥത കാരണം',{rls:4}]]],
+  ['du','എത്ര നാളായി',[['ഒരു മാസത്തിൽ താഴെ',{ins:1}],['3 മാസത്തിലധികം, ആഴ്ചയിൽ 3+ രാത്രി',{ins:3}]]],
+  ['mo','മനസ്സ്',[['വേവലാതി, പേടി',{anx:3}],['മടുപ്പ്, താല്പര്യക്കുറവ്',{dep:3}],['ചിന്ത ഓടിക്കൊണ്ടിരിക്കും',{ins:1,V:1}],['സാധാരണ',{}]]]],
+ d:{ins:['3 മാസത്തിലധികം, ആഴ്ചയിൽ ≥ 3 രാത്രി; പകൽ ബുദ്ധിമുട്ട്',['Short-term','Chronic'],[['Hyperarousal (HPA axis)','ചല, രൂക്ഷ','വാതം'],['Tarpaka kapha ക്ഷയം','ക്ഷയ','കഫക്ഷയം (അനിദ്ര)']]],
+  dep:['മനസ്സ് മടുപ്പ് / anhedonia ≥ 2 ആഴ്ച; PHQ-9 ≥ 10',['Mild','Moderate','Severe — refer'],[['Monoamine deficit','തമസ്, ഗുരു','കഫം'],['Early waking, ചിന്ത','ചല','വാതം']]],
+  anx:['അമിത വേവലാതി ≥ 6 മാസം; GAD-7 ≥ 10',['Mild','Moderate','Severe'],[['Sympathetic arousal','ചല, രജസ്','വാതം (പ്രാണ / വ്യാന)']]],
+  osa:['കൂർക്കംവലി + ശ്വാസം നിൽക്കൽ + പകൽ ഉറക്കം; obesity',['Mild','Moderate','Severe'],[['Upper airway collapse','ഗുരു, സ്നിഗ്ധ','കഫ-മേദസ്'],['Hypoxia','—','പ്രാണ വാതം']]],
+  rls:['രാത്രി കാലിൽ അസ്വസ്ഥത, അനക്കിയാൽ ആശ്വാസം; ferritin കുറവ്',[],[['Dopaminergic / iron deficit','ചല','വാതം']]],
+  sec:['വേദന / nocturia / ചുമ മൂലം',[],[['Primary disease','—','മൂലരോഗം']]]},
+ t:{ts:[1],cb:[1,'Ferritin ഉൾപ്പെടെ (RLS)'],sc:[1,'Clinic-ൽ 2 മിനിറ്റ് — എല്ലാവർക്കും'],ps:[3,'OSA സംശയം']}},
+
+meta:{hx:[['wg','ഭാരം',[['ക്രമേണ, വർഷങ്ങളായി',{ob:2}],['പെട്ടെന്ന് കൂടി (മാസങ്ങൾ)',{thy:2,pcos:1}],['വയറിന് ചുറ്റും മാത്രം',{ir:3}]]],
+  ['ha','ശീലങ്ങൾ',[['വ്യായാമമില്ല, ഇരുന്നുള്ള ജോലി',{ob:2,K:1}],['രാത്രി വൈകി ഭക്ഷണം, മധുരം, എണ്ണ',{ob:1,ir:1,ama:1}],['പകലുറക്കം',{K:2}],['മദ്യം',{nafld:2}]]],
+  ['fh','കുടുംബം',[['DM / ഹൃദ്രോഗം കുടുംബത്തിൽ',{ir:2}],['ഒന്നുമില്ല',{}]]]],
+ d:{ob:['BMI ≥ 25 (ഏഷ്യൻ cut-off) / അരവണ്ണം കൂടുതൽ',['Overweight (BMI 23–24.9)','Obesity I (25–29.9)','Obesity II (≥ 30)'],[['Adipocyte hypertrophy','ഗുരു, സ്നിഗ്ധ, മന്ദ','കഫ-മേദസ്'],['Meda-ദ്ധാത്വഗ്നിമാന്ദ്യം','മന്ദ','ആമ-മേദസ്'],['Obstructed vata','—','മേദോവൃത വാതം (അമിത വിശപ്പ്)']]],
+  ir:['Central obesity + FBS 100–125 / HbA1c 5.7–6.4 / acanthosis',['Prediabetes','Metabolic syndrome'],[['Insulin resistance','ഗുരു, പിച്ഛില','കഫ-മേദോ ദുഷ്ടി (പ്രമേഹ പൂർവരൂപം)']]],
+  nafld:['USG fatty liver; SGPT ഉയർന്നത്; മദ്യമില്ല / കുറവ്',['Grade 1','Grade 2','Grade 3 / fibrosis — refer'],[['Hepatic steatosis','സ്നിഗ്ധ, ഗുരു','കഫ-മേദസ്'],['Inflammation (NASH)','ഉഷ്ണ','രഞ്ജക പിത്തം']]],
+  dl:['LDL / TG ഉയർന്നത്',[],[['Lipid excess','സ്നിഗ്ധ, ഗുരു, പിച്ഛില','ആമ-മേദസ്']]],
+  thy:['TSH ഉയർന്നത്',[],[['Low metabolism','മന്ദ, ശീത','കഫം']]],
+  pcos:['സ്ത്രീ; PCOS ലക്ഷണങ്ങൾ',[],[['Insulin resistance','ഗുരു','കഫ-മേദസ്']]]},
+ t:{fb:[1],lp:[1],lf:[1],ts:[1],us:[2,'SGPT ഉയർന്നത് / DM / obesity']}},
+
+thyroid:{hx:[['sx','പ്രധാന ലക്ഷണങ്ങൾ',[['ക്ഷീണം, ഭാരം കൂടൽ, തണുപ്പ്, മലബന്ധം',{hypo:3}],['നെഞ്ചിടിപ്പ്, ഭാരം കുറയൽ, ചൂട്, വിറയൽ',{hyper:4}],['കഴുത്തിൽ മുഴ മാത്രം',{goit:3}],['Thyroxine കഴിച്ചിട്ടും ലക്ഷണം',{und:3}]]],
+  ['on','തുടക്കം',[['ക്രമേണ',{hypo:1,goit:1}],['പ്രസവശേഷം',{pp:4}],['ആഴ്ചകൾക്കുള്ളിൽ',{hyper:1}]]],
+  ['ch','സ്വഭാവം',[['ഭാരം, മന്ദത, നീര്',{K:2}],['ചൂട്, ദേഷ്യം, വിയർപ്പ്',{P:2}],['ഉത്കണ്ഠ, ഉറക്കക്കുറവ്, വരൾച്ച',{V:2}]]]],
+ d:{hypo:['TSH ഉയർന്നത് ± Free T4 കുറവ്; anti-TPO + (Hashimoto)',['Subclinical (TSH 4.5–10)','Overt (T4 കുറവ്)'],[['Thyroid hormone deficit, BMR കുറവ്','മന്ദ, ശീത, ഗുരു','കഫം'],['Myxoedema','ഗുരു, സ്ഥിര, പിച്ഛില','കഫ-മേദസ്'],['ധാത്വഗ്നിമാന്ദ്യം','മന്ദ','ആമം']]],
+  hyper:['TSH < 0.4, Free T4 ഉയർന്നത്; tremor, tachycardia',[],[['Excess hormone, hypermetabolism','ഉഷ്ണ, തീക്ഷ്ണ','പിത്തം'],['Tissue wasting','ക്ഷയ, ചല','വാതം']]],
+  goit:['കഴുത്തിലെ മുഴ; USG / FNAC',['Diffuse','Nodular — FNAC'],[['Glandular hyperplasia','ഗുരു, സ്ഥിര','കഫ-മേദസ് (ഗളഗണ്ഡം)']]],
+  und:['Thyroxine കഴിച്ചിട്ടും TSH ഉയർന്നത്',[],[['Inadequate replacement','മന്ദ','കഫം']]],
+  pp:['പ്രസവശേഷം 1 വർഷത്തിനകം',[],[['Autoimmune thyroiditis','ഉഷ്ണ → മന്ദ','പിത്തം → കഫം']]]},
+ t:{ts:[1,'എല്ലാവർക്കും ആദ്യം — വെറുംവയറ്റിൽ വേണ്ട'],t4:[1,'TSH abnormal ആണെങ്കിൽ'],ab:[2],us:[2,'മുഴ ഉണ്ടെങ്കിൽ']}},
+
+cardio:{hx:[['ty','പ്രധാന ലക്ഷണം',[['നെഞ്ചുവേദന / ഭാരം',{ang:2,msk:1,gerd:1}],['നെഞ്ചിടിപ്പ്',{arr:2,anx:2,thy:1}],['കിതപ്പ്',{hf:2,ana:2,ang:1}]]],
+  ['tr','വരുന്നത്',[['അദ്ധ്വാനത്തിൽ, വിശ്രമിച്ചാൽ മാറും',{ang:4}],['കിടക്കുമ്പോൾ',{hf:3,gerd:1}],['ടെൻഷനിൽ',{anx:3}],['ഭക്ഷണശേഷം',{gerd:3}],['അമർത്തുമ്പോൾ / തിരിയുമ്പോൾ',{msk:4}],['കാരണമില്ലാതെ, പെട്ടെന്ന് തുടങ്ങി നിൽക്കും',{arr:3}]]],
+  ['ch','വേദനയുടെ സ്വഭാവം',[['അമർത്തൽ / ഭാരം, കൈയിലേക്കും താടിയിലേക്കും',{ang:3}],['എരിച്ചിൽ',{gerd:2,P:1}],['കുത്തുന്ന, ഒരു വിരൽ കൊണ്ട് കാണിക്കാവുന്ന',{msk:2,anx:1}]]]],
+ d:{ang:['അദ്ധ്വാനത്തിൽ നെഞ്ചിൽ ഭാരം, വിശ്രമത്തിൽ മാറും; risk factors; ECG / TMT',['Stable angina','Unstable — അടിയന്തരം'],[['Coronary atherosclerosis','ഗുരു, സ്ഥിര, പിച്ഛില','കഫ-മേദോ സ്രോതോരോധം'],['Ischaemic pain','ചല','വ്യാന വാതം — refer']]],
+  hf:['Orthopnoea, PND, നീര്, raised JVP; ECHO-യിൽ EF കുറവ്',['NYHA I','II','III','IV'],[['Pump failure, congestion','ദ്രവ, ഗുരു','കഫം — refer']]],
+  arr:['പെട്ടെന്ന് തുടങ്ങി നിൽക്കുന്ന / ക്രമമില്ലാത്ത മിടിപ്പ്; ECG / Holter',[],[['Electrical instability','ചല','വ്യാന വാതം — refer']]],
+  ana:['Pallor, Hb കുറവ്',[],[['Hyperdynamic circulation','ക്ഷയ','രക്തക്ഷയം']]],
+  anx:['ടെൻഷനിൽ, examination / ECG normal',[],[['Sympathetic arousal','ചല, രജസ്','വാതം']]],
+  gerd:['ECG normal ശേഷം മാത്രം; ഭക്ഷണ / കിടപ്പ് ബന്ധം',[],[['Oesophageal acid','ഉഷ്ണ, അമ്ല','പിത്തം']]],
+  msk:['അമർത്തിയാൽ വേദന; ചലനത്തിൽ',[],[['Costochondral strain','ചല','മാംസഗത വാതം']]],
+  thy:['TSH < 0.4; വിറയൽ, ഭാരം കുറയൽ',[],[['Hypermetabolism','ഉഷ്ണ','പിത്തം']]]},
+ t:{ec:[1,'എല്ലാ നെഞ്ചുവേദനയ്ക്കും ആദ്യം'],cb:[1],ts:[1],eh:[2,'കിതപ്പ് / murmur / ECG abnormal'],tm:[2,'Angina സംശയം — cardiology വഴി']}},
+
+legv:{hx:[['si','വേദന / പ്രശ്നം എവിടെ',[['കാൽവണ്ണ — നടക്കുമ്പോൾ, നിന്നാൽ മാറും',{pad:4}],['കാൽ മുഴുവൻ കഴപ്പ് / ഭാരം — നിൽക്കുമ്പോൾ',{vv:3}],['നടുവിൽ നിന്ന് കാലിലേക്ക്',{rad:4}],['പാദങ്ങളിൽ എരിച്ചിൽ / തരിപ്പ്',{neu:3}],['രാത്രി കോച്ചിപ്പിടുത്തം',{cr:4}]]],
+  ['sk','ചർമ്മം',[['ഞരമ്പ് തടിച്ച്',{vv:3}],['കണങ്കാലിന് ചുറ്റും കറുപ്പ് / വ്രണം',{cvi:4}],['വിളറി, തണുത്ത്, രോമം കുറവ്',{pad:3}],['സാധാരണ',{}]]],
+  ['ch','സ്വഭാവം',[['ഭാരം, നീര്',{K:2}],['എരിച്ചിൽ, ചുവപ്പ്',{P:2}],['കോച്ചൽ, കുത്തൽ',{V:2}]]]],
+ d:{vv:['നിൽക്കുമ്പോൾ തടിച്ച, പിണഞ്ഞ ഞരമ്പുകൾ; വൈകുന്നേരം കഴപ്പ്',['C2 (varicose)','C3 (oedema)','C4 (skin changes)'],[['Valve incompetence, venous dilatation','ശിഥില, ചല','വാതം'],['Stasis, ഭാരം','ഗുരു, സ്ഥിര','കഫം']]],
+  cvi:['Pigmentation, lipodermatosclerosis, venous ulcer',['C4','C5 (healed ulcer)','C6 (active ulcer)'],[['Chronic venous hypertension','ഗുരു','കഫം'],['Skin inflammation','ഉഷ്ണ','രക്ത-പിത്തം']]],
+  pad:['Claudication; pulses കുറവ്; ABI < 0.9; DM / പുകവലി',['Claudication','Rest pain','Ulcer / gangrene — urgent'],[['Atherosclerotic stenosis','ഗുരു, സ്ഥിര','കഫ-മേദോ സ്രോതോരോധം'],['Ischaemic pain','ചല','വാതം (വാതരക്ത)']]],
+  cr:['രാത്രി പേശി കോച്ചൽ; electrolyte / statin / diuretic',[],[['Neuromuscular hyperexcitability','ചല, രൂക്ഷ','വാതം (ഖല്ലി)']]],
+  rad:['നടുവേദനയോടെ dermatomal; SLR +',[],[['Nerve root compression','ചല','വാതം (ഗൃധ്രസി)']]],
+  neu:['Glove-stocking തരിപ്പ് / എരിച്ചിൽ; DM',[],[['Peripheral neuropathy','ഉഷ്ണ, ചല','വാത-പിത്തം']]]},
+ t:{ca:[1,'കോച്ചിപ്പിടുത്തത്തിന്'],ab:[1,'Claudication / DM / പുകവലി — BP cuff, Doppler കൊണ്ട്'],fb:[1],dp:[3,'Ulcer / surgery ആലോചന / DVT സംശയം (urgent)']}}
+});
+
+/* test info: [എന്ത് / എന്തിന്, എങ്ങനെ / തയ്യാറെടുപ്പ്, Normal / വ്യാഖ്യാനം] */
+const TI={
+'Serum uric acid':['Gout സാധ്യത നോക്കാൻ','Blood test; 8 മണിക്കൂർ fasting നല്ലത്','പുരുഷൻ 3.4–7.0, സ്ത്രീ 2.4–6.0 mg/dl. Acute attack സമയത്ത് normal ആകാം — 2 ആഴ്ച കഴിഞ്ഞ് വീണ്ടും'],
+'ESR / CRP':['Inflammation ഉണ്ടോ (RA, spondyloarthritis, infection)','Blood test; തയ്യാറെടുപ്പ് വേണ്ട','ESR: പുരുഷൻ < 15–20, സ്ത്രീ < 20–30 mm/hr (പ്രായത്തിനനുസരിച്ച് കൂടും); CRP < 5 mg/L'],
+'RA factor':['Rheumatoid arthritis screening','Blood test','Negative / < 14 IU/ml. ആരോഗ്യമുള്ള പ്രായമായവരിലും 5–10% പോസിറ്റീവ് — ഒറ്റയ്ക്ക് diagnosis അല്ല'],
+'X-ray knee (standing AP + lateral)':['OA grade, joint space, osteophyte','നിന്നുകൊണ്ട് (weight-bearing) എടുക്കണം — കിടന്നെടുത്താൽ joint space തെറ്റായി കാണും','KL 0–4 grading; erosion → RA'],
+'Anti-CCP':['RA ഉറപ്പിക്കാൻ — RF-നേക്കാൾ specific (~95%)','Blood test','< 20 U/ml negative'],
+'MRI knee':['Meniscus / ligament tear','Scan, 20–30 മിനിറ്റ്; metal implant / pacemaker ഉണ്ടെങ്കിൽ പറയണം','Tear grade; OA-ക്ക് ആവശ്യമില്ല'],
+'X-ray LS spine':['Spondylosis, alignment, fracture, sacroiliitis','AP + lateral; ഗർഭിണികൾക്ക് പാടില്ല','Disc space, osteophyte; 40+ ൽ മിക്കവർക്കും degeneration കാണും — ലക്ഷണവുമായി ചേർത്ത് മാത്രം'],
+'Urine routine':['അണുബാധ, രക്തം, ഷുഗർ, protein','രാവിലത്തെ ആദ്യ മൂത്രം, മധ്യഭാഗം (midstream) വൃത്തിയുള്ള കുപ്പിയിൽ','Pus cells < 5/hpf, RBC nil, sugar / albumin nil'],
+'HLA-B27':['Ankylosing spondylitis / spondyloarthritis സാധ്യത','Blood test (genetic)','Positive ആയാൽ സാധ്യത കൂടും; ആരോഗ്യമുള്ളവരിലും 6–8% പോസിറ്റീവ്'],
+'MRI LS spine':['Disc prolapse, nerve root compression, stenosis','Scan; claustrophobia / metal ഉണ്ടെങ്കിൽ പറയണം','ലക്ഷണമില്ലാത്തവരിലും disc bulge സാധാരണം — clinical finding-മായി ചേരണം'],
+'KOH mount (scraping)':['Fungal infection ഉറപ്പിക്കാൻ — ചെലവ് കുറഞ്ഞ, വേഗമുള്ള ടെസ്റ്റ്','പാടിന്റെ അരികിൽ നിന്ന് ചുരണ്ടിയെടുക്കുന്നു; 1 ആഴ്ച മുമ്പ് antifungal ക്രീം നിർത്തണം','Hyphae കണ്ടാൽ positive'],
+'CBC (eosinophils)':['Allergy / parasites','Blood test','Eosinophils 1–6% (< 500/µl)'],
+'FBS / HbA1c':['Diabetes','FBS: 8–10 മണിക്കൂർ fasting; HbA1c: fasting വേണ്ട','FBS < 100 normal, 100–125 prediabetes, ≥ 126 DM. HbA1c < 5.7 normal, 5.7–6.4 prediabetes, ≥ 6.5 DM'],
+'LFT · RFT · TSH':['കരൾ, കിഡ്നി, thyroid — systemic itch / chronic urticaria കാരണം','Blood test; fasting നല്ലത്','SGPT < 40, creatinine 0.6–1.2, TSH 0.4–4.5'],
+'Skin biopsy':['Diagnosis സംശയമുള്ള ചർമ്മരോഗം','Local anaesthesia, 3–4 mm punch; dermatologist','Histopathology report'],
+'CBC (Hb)':['Anaemia','Blood test','Hb: പുരുഷൻ 13–17, സ്ത്രീ 12–15 g/dl'],
+'H. pylori stool antigen':['H. pylori infection','മലം sample; 2 ആഴ്ച മുമ്പ് PPI (pantoprazole…), 4 ആഴ്ച മുമ്പ് antibiotic നിർത്തണം','Negative normal'],
+'USG abdomen':['Gallstone, fatty liver, kidney, മുഴകൾ','6 മണിക്കൂർ fasting; മൂത്രസഞ്ചി നിറച്ച്','Normal / കണ്ടെത്തലുകൾ report-ൽ'],
+'LFT':['കരൾ പ്രവർത്തനം','Blood test; fasting നല്ലത്','SGPT / SGOT < 40, bilirubin < 1.2, ALP 40–130'],
+'Upper GI endoscopy':['Ulcer, oesophagitis, malignancy; biopsy','6–8 മണിക്കൂർ fasting; തൊണ്ടയിൽ local spray; 10 മിനിറ്റ്','Gastroenterologist report'],
+'Peak flow / spirometry':['Asthma (reversible) vs COPD (fixed) obstruction','ആഴത്തിൽ ശ്വാസമെടുത്ത് ശക്തിയായി ഊതുക; salbutamol-ന് മുമ്പും ശേഷവും','FEV1/FVC < 0.7 = obstruction; bronchodilator-ന് ശേഷം 12% + 200 ml കൂടിയാൽ reversible (asthma)'],
+'Chest X-ray':['TB, pneumonia, COPD, heart size','PA view; ഗർഭിണികൾക്ക് ശ്രദ്ധ','Normal / infiltrate / cardiomegaly'],
+'Sputum AFB / CBNAAT':['TB ഉറപ്പിക്കാൻ — സർക്കാർ ആശുപത്രിയിൽ സൗജന്യം','രാവിലെ ആഴത്തിൽ ചുമച്ച് കഫം (ഉമിനീരല്ല) — 2 sample','Positive = TB → DOTS-ലേക്ക് refer'],
+'ECG / ECHO':['ഹൃദയത്തിന്റെ താളവും പ്രവർത്തനവും','ECG 5 മിനിറ്റ്; ECHO ultrasound 20 മിനിറ്റ്','ECHO: EF > 55% normal'],
+'HbA1c / FBS':['Diabetes നിയന്ത്രണം','HbA1c: fasting വേണ്ട','HbA1c < 6.5 normal range; DM രോഗിക്ക് ലക്ഷ്യം < 7'],
+'TSH':['Thyroid പ്രവർത്തനം','Blood test; ഏത് സമയവും; thyroxine കഴിക്കുന്നവർ ആ ദിവസത്തെ dose test-ന് ശേഷം','0.4–4.5 mIU/L'],
+'Vitamin B12':['B12 കുറവ് (neuropathy, anaemia)','Blood test','200–900 pg/ml; 200–300 borderline'],
+'Nerve conduction study':['Neuropathy / carpal tunnel ഉറപ്പിക്കാൻ','ചെറിയ electric pulses — neurologist; 30–45 മിനിറ്റ്','Conduction velocity / latency report'],
+'Urine albumin':['കിഡ്നിയിലൂടെ protein ചോർച്ച','രാവിലത്തെ മൂത്രം; dipstick അല്ലെങ്കിൽ ACR','Negative / ACR < 30 mg/g'],
+'Serum creatinine':['കിഡ്നി പ്രവർത്തനം','Blood test','0.6–1.2 mg/dl; eGFR > 60 normal'],
+'LFT + albumin':['കരൾ, protein നില','Blood test','Albumin 3.5–5.0 g/dl'],
+'Venous Doppler':['DVT, venous reflux','Ultrasound, 30 മിനിറ്റ്','Reflux > 0.5 sec abnormal'],
+'CBC + Hb':['Anaemia, infection','Blood test','Hb: പുരുഷൻ 13–17, സ്ത്രീ 12–15 g/dl'],
+'Vitamin B12 / Vitamin D':['B12, Vit D കുറവ്','Blood test','B12 200–900 pg/ml; Vit D 30–100 ng/ml (< 20 deficiency)'],
+'Lipid profile':['കൊളസ്ട്രോൾ, triglycerides','10–12 മണിക്കൂർ fasting','LDL < 100, TG < 150, HDL > 40 (പുരുഷൻ) / > 50 (സ്ത്രീ) mg/dl'],
+'Serum testosterone (morning)':['Hypogonadism','രാവിലെ 8–10 മണിക്ക് blood test','300–1000 ng/dl; < 300 low (2 തവണ ഉറപ്പിക്കണം)'],
+'TSH + prolactin':['Hormonal ED / ആർത്തവ പ്രശ്നം','Blood test; prolactin രാവിലെ, വിശ്രമിച്ച ശേഷം','Prolactin: പുരുഷൻ < 15, സ്ത്രീ < 25 ng/ml'],
+'FBS':['Diabetes screening','8–10 മണിക്കൂർ fasting','< 100 normal, ≥ 126 DM'],
+'X-ray heel (lateral)':['Calcaneal spur, fracture','Lateral view','Spur ലക്ഷണമില്ലാത്തവരിലും സാധാരണം — വേദനയുടെ കാരണമാകണമെന്നില്ല'],
+'ESR / HLA-B27':['Spondyloarthritis (enthesitis)','Blood test','ESR ഉയർന്നത് + HLA-B27 + → സാധ്യത'],
+'X-ray shoulder / cervical spine':['Arthritis, calcification, cervical spondylosis','AP + lateral','Frozen shoulder-ൽ X-ray normal ആയിരിക്കും'],
+'USG shoulder':['Rotator cuff tear / tendinopathy, bursitis','Ultrasound 15 മിനിറ്റ്; ചെലവ് കുറഞ്ഞത്, MRI-ക്ക് മുമ്പ്','Tear / tendinosis report'],
+'MRI shoulder':['Cuff tear വിശദമായി, labrum','Scan','Surgery ആലോചിക്കുമ്പോൾ മാത്രം'],
+'Stool routine + occult blood':['അണുബാധ, രക്തം, malabsorption','മലം sample; occult blood-ന് 3 ദിവസം മുമ്പ് ചുവന്ന മാംസം ഒഴിവാക്കുക','Occult blood negative; ova / cyst nil'],
+'Proctoscopy':['Piles / fissure നേരിട്ട് കാണാൻ','Clinic-ൽ, ഇടതുവശം ചരിഞ്ഞ് കിടന്ന് — 2 മിനിറ്റ്; fissure-ൽ വേദന കാരണം ചെയ്യരുത്','Piles grade / fissure'],
+'Colonoscopy':['വൻകുടലിലെ രക്തസ്രാവ കാരണം, polyp, cancer, IBD','തലേദിവസം bowel prep; sedation','Gastroenterologist report'],
+'BP recording':['High BP തലവേദന','5 മിനിറ്റ് വിശ്രമിച്ച്, ഇരുന്ന്, 2 തവണ','< 130/80 normal; ≥ 180/110 urgent'],
+'CBC':['Anaemia, infection','Blood test','Hb, WBC, platelets'],
+'Refraction (eye test)':['കാഴ്ചക്കുറവ് മൂലമുള്ള തലവേദന','Optometrist — 10 മിനിറ്റ്','Refractive error ഉണ്ടെങ്കിൽ കണ്ണട'],
+'X-ray PNS':['Sinusitis','Waters view','Opacity / fluid level'],
+'CT / MRI brain':['Secondary headache — red flags ഉള്ളവർക്ക് മാത്രം','Scan; CT വേഗം, MRI വിശദം','Normal / lesion'],
+'Lying + standing BP':['Orthostatic hypotension','5 മിനിറ്റ് കിടന്ന് BP; പിന്നെ എഴുന്നേറ്റ് 1, 3 മിനിറ്റിൽ BP','Systolic ≥ 20 അല്ലെങ്കിൽ diastolic ≥ 10 കുറഞ്ഞാൽ positive'],
+'RBS':['Blood sugar ഉടൻ','Glucometer — 1 മിനിറ്റ്','< 70 low; > 200 high'],
+'ECG':['ഹൃദയതാളം, ischaemia','5 മിനിറ്റ്, കിടന്ന്','Normal sinus rhythm'],
+'Audiometry':['കേൾവിക്കുറവിന്റെ തരം (Ménière’s)','ENT / audiologist — headphone ടെസ്റ്റ് 20 മിനിറ്റ്','Sensorineural low-frequency loss → Ménière’s'],
+'X-ray cervical spine':['Cervical spondylosis','AP + lateral','40+ ൽ degeneration സാധാരണം'],
+'MRI cervical spine':['Disc / nerve root / cord compression','Scan','Motor deficit / myelopathy ഉണ്ടെങ്കിൽ'],
+'RBS / HbA1c':['Diabetes','RBS ഉടൻ; HbA1c fasting വേണ്ട','RBS ≥ 200 + ലക്ഷണം = DM'],
+'USG KUB (+ PVR, prostate)':['Kidney stone, prostate size, മൂത്രം ബാക്കി (PVR)','മൂത്രസഞ്ചി നിറച്ച്; പിന്നെ മൂത്രമൊഴിച്ച് PVR','PVR < 50 ml normal; prostate < 25 g'],
+'PSA (men 50+)':['Prostate cancer screening','Blood test; 48 മണിക്കൂർ മുമ്പ് സ്ഖലനം / സൈക്കിൾ സവാരി ഒഴിവാക്കുക','< 4 ng/ml (പ്രായമനുസരിച്ച്)'],
+'Urine culture':['ഏത് bacteria, ഏത് antibiotic','Midstream urine, sterile container; antibiotic തുടങ്ങുന്നതിന് മുമ്പ്','< 10⁵ CFU/ml = no significant growth'],
+'USG pelvis':['PCOS, fibroid, cyst, endometrioma','മൂത്രസഞ്ചി നിറച്ച് (transabdominal) / TVS','Ovary volume, follicles, endometrium'],
+'LH / FSH / testosterone / prolactin':['PCOS / menopause hormones','ആർത്തവത്തിന്റെ 2–5 ദിവസം രാവിലെ','LH:FSH > 2 PCOS സൂചന; FSH > 25 menopause'],
+'High vaginal swab':['വെള്ളപോക്കിന്റെ അണുബാധ','Gynaecologist — speculum ഉപയോഗിച്ച്','Candida / bacterial vaginosis / trichomonas'],
+'CBC + ferritin':['Iron കുറവ് (മുടികൊഴിച്ചിൽ, RLS)','Blood test','Ferritin: < 30 ng/ml iron deficiency; മുടിക്ക് ലക്ഷ്യം > 40'],
+'Vitamin D / B12':['Vit D, B12','Blood test','Vit D < 20 deficient; B12 < 200 low'],
+'Hormones (testosterone, LH/FSH) — women':['Androgen excess','ആർത്തവത്തിന്റെ 2–5 ദിവസം','Total testosterone > 50–60 ng/dl high'],
+'PHQ-9 / GAD-7 score':['Depression / anxiety തീവ്രത — clinic-ൽ ചോദ്യാവലി','രോഗിയോട് 9 / 7 ചോദ്യങ്ങൾ, ഓരോന്നിനും 0–3 (കഴിഞ്ഞ 2 ആഴ്ച)','5–9 mild, 10–14 moderate, 15+ moderately severe / severe'],
+'Sleep study':['Obstructive sleep apnoea','രാത്രി ഉറങ്ങുമ്പോൾ sensors (വീട്ടിലോ lab-ലോ)','AHI < 5 normal, 5–15 mild, 15–30 moderate, > 30 severe'],
+'LFT (SGPT)':['Fatty liver / കരൾ inflammation','Blood test','SGPT < 40 U/L'],
+'Free T4':['Thyroid hormone നില','Blood test','0.8–1.8 ng/dl'],
+'Anti-TPO':['Autoimmune (Hashimoto) thyroiditis','Blood test','< 35 IU/ml negative'],
+'USG thyroid':['Goitre / nodule','Ultrasound 10 മിനിറ്റ്','TI-RADS score — nodule > 1 cm ആണെങ്കിൽ FNAC ആലോചിക്കുക'],
+'ECHO':['ഹൃദയപേശി പ്രവർത്തനം (EF), valves','Ultrasound 20 മിനിറ്റ്','EF > 55% normal'],
+'TMT / Holter':['TMT: അദ്ധ്വാനത്തിൽ ischaemia; Holter: 24 മണിക്കൂർ ഹൃദയതാളം','TMT treadmill-ൽ നടന്ന് (cardiologist); Holter 24 മണിക്കൂർ ധരിക്കുന്ന ഉപകരണം','Positive → cardiology'],
+'Serum calcium / Mg / K':['Muscle cramps കാരണം','Blood test','Ca 8.5–10.5 mg/dl; Mg 1.7–2.2; K 3.5–5.0 mEq/L'],
+'Ankle-brachial index':['Peripheral arterial disease','കണങ്കാലിലെയും കൈയിലെയും systolic BP (Doppler) — ankle ÷ arm','0.9–1.3 normal; < 0.9 PAD; < 0.5 severe'],
+'Venous / arterial Doppler':['Venous reflux / DVT / arterial stenosis','Ultrasound 30 മിനിറ്റ്','Radiologist report']
+};
+/* exam guide: [എങ്ങനെ ചെയ്യാം, പോസിറ്റീവ് ആയാൽ] — keyed by exam label */
+const EXH={
+'Crepitus':['മുട്ടിൽ കൈപ്പത്തി വെച്ച് മടക്കി നിവർത്തുക','കിരുകിരുപ്പ് അനുഭവപ്പെടും → cartilage തേയ്മാനം (OA)'],
+'Bony enlargement / varus deformity':['നിന്നുകൊണ്ട് മുട്ടുകൾ നോക്കുക; joint line-ൽ തടിപ്പ്','Bow-leg (varus), എല്ലിന്റെ തടിപ്പ് → OA'],
+'Warm, red, tense swelling':['പുറംകൈ കൊണ്ട് രണ്ട് സന്ധികളുടെ ചൂട് താരതമ്യം ചെയ്യുക','ചൂട് + ചുവപ്പ് → inflammatory (gout / septic / RA flare)'],
+'Boggy synovitis of small joints (MCP/PIP)':['MCP / PIP സന്ധികൾ രണ്ട് വിരൽ കൊണ്ട് അമർത്തുക; squeeze test (MCP-കൾ ഒരുമിച്ച് അമർത്തുക)','സ്പോഞ്ച് പോലെ നീര്, വേദന → RA'],
+'Joint-line tenderness / McMurray +':['മുട്ട് പൂർണമായി മടക്കി, കാൽ തിരിച്ചുകൊണ്ട് പതുക്കെ നിവർത്തുക','Click + വേദന → meniscus tear'],
+'Tophi':['ചെവിയുടെ അരിക്, കൈമുട്ട്, വിരൽ സന്ധികൾ നോക്കുക','വെള്ള / മഞ്ഞ കട്ടിയായ മുഴ → chronic gout'],
+'SLR positive (<60°)':['മലർന്ന് കിടത്തി, മുട്ട് നിവർത്തി കാൽ പതുക്കെ ഉയർത്തുക','30–70°-ൽ മുട്ടിന് താഴേക്ക് വേദന ഇറങ്ങിയാൽ → L5/S1 nerve root (sciatica)'],
+'Paraspinal spasm / tenderness':['നട്ടെല്ലിന്റെ ഇരുവശത്തുമുള്ള പേശികൾ അമർത്തുക','മുറുകിയ, വേദനയുള്ള പേശി → mechanical'],
+'Sensory / motor deficit (L5 / S1)':['പെരുവിരൽ മുകളിലേക്ക് ഉയർത്താൻ (L5), ഉപ്പൂറ്റിയിൽ / കാൽവിരലിൽ നടക്കാൻ (S1) പറയുക; ankle jerk','ബലക്കുറവ് / reflex ഇല്ല → nerve root compression'],
+'Sacroiliac tenderness, lumbar flexion കുറവ്':['SI joint (പൃഷ്ഠത്തിന് മുകളിലെ കുഴി) അമർത്തുക; Schober test (10 cm 15 cm-ൽ താഴെ)','→ spondyloarthritis'],
+'Renal angle tenderness':['ഇരുത്തി, വാരിയെല്ലിന് താഴെ പിൻഭാഗത്ത് മുഷ്ടി കൊണ്ട് പതുക്കെ തട്ടുക','വേദന → kidney stone / infection'],
+'Wheals / dermographism':['നഖം കൊണ്ട് ചർമ്മത്തിൽ വരയ്ക്കുക, 5 മിനിറ്റ് കാത്തിരിക്കുക','വര തടിച്ച് പൊങ്ങിയാൽ → urticaria'],
+'Lichenified / weeping plaques':['പാട് നോക്കി തൊട്ടുനോക്കുക','കട്ടിയായ, വരകൾ തെളിഞ്ഞ ചർമ്മം / ഒലിക്കൽ → eczema'],
+'Silvery scaly plaques, nail pitting':['ശൽക്കം ചുരണ്ടിനോക്കുക; നഖങ്ങളിൽ കുഴികൾ','ചുരണ്ടിയാൽ ചെറിയ രക്തബിന്ദുക്കൾ (Auspitz) → psoriasis'],
+'Annular lesion with active scaly border':['പാടിന്റെ അരിക് ശ്രദ്ധിക്കുക','അരിക് ചുവന്ന് ഉയർന്ന്, നടുവിൽ മാറിവരുന്നു → tinea'],
+'Burrows in finger webs':['വിരലിടുക്ക്, കൈത്തണ്ട നല്ല വെളിച്ചത്തിൽ നോക്കുക','ചെറിയ വളഞ്ഞ വരകൾ → scabies'],
+'Epigastric tenderness':['മലർന്ന് കിടത്തി, കാൽമുട്ട് മടക്കി, വയറിന്റെ മുകൾ നടുഭാഗം അമർത്തുക','വേദന → gastritis / ulcer'],
+'Right hypochondrium tenderness / Murphy +':['വലതുവശം വാരിയെല്ലിന് താഴെ വിരൽ വെച്ച് ആഴത്തിൽ ശ്വാസമെടുക്കാൻ പറയുക','ശ്വാസം പെട്ടെന്ന് നിർത്തിയാൽ → gallbladder'],
+'Pallor':['കണ്ണിന്റെ താഴത്തെ പോള, നഖം, കൈപ്പത്തിയിലെ വരകൾ നോക്കുക','വിളറൽ → anaemia (Hb ഏകദേശം < 10)'],
+'Soft, non-tender abdomen':['വയർ മുഴുവൻ പതുക്കെ അമർത്തുക','മൃദുവും വേദനയില്ലാത്തതും → functional (organic കാരണം കുറവ്)'],
+'Bilateral wheeze (rhonchi)':['Stethoscope — പുറത്ത് ഇരുവശവും, ശക്തിയായി ശ്വാസം പുറത്തുവിടാൻ പറയുക','ചൂളം വിളി ശബ്ദം → bronchospasm (asthma / COPD)'],
+'Basal crepitations':['ശ്വാസകോശത്തിന്റെ താഴ്ഭാഗം (പുറത്ത്) കേൾക്കുക','Velcro / പൊട്ടൽ ശബ്ദം → fluid (heart failure) / fibrosis'],
+'Pale, swollen nasal mucosa':['Torch കൊണ്ട് മൂക്കിനുള്ളിൽ നോക്കുക','വിളറിയ, നീലിച്ച, വീർത്ത mucosa → allergic rhinitis'],
+'Pedal oedema, raised JVP':['കണങ്കാലിൽ 10 സെക്കൻഡ് അമർത്തുക; 45°-ൽ കിടത്തി കഴുത്തിലെ ഞരമ്പ് നോക്കുക','കുഴി + കഴുത്തിലെ ഞരമ്പ് ഉയർന്ന് → heart failure'],
+'SpO₂ < 94%':['Pulse oximeter, വിരലിൽ 30 സെക്കൻഡ്','< 94% → hypoxia; < 90% ഉടൻ refer'],
+'Monofilament / vibration sense കുറവ് (feet)':['10 g monofilament പാദത്തിനടിയിൽ 10 സ്ഥലത്ത്; 128 Hz tuning fork പെരുവിരലിൽ','അറിയാത്ത സ്ഥലങ്ങൾ → neuropathy; ulcer risk'],
+'Ankle reflex absent':['Reflex hammer — കാൽ അൽപം മുകളിലേക്ക് മടക്കി Achilles-ൽ തട്ടുക','ഇല്ലെങ്കിൽ → peripheral neuropathy / S1'],
+'Tinel / Phalen +':['Tinel: കൈത്തണ്ടയുടെ മുൻവശത്ത് തട്ടുക; Phalen: കൈപ്പത്തികളുടെ പിൻഭാഗം ചേർത്ത് 60 സെക്കൻഡ്','വിരലുകളിൽ തരിപ്പ് → carpal tunnel'],
+'Spurling +':['തല ബാധിച്ച വശത്തേക്ക് ചരിച്ച്, മുകളിൽ നിന്ന് പതുക്കെ അമർത്തുക','കൈയിലേക്ക് വേദന ഇറങ്ങിയാൽ → cervical radiculopathy'],
+'SLR +':['മലർന്ന് കിടത്തി, മുട്ട് നിവർത്തി കാൽ ഉയർത്തുക','30–70°-ൽ കാലിലേക്ക് വേദന → lumbar radiculopathy'],
+'Foot pulses കുറവ്':['Dorsalis pedis (പാദത്തിന് മുകളിൽ), posterior tibial (ഉള്ളിലെ കണങ്കാലിന് പിന്നിൽ)','കുറവ് / ഇല്ല → PAD'],
+'Bilateral pitting oedema':['കണങ്കാലിന് മുകളിൽ 10 സെക്കൻഡ് അമർത്തുക','കുഴി നിൽക്കും → fluid retention'],
+'Varicosities / skin pigmentation':['രോഗിയെ നിർത്തി കാൽ നോക്കുക','തടിച്ച ഞരമ്പ്, കണങ്കാലിൽ കറുപ്പ് → venous'],
+'Raised JVP, basal crepts':['45°-ൽ കിടത്തി കഴുത്ത് നോക്കുക; ശ്വാസകോശ അടിഭാഗം കേൾക്കുക','→ heart failure'],
+'Ascites / jaundice':['വയർ വീർപ്പ്, shifting dullness; കണ്ണിന്റെ വെള്ള','→ liver disease'],
+'Non-pitting':['അമർത്തിയാൽ കുഴി വരുന്നില്ല','→ hypothyroid / lymphoedema'],
+'Pallor (conjunctiva / nails)':['താഴത്തെ കൺപോള വലിച്ച് നോക്കുക, നഖങ്ങൾ','വിളറൽ → anaemia'],
+'Dry skin, slow pulse, puffy face':['Pulse എണ്ണുക; ചർമ്മം, മുഖം','Pulse < 60, വരണ്ട ചർമ്മം → hypothyroid'],
+'Goitre':['രോഗിയെ വെള്ളം ഇറക്കാൻ പറഞ്ഞ് കഴുത്തിന്റെ മുൻവശം നോക്കുക, പിന്നിൽ നിന്ന് തൊടുക','ഇറക്കുമ്പോൾ മുകളിലേക്ക് നീങ്ങുന്ന മുഴ → thyroid'],
+'BMI < 18.5':['ഭാരം (kg) ÷ ഉയരം (m)²','< 18.5 underweight'],
+'Obesity / waist ↑':['പൊക്കിളിന് നേരെ അരവണ്ണം അളക്കുക','പുരുഷൻ ≥ 90, സ്ത്രീ ≥ 80 cm → metabolic risk'],
+'Small testes / gynaecomastia':['Examination (സമ്മതത്തോടെ, chaperone)','→ hypogonadism'],
+'Peripheral pulses ↓':['Foot pulses നോക്കുക','കുറവ് → vascular'],
+'Medial calcaneal tubercle tenderness':['മടമ്പിന്റെ അടിയിൽ ഉള്ളിലെ ഭാഗത്ത് തള്ളവിരൽ കൊണ്ട് അമർത്തുക','കൃത്യമായ വേദന → plantar fasciitis'],
+'Achilles insertion tenderness':['മടമ്പിന്റെ പിൻഭാഗത്ത് Achilles ചേരുന്ന സ്ഥലം അമർത്തുക','→ enthesitis'],
+'Sensory loss (sole)':['Pin / cotton കൊണ്ട് പാദത്തിനടിയിൽ','അറിവില്ല → neuropathy'],
+'Passive external rotation restricted':['കൈമുട്ട് ശരീരത്തോട് ചേർത്ത് 90° മടക്കി, ഡോക്ടർ കൈ പുറത്തേക്ക് തിരിക്കുക','ഇരുവശവും താരതമ്യം — 50%-ൽ കൂടുതൽ കുറവ് → frozen shoulder'],
+'Painful arc / Neer +':['കൈ വശത്തുകൂടി മുകളിലേക്ക് ഉയർത്താൻ പറയുക; Neer: ഡോക്ടർ കൈ മുന്നിലൂടെ പൂർണമായി ഉയർത്തുക','60–120°-ൽ മാത്രം വേദന → rotator cuff / impingement'],
+'External / prolapsed pile mass':['ഇടതുവശം ചരിഞ്ഞ് കിടത്തി (സമ്മതത്തോടെ, chaperone) നോക്കുക; മുക്കാൻ പറയുക','പുറത്തേക്ക് വരുന്ന മുഴ → piles grade'],
+'Posterior midline fissure / sentinel tag':['നിതംബം പതുക്കെ വിടർത്തി നോക്കുക — PR ചെയ്യരുത്','പിന്നിൽ നടുവിൽ കീറൽ / skin tag → fissure'],
+'Abdominal mass / tenderness':['വയർ നാല് ഭാഗവും അമർത്തുക','മുഴ → refer'],
+'BP high':['5 മിനിറ്റ് വിശ്രമിച്ച് BP','≥ 180/110 → urgent'],
+'Sinus tenderness':['നെറ്റിയിലും കവിളിലും (കണ്ണിന് മുകളിലും താഴെയും) അമർത്തുക','വേദന → sinusitis'],
+'Neck / occipital tenderness':['തലയുടെ പിൻഭാഗം, കഴുത്തിലെ പേശികൾ അമർത്തുക','→ tension / cervicogenic'],
+'Focal neuro deficit / papilloedema':['ബലം, സംസാരം, കാഴ്ച, നടത്തം; fundoscopy','ഏതെങ്കിലും ഉണ്ടെങ്കിൽ → ഉടൻ refer'],
+'Dix-Hallpike positive':['ഇരുത്തി, തല 45° ഒരു വശത്തേക്ക് തിരിച്ച്, പെട്ടെന്ന് മലർത്തി കിടത്തി തല 20° താഴേക്ക്; 30 സെക്കൻഡ് കണ്ണ് നോക്കുക','കറക്കം + കണ്ണ് വിറയൽ (nystagmus) → BPPV (ആ വശം)'],
+'Postural BP drop (>20 mmHg)':['കിടന്നും 3 മിനിറ്റ് നിന്നും BP','Systolic ≥ 20 കുറവ് → orthostatic hypotension'],
+'Nystagmus / gait ataxia':['വിരൽ പിന്തുടരാൻ പറയുക; നേർരേഖയിൽ നടക്കാൻ','→ vestibular / cerebellar — central സംശയമെങ്കിൽ refer'],
+'Spurling test +':['തല ബാധിച്ച വശത്തേക്ക് ചരിച്ച് മുകളിൽ നിന്ന് അമർത്തുക','കൈയിലേക്ക് വേദന → radiculopathy'],
+'Restricted rotation, crepitus':['കഴുത്ത് ഇരുവശത്തേക്കും തിരിക്കാൻ പറയുക','ചലനക്കുറവ് + കിരുകിരുപ്പ് → spondylosis'],
+'Trigger points in trapezius':['തോളിന്റെ മുകളിലെ പേശി വിരലുകൾ കൊണ്ട് പിഴിഞ്ഞുനോക്കുക','മുഴ പോലെ, അമർത്തിയാൽ പടരുന്ന വേദന → myofascial'],
+'Dermatomal sensory loss / weak grip':['വിരലുകളിൽ സ്പർശം; കൈ മുറുക്കിപ്പിടിക്കാൻ','→ nerve root'],
+'Suprapubic tenderness':['പൊക്കിളിന് താഴെ അമർത്തുക','→ cystitis'],
+'Distended bladder':['പൊക്കിളിന് താഴെ മുഴ / percussion dull','→ retention (BPH)'],
+'Acne / hirsutism / acanthosis':['മുഖം, താടി, കഴുത്തിന്റെ പിൻഭാഗം നോക്കുക','→ androgen excess / insulin resistance (PCOS)'],
+'BMI > 25':['ഭാരം ÷ ഉയരം²','≥ 25 obesity (ഏഷ്യൻ)'],
+'Pelvic tenderness / mass (on referral)':['Gynaecologist പരിശോധന','→ endometriosis / fibroid'],
+'Diffuse thinning, positive pull test':['50–60 മുടി ചേർത്ത് പതുക്കെ വലിക്കുക','> 6 മുടി പോന്നാൽ → active shedding (telogen effluvium)'],
+'Patterned recession / vertex thinning':['മുൻവശം, മുകൾഭാഗം, നടുവരി നോക്കുക','→ androgenetic alopecia'],
+'Smooth patches, exclamation hairs':['പാടിന്റെ അരികിലെ മുടി lens കൊണ്ട്','താഴെ നേർത്ത ചെറിയ മുടി → alopecia areata'],
+'Greasy yellow scales':['തലയോട്ടി നോക്കുക','→ seborrhoeic dermatitis'],
+'Tremor, tachycardia':['കൈ നീട്ടി പിടിക്കാൻ പറയുക; pulse','വിറയൽ + pulse > 100 → anxiety / hyperthyroid'],
+'Neck > 40 cm, BMI > 30':['കഴുത്തിന്റെ ചുറ്റളവ്','→ OSA risk'],
+'Flat affect, psychomotor slowing':['സംസാരം, മുഖഭാവം ശ്രദ്ധിക്കുക','→ depression'],
+'BMI ≥ 30':['ഭാരം ÷ ഉയരം²','≥ 30 obesity II'],
+'Waist ≥ 90 / 80 cm':['പൊക്കിളിന് നേരെ','→ central obesity'],
+'Acanthosis nigricans':['കഴുത്തിന്റെ പിൻഭാഗം, കക്ഷം','കറുത്ത വെൽവെറ്റ് പോലുള്ള ചർമ്മം → insulin resistance'],
+'Hepatomegaly':['വലതുവശം വാരിയെല്ലിന് താഴെ, ശ്വാസമെടുക്കുമ്പോൾ തൊടുക','കരൾ തൊടാൻ കിട്ടും → enlarged'],
+'Goitre (diffuse / nodular)':['വെള്ളം ഇറക്കുമ്പോൾ നോക്കുക, പിന്നിൽ നിന്ന് തൊടുക','മുഴ / വീക്കം'],
+'Bradycardia, dry skin, delayed reflexes':['Pulse, ankle reflex-ന്റെ തിരിച്ചുവരവ്','→ hypothyroid'],
+'Tachycardia, tremor, eye signs':['Pulse, കൈവിറയൽ, കണ്ണ് തള്ളൽ','→ hyperthyroid'],
+'Irregular pulse / HR > 100':['1 മിനിറ്റ് pulse എണ്ണുക','ക്രമമില്ലാത്തത് → AF — ECG'],
+'Raised JVP, basal crepts, oedema':['കഴുത്ത്, ശ്വാസകോശം, കണങ്കാൽ','→ heart failure'],
+'Chest wall tenderness':['നെഞ്ചിൻകൂട് അമർത്തുക','അമർത്തിയാൽ അതേ വേദന → musculoskeletal'],
+'Visible tortuous varicosities':['രോഗിയെ നിർത്തി നോക്കുക','→ varicose veins'],
+'Pigmentation / lipodermatosclerosis / ulcer':['കണങ്കാലിന് ചുറ്റും','→ chronic venous insufficiency'],
+'Weak / absent foot pulses':['Dorsalis pedis, posterior tibial','→ PAD'],
+'Sensory loss (glove-stocking)':['Pin / cotton / monofilament','→ peripheral neuropathy'],
+'Suprapubic tenderness ':['',''],
+};
+
+/* ---------- v16 Diagnosis wizard: Modern (red flags → history → questions → exam → tests → Dx) → Ayurveda ---------- */
+MP.forEach(m=>{const x=(typeof MPX!=='undefined'&&MPX[m.id])||{};m.hx=x.hx||[];m.dd=x.d||{};m.tt=x.t||{}});
+const WST=[['rf','🚩','അപകടസൂചന'],['hx','📝','History'],['q','❓','ചോദ്യങ്ങൾ'],['ex','🔍','പരിശോധന'],['inv','🔬','ടെസ്റ്റുകൾ'],['dx','✅','Diagnosis']];
+const TIER=['','1 · ആദ്യം (screening)','2 · ഉറപ്പിക്കാൻ (confirmatory)','3 · ആവശ്യമെങ്കിൽ മാത്രം'];
+function mpTier(m,iv){const t=m.tt[iv[0]];return t&&t[0]?t[0]:(iv[2]>=3?3:iv[2]>=2?2:1)}
+function mpQuick(){return db.vmode==='q'}
+/* score with evidence */
+function mpScore(m,mp){const S={},E={},dos=[],rf=[],a=mp.a||{},e=mp.e||{},r=mp.r||{},f=mp.f||{},h=mp.h||{},pmh=mpPmh();
+ for(const k in m.dx){S[k]=0;E[k]={p:[],n:[]}}
+ const put=(eff,sign,lab)=>{for(const k in eff){const v=eff[k];if(MPD.has(k)){if(sign>0)dos.push([k,v,lab]);continue}if(S[k]===undefined)continue;
+  if(sign>0){S[k]+=v;if(lab)(v>0?E[k].p:E[k].n).push(lab)}else if(v>0){S[k]-=Math.min(1.5,v/3);if(lab)E[k].n.push('ഇല്ല: '+lab)}}};
+ pmh.forEach(p=>{if(m.pm&&m.pm[p])put(m.pm[p],1,p+' (നിലവിലുള്ള രോഗം)')});
+ m.rf.forEach((x,i)=>{if(f[m.id+':'+i])rf.push(x[1])});
+ m.hx.forEach(row=>{(h[m.id+':'+row[0]]||[]).forEach(i=>{const o=row[2][i];if(o)put(o[1],1,o[0])})});
+ m.q.forEach(q=>{const v=a[m.id+':'+q[0]],lab=q[1].replace(/\?$/,'');if(v===1)put(q[2],1,lab);else if(v===0)put(q[2],-1,lab)});
+ m.ex.forEach(x=>{const v=e[m.id+':'+x[0]];if(v===1)put(x[2],1,'പരിശോധന: '+x[1]);else if(v===-1)put(x[2],-1,'പരിശോധന: '+x[1])});
+ m.inv.forEach(iv=>{const v=r[m.id+':'+iv[0]];if(v===undefined||v==='')return;let hit=iv[4]==='n'?mpApplyN(iv[5],v):iv[5].find(o=>o[0]===v);if(!hit)return;
+  const eff=iv[4]==='n'?hit[2]:hit[1],lab=iv[1]+': '+v+(iv[4]==='n'?' ('+hit[3]+')':'');for(const k in eff){if(S[k]===undefined)continue;S[k]+=eff[k];(eff[k]>0?E[k].p:E[k].n).push(lab)}});
+ const list=Object.keys(S).map(id=>({id,s:Math.round(S[id]*10)/10,ev:E[id]})).sort((x,y)=>y.s-x.s);
+ list.forEach((c,i)=>{const nx=list[i+1]?list[i+1].s:0;c.tier=c.s>=6&&(i>0||c.s-nx>=3)?(i===0?'ശക്തമായ സാധ്യത':'സാധ്യത'):c.s>=3?'സാധ്യത':c.s>0?'പരിഗണിക്കാം':''});
+ if(list[1]&&list[1].tier==='ശക്തമായ സാധ്യത')list[1].tier='സാധ്യത';
+ return {list,rf,dos}}
+function mpStepDone(m,mp,k){const a=mp.a||{},f=mp.f||{},h=mp.h||{};
+ if(k==='rf')return (mp.rfok||{})[m.id]||m.rf.some((x,i)=>f[m.id+':'+i]);
+ if(k==='hx')return m.hx.some(r=>(h[m.id+':'+r[0]]||[]).length);
+ if(k==='q')return m.q.some(q=>a[m.id+':'+q[0]]!==undefined);
+ if(k==='ex')return m.ex.some(x=>(mp.e||{})[m.id+':'+x[0]]!==undefined);
+ if(k==='inv')return m.inv.some(iv=>(mp.r||{})[m.id+':'+iv[0]]!==undefined)||(mp.invok||{})[m.id];
+ if(k==='dx')return !!(mp.dx||{})[m.id];return false}
+function mpCurStep(m,mp){const s=(mp.step||{})[m.id];if(s)return s;const order=WST.map(w=>w[0]).filter(k=>!(mpQuick()&&k==='hx'));for(const k of order)if(!mpStepDone(m,mp,k))return k;return 'dx'}
+function mpDxMini(m,sc,cf){const L=sc.list.filter(c=>c.s>0).slice(0,3);if(!L.length)return'';return `<div class="mpmini">ഇപ്പോൾ: ${L.map(c=>`<span class="t${c.tier==='ശക്തമായ സാധ്യത'?3:c.tier==='സാധ്യത'?2:1}">${esc(m.dx[c.id][0])}</span>`).join(' ')}</div>`}
+function mpHTML(st){const mp=st.mp||{},t=shText(),male=shMale(),act=mpActive(mp,t,male),it=(invGet().t||[]);let h='';
+ if(!act.length){h+=`<div class="muted" style="font-size:13px;margin:4px 0 6px">Chief complaint എഴുതുമ്പോൾ ബന്ധപ്പെട്ട pathway തനിയെ വരും — അല്ലെങ്കിൽ താഴെ നിന്ന് തിരഞ്ഞെടുക്കുക.</div>`}
+ act.forEach(m=>{const sc=mpScore(m,mp),cf=(mp.dx||{})[m.id],cur=mpCurStep(m,mp),a=mp.a||{},e=mp.e||{},r=mp.r||{},f=mp.f||{},H=mp.h||{};
+  h+=`<div class="mpm${cf?' cf':''}"><div class="mph"><b>${esc(m.l)}</b>${cf?`<span class="mpok">✓ ${esc(m.dx[cf][0])}</span>`:''}<button type="button" class="link" data-mpoff="${m.id}">✕</button></div>`;
+  h+=`<div class="wst">${WST.filter(w=>!(mpQuick()&&w[0]==='hx')).map(w=>`<button type="button" data-mpst="${m.id}:${w[0]}" class="${cur===w[0]?'cur':''}${mpStepDone(m,mp,w[0])?' done':''}">${w[1]}<small>${w[2]}</small></button>`).join('')}</div>`;
+  if(sc.rf.length)h+=`<div class="dqalert r">🚩 ${sc.rf.map(esc).join('<br>🚩 ')}</div>`;
+  h+='<div class="wbody">';
+  if(cur==='rf'){h+=`<div class="wh">ഇവയിൽ ഏതെങ്കിലും ഉണ്ടോ? (ഉണ്ടെങ്കിൽ refer ചെയ്യുക)</div>${m.rf.map((x,i)=>`<button type="button" class="mpc rfc${f[m.id+':'+i]?' on r':''}" data-mpf="${m.id}:${i}">${esc(x[0])}${f[m.id+':'+i]?`<br><b>→ ${esc(x[1])}</b>`:''}</button>`).join('')}
+   <button type="button" class="btn sm wnext" data-mprfok="${m.id}">✓ ഒന്നുമില്ല — History-ലേക്ക് ▶</button>`}
+  else if(cur==='hx'){h+=`<div class="wh">History (SOCRATES) — ബാധകമായവ ടാപ്പ് ചെയ്യുക</div>${m.hx.map(row=>{const sel=H[m.id+':'+row[0]]||[];return `<div class="hxr"><div class="hxl">${esc(row[1])}</div>${row[2].map((o,i)=>`<button type="button" class="mpc${sel.includes(i)?' on':''}" data-mph="${m.id}:${row[0]}:${i}">${esc(o[0])}</button>`).join('')}</div>`}).join('')}
+   <button type="button" class="btn sm wnext" data-mpst="${m.id}:q">ചോദ്യങ്ങളിലേക്ക് ▶</button>`+mpDxMini(m,sc,cf)}
+  else if(cur==='q'){const nq=mpNextQ(m,mp,sc),all=!!(mp.all||{})[m.id],ans=m.q.filter(q=>a[m.id+':'+q[0]]!==undefined);
+   if(ans.length)h+=`<div class="mpans">${ans.map(q=>{const v=a[m.id+':'+q[0]];return `<button type="button" class="mpa" data-mpq="${m.id}:${q[0]}:x">${v===1?'✓':v===0?'✗':'?'} ${esc(q[1].replace(/\?$/,''))}</button>`}).join('')}</div>`;
+   const show=all?m.q.filter(q=>a[m.id+':'+q[0]]===undefined):nq.slice(0,1);
+   show.forEach(q=>{const md=Object.keys(q[2]).some(k=>!MPD.has(k)),ay=Object.keys(q[2]).some(k=>MPD.has(k));
+    h+=`<div class="mpq"><div class="mpqt">${md?'🩺':''}${ay?'🌿':''} ${esc(q[1])}</div><div class="mpb"><button type="button" data-mpq="${m.id}:${q[0]}:1">അതെ</button><button type="button" data-mpq="${m.id}:${q[0]}:0">ഇല്ല</button><button type="button" data-mpq="${m.id}:${q[0]}:-1">അറിയില്ല</button></div></div>`});
+   const left=m.q.filter(q=>a[m.id+':'+q[0]]===undefined).length;
+   if(!all&&left>nq.length)h+=`<button type="button" class="link mpall" data-mpall="${m.id}">${left-nq.length} ചോദ്യം ആവശ്യമില്ലാത്തതിനാൽ ഒഴിവാക്കി · എല്ലാം കാണിക്കുക</button>`;
+   if(!nq.length||all)h+=`<button type="button" class="btn sm wnext" data-mpst="${m.id}:ex">പരിശോധനയിലേക്ക് ▶</button>`;
+   h+=mpDxMini(m,sc,cf)}
+  else if(cur==='ex'){const top=new Set(sc.list.slice(0,3).filter(c=>c.s>0).map(c=>c.id));
+   const rel=m.ex.filter(x=>!Object.keys(x[2]).some(k=>!MPD.has(k))||Object.keys(x[2]).some(k=>top.has(k))||!top.size||(mp.allex||{})[m.id]);
+   h+=`<div class="wh">ഇപ്പോഴത്തെ സാധ്യതകൾക്ക് ആവശ്യമുള്ള പരിശോധനകൾ</div>${rel.map(x=>{const k=m.id+':'+x[0],v=e[k],g=EXH[x[1]];return `<div class="exr"><div class="exn"><b>${esc(x[1])}</b><span class="exb"><button type="button" class="${v===1?'on y':''}" data-mpe="${k}:1">＋</button><button type="button" class="${v===-1?'on n':''}" data-mpe="${k}:-1">−</button></span></div>${g&&g[0]?`<details class="exh"><summary>എങ്ങനെ ചെയ്യാം?</summary>🖐 ${esc(g[0])}<br>➜ ${esc(g[1])}</details>`:''}</div>`}).join('')}
+   ${rel.length<m.ex.length?`<button type="button" class="link mpall" data-mpallex="${m.id}">മറ്റ് ${m.ex.length-rel.length} പരിശോധന കൂടി കാണിക്കുക</button>`:''}
+   <button type="button" class="btn sm wnext" data-mpst="${m.id}:inv">ടെസ്റ്റുകളിലേക്ക് ▶</button>`+mpDxMini(m,sc,cf)}
+  else if(cur==='inv'){const ivs=mpInvShow(m,sc);const by=[1,2,3].map(tr=>ivs.filter(iv=>mpTier(m,iv)===tr));
+   h+=by.map((g,ti)=>g.length?`<div class="wh">${TIER[ti+1]}</div>`+g.map(iv=>{const k=m.id+':'+iv[0],v=r[k],on=it.includes(iv[1]),info=TI[iv[1]],note=(m.tt[iv[0]]||[])[1];
+    let res='';if(iv[4]==='n'){const hit=v!==undefined&&v!==''?mpApplyN(iv[5],v):null;res=`<input type="text" inputmode="decimal" class="mpn" data-mpr="${k}" placeholder="ഫലം" value="${esc(v??'')}">${hit?`<i>${esc(hit[3])}</i>`:''}`}
+    else res=iv[5].map(o=>`<button type="button" class="mpc sm${v===o[0]?' on':''}" data-mprc="${k}" data-v="${esc(o[0])}">${esc(o[0])}</button>`).join('');
+    return `<div class="mpiv"><div class="mpivn"><b>${esc(iv[1])}</b> <span class="cost">${MPC[iv[2]]}</span><button type="button" class="mpadd${on?' on':''}" data-mpinv="${esc(iv[1])}">${on?'✓ എഴുതി':'＋ എഴുതുക'}</button></div>${note?`<div class="ivnote">📌 ${esc(note)}</div>`:''}${info?`<details class="exh"><summary>ഈ ടെസ്റ്റ് എന്ത്? എങ്ങനെ?</summary>🎯 ${esc(info[0])}<br>🧪 ${esc(info[1])}<br>📏 ${esc(info[2])}<br><a href="https://www.google.com/search?q=${encodeURIComponent(iv[1].replace(/\(.*?\)/g,'')+' test normal range')}" target="_blank" rel="noopener">🔗 കൂടുതൽ വായിക്കാൻ</a></details>`:''}<div class="mpivr">${res}</div></div>`}).join(''):'').join('');
+   h+=`<button type="button" class="btn sm wnext" data-mpinvok="${m.id}">Diagnosis-ലേക്ക് ▶</button>`+mpDxMini(m,sc,cf)}
+  else if(cur==='dx'){const L=sc.list.filter(c=>c.s>0).slice(0,5);
+   h+=`<div class="wh">Differential diagnosis — ഉറപ്പായത് ടാപ്പ് ചെയ്യുക</div>`+(L.length?L.map(c=>{const dd=m.dd[c.id]||[],on=cf===c.id;return `<div class="ddx${on?' on':''}"><button type="button" class="mpd${on?' on':''}" data-mpdx="${m.id}:${c.id}"><span>${on?'✓ ':''}${esc(m.dx[c.id][0])}</span><i class="t${c.tier==='ശക്തമായ സാധ്യത'?3:c.tier==='സാധ്യത'?2:1}">${c.tier}</i></button>
+    ${dd[0]?`<div class="kf">🔑 ${esc(dd[0])}</div>`:''}${c.ev.p.length?`<div class="evp">✓ ${c.ev.p.slice(0,5).map(esc).join(' · ')}</div>`:''}${c.ev.n.length?`<div class="evn">✗ ${c.ev.n.slice(0,4).map(esc).join(' · ')}</div>`:''}</div>`}).join(''):'<div class="muted" style="font-size:12.5px">History / ചോദ്യങ്ങൾ / പരിശോധന പൂർത്തിയാക്കുമ്പോൾ സാധ്യതകൾ വരും.</div>');
+   const others=Object.keys(m.dx).filter(k=>!L.some(c=>c.id===k));if(others.length)h+=`<details class="exh"><summary>മറ്റ് സാധ്യതകൾ (${others.length})</summary>${others.map(k=>`<button type="button" class="mpc sm${cf===k?' on':''}" data-mpdx="${m.id}:${k}">${esc(m.dx[k][0])}</button>`).join('')}</details>`;
+   if(cf){const D=m.dx[cf],dd=m.dd[cf]||[],sg=(mp.stg||{})[m.id];
+    if(dd[1]&&dd[1].length)h+=`<div class="wh">Stage / severity</div>${dd[1].map((s,i)=>`<button type="button" class="mpc sm${sg===i?' on':''}" data-mpstg="${m.id}:${i}">${esc(s)}</button>`).join('')}`;
+    h+=`<div class="mpay"><b>✓ ${esc(D[0])}</b>${sg!==undefined&&dd[1]&&dd[1][sg]?' · '+esc(dd[1][sg]):''} → <b>${esc(ROGA[RGI[D[1]]]?ROGA[RGI[D[1]]][1]:D[1])}</b>
+     ${dd[2]&&dd[2].length?`<table class="mict"><tr><th>Pathophysiology</th><th>ഗുണം</th><th>ദോഷം / ധാതു</th></tr>${dd[2].map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td>${esc(x[2])}</td></tr>`).join('')}</table>`:`<br><span>🌿 ${esc(D[2])}</span>`}</div>`}}
+  h+='</div></div>'});
+ const others=MP.filter(m=>!act.includes(m)&&!(m.sex==='m'&&!male));
+ h+=`<details class="mpsub"><summary>＋ പരാതി ചേർക്കുക</summary>${others.map(m=>`<button type="button" class="mpc" data-mpon="${m.id}">${esc(m.l)}</button>`).join('')}</details>`;
+ const allCf=act.length&&act.every(m=>(mp.dx||{})[m.id]);
+ return {h,n:act.length,ok:!act.length||allCf||!!mp.ay}}
+function mpDoshaOf(st){const mp=st.mp||{},T={V:0,P:0,K:0};mpActive(mp,shText(),shMale()).forEach(m=>{const cf=(mp.dx||{})[m.id];if(!cf)return;const e=m.dx[cf][3]||{};['V','P','K'].forEach(k=>T[k]+=e[k]||0);mpScore(m,mp).dos.forEach(([k,v])=>{if(T[k]!==undefined)T[k]+=v})});return T}
+function dxRender(){const box=$('#dxw');if(!box)return;const st=shGet(),R=mpHTML(st);if(box._h!==R.h){const op=[...box.querySelectorAll('details')].map(d=>d.open);box._h=R.h;box.innerHTML=R.h;const ds=box.querySelectorAll('details');op.forEach((o,i)=>{if(o&&ds[i])ds[i].open=true})}const s=$('#dxsum');if(s){const md=mpModernDx(st);s.textContent=md.length?' — '+md.join(', '):''}return R}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-mpq],[data-mpe],[data-mpf],[data-mprc],[data-mpdx],[data-mpinv],[data-mpon],[data-mpoff],[data-mpall],[data-mpallex],[data-mpst],[data-mph],[data-mprfok],[data-mpinvok],[data-mpstg],[data-mpay]');if(!b||!b.closest('#dxw,#shin'))return;
+ const st=shGet(),mp=st.mp=st.mp||{};const o=(k)=>mp[k]=mp[k]||{};const go2=(m,s)=>{o('step')[m]=s};
+ if(b.dataset.mpq){const [m,q,v]=b.dataset.mpq.split(':'),k=m+':'+q,A=o('a');if(v==='x')delete A[k];else A[k]=+v}
+ else if(b.dataset.mpe){const [m,x,v]=b.dataset.mpe.split(':'),k=m+':'+x,E=o('e');E[k]===+v?delete E[k]:E[k]=+v}
+ else if(b.dataset.mpf){const F=o('f'),k=b.dataset.mpf;F[k]?delete F[k]:F[k]=1}
+ else if(b.dataset.mprc){const R=o('r'),k=b.dataset.mprc;R[k]===b.dataset.v?delete R[k]:R[k]=b.dataset.v}
+ else if(b.dataset.mpdx){const [m,d]=b.dataset.mpdx.split(':'),D=o('dx');if(D[m]===d)delete D[m];else{D[m]=d;delete o('stg')[m]}go2(m,'dx')}
+ else if(b.dataset.mpstg){const [m,i]=b.dataset.mpstg.split(':'),S=o('stg');S[m]===+i?delete S[m]:S[m]=+i}
+ else if(b.dataset.mpinv){const iv=invGet(),T=iv.t=iv.t||[],n=b.dataset.mpinv;const i=T.indexOf(n);i<0?T.push(n):T.splice(i,1);invPut(iv);invRender()}
+ else if(b.dataset.mpon){mp.on=[...new Set([...(mp.on||[]),b.dataset.mpon])];mp.off=(mp.off||[]).filter(x=>x!==b.dataset.mpon)}
+ else if(b.dataset.mpoff){mp.off=[...new Set([...(mp.off||[]),b.dataset.mpoff])];mp.on=(mp.on||[]).filter(x=>x!==b.dataset.mpoff)}
+ else if(b.dataset.mpall){o('all')[b.dataset.mpall]=1}
+ else if(b.dataset.mpallex){o('allex')[b.dataset.mpallex]=1}
+ else if(b.dataset.mpst){const [m,s]=b.dataset.mpst.split(':');go2(m,s)}
+ else if(b.dataset.mph){const [m,k,i]=b.dataset.mph.split(':'),Hh=o('h'),key=m+':'+k,arr=Hh[key]||[];Hh[key]=arr.includes(+i)?arr.filter(x=>x!==+i):[...arr,+i]}
+ else if(b.dataset.mprfok){o('rfok')[b.dataset.mprfok]=1;go2(b.dataset.mprfok,mpQuick()?'q':'hx')}
+ else if(b.dataset.mpinvok){o('invok')[b.dataset.mpinvok]=1;go2(b.dataset.mpinvok,'dx')}
+ else if(b.dataset.mpay){mp.ay=1}
+ shPut(st);shRender();if(typeof rxRender==='function'&&$('#rxs'))rxRender()});
+document.addEventListener('change',ev=>{const i=ev.target.closest&&ev.target.closest('[data-mpr]');if(!i||!i.closest('#dxw,#shin'))return;const st=shGet(),mp=st.mp=st.mp||{},R=mp.r=mp.r||{};const v=i.value.trim();v?R[i.dataset.mpr]=v:delete R[i.dataset.mpr];shPut(st);shRender();if(typeof rxRender==='function'&&$('#rxs'))rxRender()});
+
 
 function mpPmh(){const c=app.querySelector('#pf [data-f=pmh]');if(c)return [...c.querySelectorAll('.on')].map(b=>b.textContent);return (typeof RXP==='object'&&RXP&&RXP.pmh)||[]}
 function mpActive(mp,t,male){const on=new Set(mp.on||[]),off=new Set(mp.off||[]);
  return MP.filter(m=>!off.has(m.id)&&!(m.sex==='m'&&!male)&&(on.has(m.id)||m.re.test(t)))}
 function mpApplyN(o,v){const x=parseFloat(v);if(isNaN(x))return null;for(const r of o){const [op,th]=r;if((op==='>'&&x>th)||(op==='>='&&x>=th)||(op==='<'&&x<th)||(op==='<='&&x<=th))return r}return null}
 /* score one module → {list:[{id,s,tier}], rf:[], dos:{eff…}, nq, cnt} */
-function mpScore(m,mp){const S={},dos=[],rf=[],a=mp.a||{},e=mp.e||{},r=mp.r||{},f=mp.f||{},pmh=mpPmh();
- for(const k in m.dx)S[k]=0;
- const put=(eff,sign,lab)=>{for(const k in eff){const v=eff[k];if(MPD.has(k)){if(sign>0)dos.push([k,v,lab]);continue}if(S[k]===undefined)continue;S[k]+=sign>0?v:(v>0?-Math.min(1.5,v/3):0)}};
- (m.pm&&pmh.forEach(p=>{if(m.pm[p])put(m.pm[p],1,p)}));
- m.rf.forEach((x,i)=>{if(f[m.id+':'+i])rf.push(x[1])});
- m.q.forEach(q=>{const v=a[m.id+':'+q[0]];if(v===1)put(q[2],1,q[1].replace(/\?$/,''));else if(v===0)put(q[2],-1)});
- m.ex.forEach(x=>{if(e[m.id+':'+x[0]])put(x[2],1,x[1])});
- m.inv.forEach(iv=>{const v=r[m.id+':'+iv[0]];if(v===undefined||v==='')return;let hit=null;
-  if(iv[4]==='n')hit=mpApplyN(iv[5],v);else hit=iv[5].find(o=>o[0]===v);if(!hit)return;const eff=iv[4]==='n'?hit[2]:hit[1];
-  for(const k in eff){if(S[k]!==undefined)S[k]+=eff[k]}});
- const list=Object.keys(S).map(id=>({id,s:Math.round(S[id]*10)/10})).sort((x,y)=>y.s-x.s);
- list.forEach((c,i)=>{const nx=list[i+1]?list[i+1].s:0;c.tier=c.s>=5&&(i>0||c.s-nx>=3)?(i===0?'ശക്തമായ സാധ്യത':'സാധ്യത'):c.s>=3?'സാധ്യത':c.s>0?'പരിഗണിക്കാം':''});
- if(list[0]&&list[0].tier==='ശക്തമായ സാധ്യത'&&list[1]&&list[1].tier==='ശക്തമായ സാധ്യത')list[1].tier='സാധ്യത';
- return {list,rf,dos}}
 function mpNextQ(m,mp,sc){const a=mp.a||{};const top=new Set(sc.list.slice(0,3).filter(c=>c.s>0).map(c=>c.id));const strong=sc.list[0]&&sc.list[0].tier==='ശക്തമായ സാധ്യത';
  const modAns=m.q.filter(q=>a[m.id+':'+q[0]]!==undefined&&Object.keys(q[2]).some(k=>!MPD.has(k))).length;
  return m.q.filter(q=>{if(a[m.id+':'+q[0]]!==undefined)return false;const tg=Object.keys(q[2]).filter(k=>!MPD.has(k));
@@ -2476,53 +3014,7 @@ function mpFeed(st,add,cands){const mp=st.mp||{},t=shText(),out=[];
   if(lead&&m.dx[lead]){const D=m.dx[lead],c=cands.find(x=>x.id===D[1]);if(c){c.s+=cf?8:4;c.kw=true}if(cf)add(D[3]||{},'Modern Dx: '+D[0])}
   out.push({m,sc,cf})});
  return out}
-function mpHTML(st){const mp=st.mp||{},t=shText(),male=shMale(),act=mpActive(mp,t,male);const a=mp.a||{},e=mp.e||{},r=mp.r||{},f=mp.f||{};
- const it=(invGet().t||[]);let h='';
- act.forEach(m=>{const sc=mpScore(m,mp),cf=(mp.dx||{})[m.id],nq=mpNextQ(m,mp,sc),all=!!(mp.all||{})[m.id];
-  const ans=m.q.filter(q=>a[m.id+':'+q[0]]!==undefined);
-  h+=`<div class="mpm"><div class="mph"><b>${esc(m.l)}</b><button type="button" class="link" data-mpoff="${m.id}">✕</button></div>`;
-  h+=`<details class="mprf"${m.rf.some((x,i)=>f[m.id+':'+i])?' open':''}><summary>🚩 അപകടസൂചനകൾ (${m.rf.length}) — ഉണ്ടെങ്കിൽ മാത്രം ടാപ്പ് ചെയ്യുക</summary>${m.rf.map((x,i)=>`<button type="button" class="mpc${f[m.id+':'+i]?' on r':''}" data-mpf="${m.id}:${i}">${esc(x[0])}</button>`).join('')}</details>`;
-  if(sc.rf.length)h+=`<div class="dqalert r">🚩 ${sc.rf.map(esc).join('<br>🚩 ')}</div>`;
-  /* answered */
-  if(ans.length)h+=`<div class="mpans">${ans.map(q=>{const v=a[m.id+':'+q[0]];return `<button type="button" class="mpa" data-mpq="${m.id}:${q[0]}:x">${v===1?'✓':v===0?'✗':'?'} ${esc(q[1].replace(/\?$/,''))}</button>`}).join('')}</div>`;
-  const show=all?m.q.filter(q=>a[m.id+':'+q[0]]===undefined):nq.slice(0,1);
-  show.forEach(q=>{const md=Object.keys(q[2]).some(k=>!MPD.has(k)),ay=Object.keys(q[2]).some(k=>MPD.has(k));
-   h+=`<div class="mpq"><div class="mpqt">${md?'🩺':''}${ay?'🌿':''} ${esc(q[1])}</div><div class="mpb"><button type="button" data-mpq="${m.id}:${q[0]}:1">അതെ</button><button type="button" data-mpq="${m.id}:${q[0]}:0">ഇല്ല</button><button type="button" data-mpq="${m.id}:${q[0]}:-1">അറിയില്ല</button></div></div>`});
-  const left=m.q.filter(q=>a[m.id+':'+q[0]]===undefined).length;
-  if(!all&&left>nq.length)h+=`<button type="button" class="link mpall" data-mpall="${m.id}">${left-nq.length} ചോദ്യം ആവശ്യമില്ലാത്തതിനാൽ ഒഴിവാക്കി · എല്ലാം കാണിക്കുക</button>`;
-  else if(!nq.length&&!all)h+=`<div class="muted" style="font-size:12px;margin:4px 0">✓ ചോദ്യങ്ങൾ പൂർത്തിയായി</div>`;
-  /* exam */
-  h+=`<details class="mpsub"${m.ex.some(x=>e[m.id+':'+x[0]])?' open':''}><summary>🔍 പരിശോധന (കണ്ടെത്തിയത് ടാപ്പ് ചെയ്യുക)</summary>${m.ex.map(x=>`<button type="button" class="mpc${e[m.id+':'+x[0]]?' on':''}" data-mpe="${m.id}:${x[0]}">${esc(x[1])}</button>`).join('')}</details>`;
-  /* investigations */
-  const ivs=mpInvShow(m,sc);
-  if(ivs.length)h+=`<details class="mpsub"${ivs.some(iv=>r[m.id+':'+iv[0]]!==undefined||it.includes(iv[1]))?' open':''}><summary>🔬 ടെസ്റ്റുകൾ (ചെലവ് കുറഞ്ഞത് ആദ്യം)</summary>${ivs.map(iv=>{const k=m.id+':'+iv[0],v=r[k],on=it.includes(iv[1]);
-   let res='';if(iv[4]==='n'){const hit=v!==undefined&&v!==''?mpApplyN(iv[5],v):null;res=`<input type="text" inputmode="decimal" class="mpn" data-mpr="${k}" placeholder="ഫലം" value="${esc(v??'')}">${hit?`<i>${esc(hit[3])}</i>`:''}`}
-   else res=iv[5].map(o=>`<button type="button" class="mpc sm${v===o[0]?' on':''}" data-mprc="${k}" data-v="${esc(o[0])}">${esc(o[0])}</button>`).join('');
-   return `<div class="mpiv"><div class="mpivn"><b>${esc(iv[1])}</b> <span class="cost">${MPC[iv[2]]}</span><button type="button" class="mpadd${on?' on':''}" data-mpinv="${esc(iv[1])}">${on?'✓ നിർദ്ദേശിച്ചു':'＋ നിർദ്ദേശിക്കുക'}</button></div><div class="mpivr">${res}</div></div>`}).join('')}</details>`;
-  /* differential */
-  const L=sc.list.filter(c=>c.s>0).slice(0,4);
-  h+=`<div class="mpdx"><div class="mpdxh">ഭേദനിർണയം (Modern)</div>${L.length?L.map(c=>`<button type="button" class="mpd${cf===c.id?' on':''}" data-mpdx="${m.id}:${c.id}"><span>${cf===c.id?'✓ ':''}${esc(m.dx[c.id][0])}</span><i class="t${c.tier==='ശക്തമായ സാധ്യത'?3:c.tier==='സാധ്യത'?2:1}">${c.tier}</i></button>`).join(''):'<span class="muted" style="font-size:12.5px">ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകുന്നതനുസരിച്ച് വരും.</span>'}</div>`;
-  const D=cf?m.dx[cf]:null;
-  if(D)h+=`<div class="mpay"><b>✓ ${esc(D[0])}</b> → <b>${esc(ROGA[RGI[D[1]]]?ROGA[RGI[D[1]]][1]:D[1])}</b><br><span>🌿 ${esc(D[2])}</span></div>`;
-  else if(L.length)h+=`<div class="muted" style="font-size:11.5px;margin-top:4px">ഉറപ്പായാൽ diagnosis ടാപ്പ് ചെയ്ത് confirm ചെയ്യുക → ആയുർവേദ നിദാനത്തിലേക്ക് ചേരും.</div>`;
-  h+='</div>'});
- const others=MP.filter(m=>!act.includes(m)&&!(m.sex==='m'&&!male));
- h+=`<details class="mpsub"><summary>＋ പരാതി ചേർക്കുക</summary>${others.map(m=>`<button type="button" class="mpc" data-mpon="${m.id}">${esc(m.l)}</button>`).join('')}</details>`;
- return {h,n:act.length}}
-function mpModernDx(st){const mp=st&&st.mp||{},o=[];for(const k in (mp.dx||{})){const m=MPI[k];if(m&&m.dx[mp.dx[k]])o.push(m.dx[mp.dx[k]][0])}return o}
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-mpq],[data-mpe],[data-mpf],[data-mprc],[data-mpdx],[data-mpinv],[data-mpon],[data-mpoff],[data-mpall]');if(!b||!b.closest('#shin'))return;
- const st=shGet(),mp=st.mp=st.mp||{};const o=(k)=>mp[k]=mp[k]||{};
- if(b.dataset.mpq){const [m,q,v]=b.dataset.mpq.split(':'),k=m+':'+q,A=o('a');if(v==='x')delete A[k];else A[k]=+v}
- else if(b.dataset.mpe){const E=o('e'),k=b.dataset.mpe;E[k]?delete E[k]:E[k]=1}
- else if(b.dataset.mpf){const F=o('f'),k=b.dataset.mpf;F[k]?delete F[k]:F[k]=1}
- else if(b.dataset.mprc){const R=o('r'),k=b.dataset.mprc;R[k]===b.dataset.v?delete R[k]:R[k]=b.dataset.v}
- else if(b.dataset.mpdx){const [m,d]=b.dataset.mpdx.split(':'),D=o('dx');D[m]===d?delete D[m]:D[m]=d}
- else if(b.dataset.mpinv){const iv=invGet(),T=iv.t=iv.t||[],n=b.dataset.mpinv;const i=T.indexOf(n);i<0?T.push(n):T.splice(i,1);invPut(iv);invRender()}
- else if(b.dataset.mpon){mp.on=[...new Set([...(mp.on||[]),b.dataset.mpon])];mp.off=(mp.off||[]).filter(x=>x!==b.dataset.mpon)}
- else if(b.dataset.mpoff){mp.off=[...new Set([...(mp.off||[]),b.dataset.mpoff])];mp.on=(mp.on||[]).filter(x=>x!==b.dataset.mpoff)}
- else if(b.dataset.mpall){o('all')[b.dataset.mpall]=1}
- shPut(st);shRender();if(typeof rxRender==='function'&&$('#rxs'))rxRender()});
-document.addEventListener('change',ev=>{const i=ev.target.closest&&ev.target.closest('[data-mpr]');if(!i||!i.closest('#shin'))return;const st=shGet(),mp=st.mp=st.mp||{},R=mp.r=mp.r||{};const v=i.value.trim();v?R[i.dataset.mpr]=v:delete R[i.dataset.mpr];shPut(st);shRender();if(typeof rxRender==='function'&&$('#rxs'))rxRender()});
+function mpModernDx(st){const mp=st&&st.mp||{},o=[];for(const k in (mp.dx||{})){const m=MPI[k];if(m&&m.dx[mp.dx[k]]){const sg=(mp.stg||{})[k],dd=(m.dd||{})[mp.dx[k]];o.push(m.dx[mp.dx[k]][0]+(sg!==undefined&&dd&&dd[1]&&dd[1][sg]?' ('+dd[1][sg]+')':''))}}return o}
 
 function shCompute(st){st=st||shGet();let A0=st.a||{};const t0=shIsNew();let PA={};try{PA=(!t0&&PROGPREV&&PROGPREV.sh&&PROGPREV.sh.a)||{}}catch(e){}
  const A={...A0};SHQ.forEach(q=>{if((q[5]==='new'||q[1]==='dur')&&A[q[0]]===undefined&&PA[q[0]]!==undefined)A[q[0]]=PA[q[0]]});
@@ -2613,9 +3105,9 @@ function shSummary(r){r=r||window.SHLAST;if(!r)return'';const a=[];if(r.R)a.push
  if(r.answered){a.push(AMAL[r.amaL]);if(r.ag)a.push(AGL[r.ag]);if(r.ko)a.push(KOL[r.ko]);if(r.answered>=6)a.push(BAL[r.bala])}
  r.AV.slice(0,1).forEach(x=>a.push(x.l));const s=Object.entries(r.sr).map(([k,v])=>SRO[k]+(v?'–'+DUS[v]:''));if(s.length)a.push(s.join(', '));if(r.kk)a.push(r.kk);if(r.sad)a.push(r.sad);return a.join(' · ')}
 let SHOPEN=new Set();document.addEventListener('toggle',e=>{const d=e.target;if(d.closest&&d.closest('#shin')&&d.dataset&&d.dataset.k){d.open?SHOPEN.add(d.dataset.k):SHOPEN.delete(d.dataset.k)}},true);
-function shRender(){const box=$('#shin');if(!box)return;const st=shGet(),A=st.a||{},r=shCompute(st),mo=[],MPH=mpHTML(st);if(!box._h)SHOPEN=new Set(MPH.n?['s-mp','s-dur','s-rg','s-rv']:['s-mp','s-dx','s-dur','s-rg','s-rv']);
+function shRender(){const box=$('#shin');if(!box)return;const st=shGet(),A=st.a||{},r=shCompute(st),mo=[],MPH=dxRender()||{n:0,ok:1};if(!box._h)SHOPEN=new Set(MPH.n?['s-mp','s-dur','s-rg','s-rv']:['s-mp','s-dx','s-dur','s-rg','s-rv']);
  const G=r.G,ctx=r.ctx;let h='';
- h+=`<details class="shsec mp" data-k="s-mp"><summary>🩺 Modern pathway${MPH.n?'':' — പരാതി എഴുതുക'}</summary>${MPH.h}</details>`;
+ if(!MPH.ok){const lk=`<div class="aylock">🔒 മുകളിലെ <b>Modern diagnosis</b> ഉറപ്പിച്ചാൽ ആയുർവേദ വിലയിരുത്തൽ (ഗുണം → ദോഷം → മരുന്ന്) ഇവിടെ തുറക്കും.<br><button type="button" class="link" data-mpay="1">എന്നാലും ഇപ്പോൾ തുറക്കുക</button></div>`;if(box._h!==lk){box._h=lk;box.innerHTML=lk}return}
  /* card */
  h+=`<div class="shcard"><div class="shct">🩺 സമ്പ്രാപ്തി ${r.answered?`<span class="muted">(${r.answered} ഉത്തരം)</span>`:''}</div>`;
  if(r.rf.length)h+=`<div class="dqalert r">🚩 ${r.rf.map(esc).join('<br>🚩 ')}</div>`;
@@ -2623,6 +3115,7 @@ function shRender(){const box=$('#shin');if(!box)return;const st=shGet(),A=st.a|
  <details class="shall" data-k="allr"><summary>＋ മറ്റൊന്ന്</summary>${ROGA.filter(x=>!(x[12]==='f'&&!ctx.fem)&&!(x[12]==='m'&&!ctx.male)).map(x=>`<button type="button" data-shrg="${x[0]}" class="${r.rg===x[0]?'on':''}">${esc(x[1])}</button>`).join('')}</details></div>`;
  if(r.vr&&r.RV)h+=`<div class="shrow"><b>ഉപവിഭാഗം:</b> ${r.RV.v.map(v=>`<button type="button" data-shvr="${v[0]}" class="${r.vr.key===v[0]?'on':''}">${esc(v[1])}</button>`).join('')} <span class="muted">${r.vr.man?'(ഡോക്ടർ)':r.vr.sure?'(ചോദ്യങ്ങളിൽ നിന്ന്)':'(ഊഹം — രോഗവിശേഷ ചോദ്യങ്ങൾ ചോദിക്കുക)'}</span></div>`;
  if(r.pr)h+=`<div class="shrow"><b>ദോഷം:</b> ${DN[r.pr]} <span class="muted">(പ്രധാനം)</span>${r.an.length?' + '+r.an.map(x=>DN[x]).join(', ')+' <span class="muted">(അനുബന്ധം)</span>':''}${r.f1?` <span class="muted">· ആദ്യം: ${DN[r.f1]}</span>`:''}</div>`;
+ {const T=mpDoshaOf(st),mx=Object.keys(T).sort((x,y)=>T[y]-T[x])[0],nd=(rxState().d||[]);if(T[mx]>0&&nd.length){const ok=nd.includes(mx);h+=`<div class="shrow"><b>നാഡി cross-check:</b> Diagnosis → ${DN[mx]} · നാഡി → ${nd.map(d=>DN[d]).join(' + ')} <span class="shtag ${ok?'a0':'a2'}">${ok?'✓ യോജിക്കുന്നു':'⚠ വ്യത്യാസം — വീണ്ടും നോക്കുക'}</span></div>`}}
  if(r.answered)h+=`<div class="shrow"><b>ആമം:</b> <span class="shtag a${r.amaL}">${AMAL[r.amaL]}</span>${r.ag?` · <b>അഗ്നി:</b> ${AGL[r.ag]}`:''}${r.ko?` · <b>കോഷ്ഠം:</b> ${KOL[r.ko]}`:''}${r.answered>=6?` · <b>ബലം:</b> ${BAL[r.bala]}`:''}</div>`;
  r.AV.forEach(x=>{const ev=['ചോദ്യാവലി ✓'];if(A.xjih===1)ev.push('ജിഹ്വ ✓');const nd=r.nadi&&r.nadi[x.k];if(nd)ev.push('നാഡി ✓ (ഉപരിതലം '+r.nadi.sup.map(d=>DN[d]).join('/')+', ആഴത്തിൽ വാതം)');
   const lvl=ev.length>=3?'ഉറപ്പ്: ഉയർന്നത്':ev.length===2?'ഉറപ്പ്: ഇടത്തരം':'സാധ്യത';h+=`<div class="shrow shav"><b>⚠ ${x.l}</b> — ${lvl}<br><span class="muted">${ev.join(' · ')}</span></div>`});
@@ -2637,7 +3130,7 @@ function shRender(){const box=$('#shin');if(!box)return;const st=shGet(),A=st.a|
  /* group chips */
  h+=`<div class="shgrp"><span class="muted">വിഭാഗം:</span>${SHGRP.filter(([k])=>!(k==='stree'&&!ctx.fem)).map(([k,l])=>`<button type="button" data-shg="${k}" class="${G.has(k)?'on':''}">${l}</button>`).join('')}</div>`;
  /* questions */
- {const cxa=r.cxa||[],key=(c,q)=>'d:'+c[0]+':'+q[0],tot=cxa.reduce((s,c)=>s+c[3].length,0),n=cxa.reduce((s,c)=>s+c[3].filter(q=>A[key(c,q)]!==undefined).length,0),hasH=cxa.some(c=>c[3].some(q=>q[3]==='h'));
+ if(!MPH.n){const cxa=r.cxa||[],key=(c,q)=>'d:'+c[0]+':'+q[0],tot=cxa.reduce((s,c)=>s+c[3].length,0),n=cxa.reduce((s,c)=>s+c[3].filter(q=>A[key(c,q)]!==undefined).length,0),hasH=cxa.some(c=>c[3].some(q=>q[3]==='h'));
  h+=`<details class="shsec dx" data-k="s-dx"><summary>🔎 ഭേദനിർണയം${cxa.length?' — '+cxa.map(c=>esc(c[1])).join(', '):''} <i>${n}/${tot}</i></summary>`+(hasH?'<div class="muted" style="font-size:11.5px">🤝 = രോഗി പറയാൻ മടിക്കുന്നവ — സൗമ്യമായി ചോദിക്കുക · 🚩 = അപകടസൂചന</div>':'')+(cxa.length?cxa.map(c=>`<div class="rvk">${esc(c[1])} <button type="button" class="cxx" data-shcxo="${c[0]}" title="ഒഴിവാക്കുക">✕</button></div>`+c[3].map(q=>{const k=key(c,q),a=A[k];return `<div class="shq yn${a!==undefined?' done':''}${q[3]==='h'?' hq':''}${q[0]==='rf'?' rfq':''}"><div class="shqt">${q[3]==='h'?'🤝 ':''}${q[0]==='rf'?'🚩 ':''}${esc(q[1])}</div><div class="sha"><button type="button" data-sq="${k}" data-v="1" class="${a===1?'on y':''}">ഉണ്ട്</button><button type="button" data-sq="${k}" data-v="0" class="${a===0?'on n':''}">ഇല്ല</button></div></div>`}).join('')).join(''):'<div class="muted" style="font-size:12.5px;padding:4px 0">പ്രധാന പരാതി എഴുതുക, അല്ലെങ്കിൽ താഴെ നിന്ന് തിരഞ്ഞെടുക്കുക</div>')+`<details class="shall" data-k="cxadd"><summary>＋ പരാതി ചേർക്കുക</summary>${CX.map(c=>`<button type="button" data-shcx="${c[0]}" class="${cxa.includes(c)?'on':''}">${esc(c[1])}</button>`).join('')}</details></details>`}
  if(r.RV){const qs=r.RV.q,key=q=>'x:'+r.rg+':'+q[0];const n=qs.filter(q=>A[key(q)]!==undefined).length;h+=`<details class="shsec rv" data-k="s-rv"><summary>🎯 രോഗവിശേഷം — ${esc(r.R[1].split(' (')[0])} <i>${n}/${qs.length}</i></summary>${['n','p','l','u'].map(kd=>{const qq=qs.filter(q=>q[1]===kd);if(!qq.length)return'';return `<div class="rvk">${RVK[kd]}</div>`+qq.map(q=>{const a=A[key(q)];return `<div class="shq yn${a!==undefined?' done':''}"><div class="shqt">${esc(q[2])}</div><div class="sha"><button type="button" data-sq="${key(q)}" data-v="1" class="${a===1?'on y':''}">ഉണ്ട്</button><button type="button" data-sq="${key(q)}" data-v="0" class="${a===0?'on n':''}">ഇല്ല</button></div></div>`}).join('')}).join('')}</details>`}
  SHSEC.forEach(([sk,sl])=>{const qs=SHQ.filter(q=>q[1]===sk&&shShow(q,G,ctx));if(!qs.length)return;const n=qs.filter(q=>A[q[0]]!==undefined).length;
