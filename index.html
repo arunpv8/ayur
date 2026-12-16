@@ -66,6 +66,9 @@ table.tr{border-collapse:collapse;font-size:12.5px;margin-top:8px}table.tr td,ta
 table.mict{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}table.mict th,table.mict td{border:1px solid #d6e6d6;padding:4px 5px;text-align:left;vertical-align:top}table.mict th{background:#e5f4e4}
 .aylock{background:#f6f6f2;border:1px dashed #bbb;border-radius:10px;padding:12px;font-size:13px;color:#555;line-height:1.6}
 .mpprev{background:#fff8e6;border:1px solid #ecd9a6;border-radius:10px;padding:8px 10px;font-size:13px;margin:4px 0 8px;line-height:1.5}.mpcont{background:#eef4ff;border-radius:10px;padding:8px 10px;font-size:13px;margin:4px 0}
+.mpg{background:#fffbe8;border-left:4px solid #c9a227;border-radius:8px;padding:7px 9px;font-size:13px;font-weight:600;color:#4a3d00;margin:6px 0}
+.planbox>summary{background:#2a4a8a!important;color:#fff!important}.plc{font-size:12.5px;font-weight:800;color:#2a4a8a;margin:10px 0 3px}.pli{display:flex;align-items:flex-start;gap:6px;font-size:13px;padding:3px 0;border-bottom:1px dashed #eee}.pli span{flex:1;line-height:1.45}.pli.dn span{text-decoration:line-through;color:#999}.plt{border:0;background:none;font-size:18px;line-height:1;padding:0 2px;color:#2a4a8a}.pldel{font-size:12px;color:#999}
+.plprev{background:#eef4ff;border:1px solid #c9d8f5;border-radius:10px;padding:6px 10px;margin:0 0 8px}.plprev summary{font-weight:800;font-size:13px;color:#2a4a8a;cursor:pointer}.stu.dn{opacity:.55}
 .mpm{border:1px solid #dfe6dc;border-radius:12px;padding:8px 10px;margin:8px 0;background:#fbfdfb}.mph{display:flex;justify-content:space-between;align-items:center;font-size:14.5px;margin-bottom:4px}
 .mprf summary,.mpsub summary{font-size:12.5px;color:#555;cursor:pointer;margin:6px 0 4px}.mpc{border:1px solid #ccc;background:#fff;border-radius:14px;padding:5px 10px;margin:3px 3px 0 0;font-size:12.5px;text-align:left}.mpc.on{background:var(--g7);color:#fff;border-color:var(--g7)}.mpc.on.r{background:#c62828;border-color:#c62828}.mpc.sm{padding:3px 8px;font-size:12px}
 .mpans{display:flex;flex-direction:column;gap:2px;margin:4px 0}.mpa{border:0;background:none;text-align:left;font-size:12.5px;color:#456;padding:2px 0}
@@ -350,7 +353,7 @@ const NADI=[
  ['nnote','area','Nadi notes'],['/N']];
 function autoPrakriti(){const g=k=>{const b=app.querySelector(`[data-f=${k}] .on`);return b?+b.textContent:0};const el=app.querySelector('[data-f=prakriti]');if(el)el.value=`V${g('pk_i')} P${g('pk_m')} K${g('pk_r')}`}
 const DQ=[['h','ദോഷനിർണയം (ചോദ്യാവലി)'],['dq','quiz','ചോദ്യാവലി ഫലം']];
-const TAIL=[['h','Examination'],['exam','area','Other examinations (Ashtavidha / Dashavidha / systemic…)'],['h','Assessment'],['dx','area','Diagnosis'],['meds','meds','Medicines'],['inv','inv','Investigation'],['advice','area','Pathya / Advice'],['h','Fee'],['fee','n','Fee (₹)'],['paid','chips','Payment',['Paid','Pending']],['next','next','Next visit (അടുത്ത തീയതി)']];
+const TAIL=[['h','Examination'],['exam','area','Other examinations (Ashtavidha / Dashavidha / systemic…)'],['h','Assessment'],['dx','area','Diagnosis'],['meds','meds','Medicines'],['inv','inv','Investigation'],['advice','area','Pathya / Advice'],['h','Fee'],['fee','n','Fee (₹)'],['paid','chips','Payment',['Paid','Pending']],['next','next','Next visit (അടുത്ത തീയതി)'],['plan','plan','Case plan']];
 const MODE=[['mode','chips','Consultation',['Clinic','Online']],['O'],['consent','multi','Teleconsultation',['രോഗിയുടെ സമ്മതം ലഭിച്ചു (consent)']],['/O']];
 const S={
  patient:[['centre','centre','Centre / സെന്റർ'],['name','text','Name / പേര് *'],['gender','chips','Gender',['Male','Female','Other']],['age','n','Age'],['phone','p','Phone'],['occ','s','Occupation'],['place','s','Place / സ്ഥലം'],
@@ -537,7 +540,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.vbar [data-vm]'
 
 /* ---------- form rendering ---------- */
 const SMALL={n:1,s:1,p:1,d:1};
-const QUICK=new Set(['ncc','gl','adh','ae','pain','sh','inv','date','mode','consent','cc','review','bp','pr','wt','rbs','fbs','ie_q','ie_i','ie_m','ie_r','ie_rh','ie_v','ie_t','se_ip','se_i','se_mp','se_m','se_rp','se_r','pk_i','pk_m','pk_r','prakriti','sd_v','sd_p','sd_k','dhatu','nnote','dx','meds','advice','fee','paid','next']);
+const QUICK=new Set(['plan','ncc','gl','adh','ae','pain','sh','inv','date','mode','consent','cc','review','bp','pr','wt','rbs','fbs','ie_q','ie_i','ie_m','ie_r','ie_rh','ie_v','ie_t','se_ip','se_i','se_mp','se_m','se_rp','se_r','pk_i','pk_m','pk_r','prakriti','sd_v','sd_p','sd_k','dhatu','nnote','dx','meds','advice','fee','paid','next']);
 const QMARK=new Set(['h','F','/F','N','/N','O','/O','X','/X']);
 function fields(sch,v,fem){const onl=v.mode==='Online';let h='',g=false;
  const hq=sch.map((f,i)=>{if(f[1]!=='h')return 0;for(let j=i+1;j<sch.length&&sch[j][1]!=='h';j++)if(QUICK.has(sch[j][0]))return 1;return 0});
@@ -562,7 +565,8 @@ function one([k,t,l,o],val,fem,onl){
  case'quiz':return quizHTML(val&&typeof val==='object'?val:{},onl);
  case'pk':return `<label>${l}</label><input data-f="${k}" type="text" placeholder="V0 P0 K0" value="${esc(Array.isArray(val)?val.join(', '):val)}">`;
  case'sh':{const q=db.vmode==='q';return `<details class="shbox dxbox" open><summary>🩺 Diagnosis — Modern pathway<b id="dxsum"></b></summary><div id="dxw"></div></details><details class="shbox"${q?'':' open'}><summary>🌿 ആയുർവേദ വിലയിരുത്തൽ<b id="shsum"></b></summary><div id="shin"></div><input type="hidden" data-f="sh" data-json="1" value="${esc(JSON.stringify(val||{}))}"></details>`}
- case'inv':{const n=(val&&val.t||[]).length;return `<details class="invbox"${n?' open':''}><summary>🔬 Investigation / ടെസ്റ്റുകൾ <b>${n?'('+n+')':''}</b></summary><div id="invin"></div><input type="hidden" data-f="inv" data-json="1" value="${esc(JSON.stringify(val||{}))}"></details>`}
+ case'plan':{return `<details class="shbox planbox" open><summary>📋 Case plan — അടുത്ത visit · പഠനം <b id="plsum"></b></summary><div id="planin"></div><input type="hidden" data-f="plan" data-json="1" value="${esc(JSON.stringify(val||{}))}"></details>`}
+case'inv':{const n=(val&&val.t||[]).length;return `<details class="invbox"${n?' open':''}><summary>🔬 Investigation / ടെസ്റ്റുകൾ <b>${n?'('+n+')':''}</b></summary><div id="invin"></div><input type="hidden" data-f="inv" data-json="1" value="${esc(JSON.stringify(val||{}))}"></details>`}
  case'area':return `<label>${l}</label><div class="ta"><textarea data-f="${k}" rows="2">${esc(val)}</textarea><button type="button" class="mic" data-for="${k}" aria-label="സംസാരിച്ച് എഴുതുക">🎙️</button></div>`;
  case'meds':return `<div class="fsec">${l}</div><div id="rxs" class="rxs"></div><input type="hidden" data-f="fx" data-json="1" value="${esc(JSON.stringify(RXFX||{}))}"><div id="meds">${(val||[]).map(medRow).join('')}</div><button type="button" class="btn sec sm" onclick="addMed()">＋ മരുന്ന് ചേർക്കുക</button>`;
  case'next':return `<div class="fsec">${l}</div><input data-f="next" type="date" value="${esc(val)}"><div class="chips quick">${[3,5,7,10,15,21,30,45].map(n=>`<button type="button" data-d="${n}">+${n}d</button>`).join('')}</div>`;
@@ -922,7 +926,7 @@ function dxAuto(o){const f=o.fx||{},D=f.d||[],R=f.r||[],X=f.x||[],a=[];const SL=
 function medsDedupe(){const m=new Map();db.meds.forEach(n=>{const k=rxNorm(n);if(!k)return;const cur=m.get(k);const known=x=>GVO[x.toUpperCase()]||RXCAT.some(c=>c.n===x.toUpperCase());
   if(!cur||(known(n)&&!known(cur))||(!known(cur)&&n.length>cur.length))m.set(k,n)});const out=[...m.values()].sort((a,b)=>a.localeCompare(b));if(out.length!==db.meds.length){db.meds=out}}
 const rxKeep=(o,n)=>{['tab','sxOff','sxOn'].forEach(k=>{if(o[k]!==undefined)n[k]=o[k]});return n};
-function rxRefresh(){if(!$('#rxs'))return;if(typeof shRender==='function')shRender();const s=rxState();if(s.auto!==0){rxPut(rxKeep(s,rxDerive()))}rxRender();invRender()}
+function rxRefresh(){if(!$('#rxs'))return;if(typeof shRender==='function')shRender();const s=rxState();if(s.auto!==0){rxPut(rxKeep(s,rxDerive()))}rxRender();invRender();if(typeof planRender==='function')planRender()}
 function rxReset(){rxPut(rxKeep(rxState(),rxDerive()));rxRender();toast('ചോദ്യാവലി / നാഡിയിൽ നിന്ന് പുതുക്കി')}
 document.addEventListener('click',e=>{
  const f=e.target.closest('.rxf button');
@@ -981,7 +985,7 @@ function home(){
   <button class="stat o" onclick="jump('s-od')"><b>${od.length}</b><span>മുടങ്ങിയവർ</span></button>
   <button class="stat w" onclick="jump('s-up')"><b>${up.length}</b><span>7 ദിവസം</span></button>
   <button class="stat a" onclick="jump('s-all')"><b>${pool.length}</b><span>ആകെ</span></button></div>
- <div class="row" style="gap:8px;margin:10px 0 0"><button class="btn sec sm" style="flex:1" onclick="qSendSheet()">📋 ഓൺലൈൻ ചോദ്യാവലി അയക്കുക</button><button class="btn sec sm" style="flex:1" onclick="qImportSheet()">📥 മറുപടി ചേർക്കുക</button></div>
+ <div class="row" style="gap:8px;margin:10px 0 0"><button class="btn sec sm" style="flex:1" onclick="qSendSheet()">📋 ഓൺലൈൻ ചോദ്യാവലി അയക്കുക</button><button class="btn sec sm" style="flex:1" onclick="qImportSheet()">📥 മറുപടി ചേർക്കുക</button><button class="btn sec sm" onclick="go(studyPage)">📚 പഠനം</button></div>
  <div class="search"><input id="q" type="search" placeholder="പേര് / ഫോൺ നമ്പർ തിരയുക"></div>
  <div class="cbar"><button class="${fc?'':'on'}" data-c="">🏠 സെന്ററുകൾ</button>${db.centres.map(c=>`<button class="${fc===c?'on':''}" data-c="${esc(c)}">${esc(c)}<i>${cnt(c)}</i></button>`).join('')}</div>
  ${fc?`<div class="fcwarn">📍 <b>${fc==='__none'?'സെന്റർ ഇല്ലാത്തവർ':esc(fc)}</b> · ${pool.length} രോഗികൾ <button onclick="fc='';render();scrollTo(0,0)">← എല്ലാ സെന്ററുകളും</button></div>`:''}${backupWarn()}<div id="res"></div><div id="dash">${intakeHome()}`;
@@ -1167,6 +1171,7 @@ function summary(v,sch){
   if(t==='h'||t==='F'){head=l;continue}if(MARK.has(t))continue;
   let val=v[k];
   if(t==='inv')continue;
+  if(t==='plan'){const L=val&&[...(val.it||[]).filter(x=>x[0]!=='st').map(x=>x[1]),...(val.own||[])];if(!L||!L.length)continue;if(head){h+=`<h4>${head}</h4>`;head=''}h+=`<div class="kv"><b>📋 Case plan:</b><ul style="margin:4px 0 0 18px;padding:0">${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;continue}
   if(t==='sh'){const sm=val&&val.sum;if(!sm)continue;if(head){h+=`<h4>${head}</h4>`;head=''}h+=`<div class="kv"><b>${l}:</b> ${esc(sm)}</div>`;continue}
   if(t==='quiz'){if(!val||!dqCount(val))continue;val=dqText(val,v.mode,v.prakriti)}else
   if(t==='meds'){if(!val||!val.length)continue;val='<ol class="rx">'+val.map(m=>`<li><b>${esc(m.n)}</b> ${esc([m.d,m.t&&m.t!=='—'?m.t:'',m.u&&m.u+' days'].filter(Boolean).join(' · '))}</li>`).join('')+'</ol>'}
@@ -1684,7 +1689,7 @@ async function docOpen(pid,id){const p=getP(pid),m=(p.docs||[]).find(d=>d.id===i
   else if(k==='o'&&data){window.open(URL.createObjectURL(blob()),'_blank')}
   else if(k==='d'){if(!confirm('ഈ രേഖ ഡിലീറ്റ് ചെയ്യട്ടെ?'))return;try{docsCol().doc(id).delete()}catch(x){}p.docs=(p.docs||[]).filter(d=>d.id!==id);touch(p);ov.remove();render()}}}
 
-const APPV='v17 · 15 Dec 2026';
+const APPV='v18 · 16 Dec 2026';
 /* ================= ശാസ്ത്രീയ നിദാനം (Shastra module) =================
    Independent of nadi: uses only questionnaire answers, complaint text, exam taps, vitals, age.
    Sources: Ch.Su.11 & Vi.8 (dashavidha pariksha), Ch.Vi.5 (srotodushti), Ch.Chi.28 (avarana),
@@ -2897,6 +2902,82 @@ const EXH={
 'Suprapubic tenderness ':['',''],
 };
 
+/* ---------- v18: 🧭 assistant guidance + 📋 case plan + 📚 study list ---------- */
+function mpDisc(eff,sc){const L=sc.list;if(!L[0]||L[0].s<=0)return 0;const d1=L[0].id,d2=L[1]&&L[1].id,d3=L[2]&&L[2].id;return Math.abs((eff[d1]||0)-(d2?eff[d2]||0:0))+.3*Math.abs(d3?eff[d3]||0:0)}
+function mpInvDisc(iv,sc){return Math.max(0,...(iv[4]==='n'?iv[5].map(o=>mpDisc(o[2],sc)):iv[5].map(o=>mpDisc(o[1],sc))))}
+/* next best step, like a physician thinking aloud */
+function mpGuide(m,mp,sc){const a=mp.a||{},e=mp.e||{},r=mp.r||{},cf=(mp.dx||{})[m.id],L=sc.list.filter(c=>c.s>0),N=k=>m.dx[k]?m.dx[k][0]:k;
+ if(cf){const D=m.dd[cf]||[];const conf=m.inv.filter(iv=>mpTier(m,iv)===2&&iv[3].split(' ').includes(cf)&&r[m.id+':'+iv[0]]===undefined);
+  return '✓ '+N(cf)+' ഉറപ്പിച്ചു'+(D[1]&&D[1].length&&(mp.stg||{})[m.id]===undefined?' — stage തിരഞ്ഞെടുക്കുക':'')+(conf.length?' · ഫലം വന്നാൽ ഉറപ്പിക്കാൻ: '+conf.map(x=>x[1]).join(', '):'')+' → ആയുർവേദ ഭാഗം താഴെ'}
+ if(!mpStepDone(m,mp,'rf'))return 'ആദ്യം അപകടസൂചനകൾ ചോദിക്കുക — ഉണ്ടെങ്കിൽ refer';
+ if(!L.length)return mpQuick()?'പ്രധാന ചോദ്യങ്ങളിൽ നിന്ന് തുടങ്ങുക':'History chips ടാപ്പ് ചെയ്യുക — തുടക്കം, സ്ഥലം, സമയം';
+ const vs=L[1]?' — '+N(L[0].id)+' / '+N(L[1].id)+' വേർതിരിക്കാൻ':' — '+N(L[0].id)+' ഉറപ്പിക്കാൻ';
+ const cand=[];
+ m.q.forEach(q=>{if(a[m.id+':'+q[0]]===undefined)cand.push(['❓ ചോദിക്കുക: '+q[1].replace(/\?$/,''),mpDisc(q[2],sc)])});
+ m.ex.forEach(x=>{if(e[m.id+':'+x[0]]===undefined)cand.push(['🔍 പരിശോധിക്കുക: '+x[1],mpDisc(x[2],sc)*1.1])});
+ m.inv.forEach(iv=>{if(r[m.id+':'+iv[0]]===undefined){const t=mpTier(m,iv);cand.push(['🔬 ടെസ്റ്റ്: '+iv[1]+(t>1?' ('+TIER[t].split('· ')[1]+')':''),mpInvDisc(iv,sc)*(t===1?.9:t===2?.6:.3)])}});
+ cand.sort((x,y)=>y[1]-x[1]);
+ if(L[0].tier==='ശക്തമായ സാധ്യത'&&(!cand[0]||cand[0][1]<2))return N(L[0].id)+' ശക്തം — ✅ Diagnosis ഘട്ടത്തിൽ ഉറപ്പിക്കാം';
+ return cand[0]&&cand[0][1]>0?cand[0][0]+vs:'✅ Diagnosis ഘട്ടത്തിലേക്ക് പോകാം'}
+
+/* ---- case plan ---- */
+const PLC={cf:'🔬 ഉറപ്പിക്കാൻ / ഫലം നോക്കാൻ',ro:'⚖️ Rule out ചെയ്യേണ്ടവ',mo:'📏 അടുത്ത visit-ൽ നോക്കേണ്ടത്',fl:'🔁 ഫലമില്ലെങ്കിൽ',st:'📚 പഠിക്കാൻ'};
+function planGet(){const h=app.querySelector('[data-f=plan]');try{return JSON.parse(h&&h.value||'{}')}catch(e){return {}}}
+function planPut(p){const h=app.querySelector('[data-f=plan]');if(h)h.value=JSON.stringify(p)}
+function planLink(t){return 'https://www.google.com/search?q='+encodeURIComponent(t.replace(/\(.*?\)/g,'').trim()+' StatPearls')}
+function planGen(){const st=shGet(),mp=st.mp||{},act=mpActive(mp,shText(),shMale()),it=(invGet().t||[]),O=[];const add=(c,t,l)=>{if(!O.some(x=>x[1]===t))O.push([c,t,l||''])};
+ act.forEach(m=>{const sc=mpScore(m,mp),cf=(mp.dx||{})[m.id],r=mp.r||{},L=sc.list.filter(c=>c.s>0),lead=cf||(L[0]&&L[0].id),N=k=>m.dx[k][0];
+  m.inv.forEach(iv=>{if(it.includes(iv[1])&&r[m.id+':'+iv[0]]===undefined)add('cf','ഫലം നോക്കുക: '+iv[1]+' ('+m.l+')',iv[1])});
+  if(lead&&!cf){m.inv.filter(iv=>mpTier(m,iv)===2&&iv[3].split(' ').includes(lead)&&!it.includes(iv[1])).slice(0,2).forEach(iv=>add('cf','ഉറപ്പിക്കാൻ: '+iv[1]+' → '+N(lead),iv[1]));if(!cf)add('cf',m.l+': diagnosis ഇനിയും ഉറപ്പിച്ചിട്ടില്ല — ഇപ്പോൾ മുന്നിൽ: '+N(lead))}
+  sc.list.filter(c=>c.id!==lead&&c.s>-2).slice(0,2).forEach(c=>{const iv=m.inv.find(v=>v[3]&&v[3].split(' ').includes(c.id));const kf=(m.dd[c.id]||[])[0];add('ro',N(c.id)+(kf?' — 🔑 '+kf:'')+(iv?' · ടെസ്റ്റ്: '+iv[1]:''))});
+  const red=m.rf.map(x=>x[1].split(' — ')[0].trim()).slice(0,4);if(red.length)add('mo','🚩 Red flags വീണ്ടും ചോദിക്കുക ('+m.l+'): '+red.join(' · '));
+  if(lead){const D=m.dd[lead]||[];if(D[1]&&D[1].length)add('mo',N(lead)+' — stage / severity വീണ്ടും വിലയിരുത്തുക');add('st',N(lead),N(lead))}
+  m.inv.filter(iv=>it.includes(iv[1])).forEach(iv=>add('st',iv[1],iv[1]));
+  m.ex.filter(x=>(mp.e||{})[m.id+':'+x[0]]!==undefined).forEach(x=>add('st','Examination: '+x[1],x[1]+' test'))});
+ const pain=(app.querySelector('#vf [data-f=pain]')||{}).value;if(pain)add('mo','വേദന / ലക്ഷണ സ്കോർ: ഇന്ന് '+pain+'/10 — അടുത്ത തവണ താരതമ്യം ചെയ്യുക');
+ ['fbs','rbs','hba1c','bp','wt'].forEach(k=>{const v=(app.querySelector('#vf [data-f='+k+']')||{}).value;if(v)add('mo',{fbs:'FBS',rbs:'RBS',hba1c:'HbA1c',bp:'BP',wt:'ഭാരം'}[k]+': ഇന്ന് '+v+' — വീണ്ടും')});
+ try{const S=window.SHLAST,P=S&&S.ctx?shPick(S.ctx):null;if(P&&P.best){const cur=[...app.querySelectorAll('#meds .mn')].map(i=>rxCore(i.value));const alt=[P.best,...(P.alts||[])].filter(x=>!cur.includes(rxCore(x.n))).slice(0,2);
+  if(alt.length)add('fl','മരുന്ന് മാറ്റാൻ (ശാസ്ത്ര നിർദ്ദേശം): '+alt.map(x=>x.n.replace(/^⭐/,'')).join(' / '))}}catch(e){}
+ act.forEach(m=>{const sc=mpScore(m,mp),L=sc.list.filter(c=>c.s>0),cf=(mp.dx||{})[m.id],sec=L.find(c=>c.id!==cf&&c.id!==(L[0]&&L[0].id))||L[1];if(sec&&m.dx[sec.id])add('fl','മാറ്റമില്ലെങ്കിൽ diagnosis പുനഃപരിശോധിക്കുക: '+m.dx[sec.id][0]+' സാധ്യത')});
+ return O}
+function planRender(){const box=$('#planin');if(!box)return;const p=planGet(),del=new Set(p.del||[]),done=new Set(p.done||[]),own=p.own||[];
+ const auto=planGen().filter(x=>!del.has(x[1]));p.it=auto;planPut(p);
+ const all=[...auto,...own.map(t=>['my',t,''])];let h='';
+ Object.keys(PLC).forEach(c=>{const L=all.filter(x=>x[0]===c);if(!L.length)return;h+=`<div class="plc">${PLC[c]}</div>`+L.map(x=>`<div class="pli${done.has(x[1])?' dn':''}"><button type="button" class="plt" data-pldone="${esc(x[1])}">${done.has(x[1])?'☑':'☐'}</button><span>${esc(x[1])}${c==='st'?` <a href="${planLink(x[2]||x[1])}" target="_blank" rel="noopener">🔗</a>${TI[x[2]]?` <details class="exh" style="display:inline"><summary>ⓘ</summary>${esc(TI[x[2]].join(' · '))}</details>`:''}`:''}</span><button type="button" class="link pldel" data-pldel="${esc(x[1])}">✕</button></div>`).join('')});
+ const mine=own.length?`<div class="plc">✍️ എന്റെ കുറിപ്പുകൾ</div>`+own.map(t=>`<div class="pli${done.has(t)?' dn':''}"><button type="button" class="plt" data-pldone="${esc(t)}">${done.has(t)?'☑':'☐'}</button><span>${esc(t)}</span><button type="button" class="link pldel" data-plown="${esc(t)}">✕</button></div>`).join(''):'';
+ const html=(h||'<div class="muted" style="font-size:12.5px">Diagnosis pathway പൂർത്തിയാക്കുമ്പോൾ പ്ലാൻ തനിയെ തയ്യാറാകും.</div>')+mine+
+  `<div class="row" style="gap:6px;margin-top:8px"><input type="text" id="plnew" placeholder="സ്വന്തം കുറിപ്പ് ചേർക്കുക (ഉദാ: അടുത്ത തവണ Vatari guggulu ആലോചിക്കുക)" style="flex:1"><button type="button" class="btn sm" data-pladd="1">＋</button></div>
+  <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">${(p.del||[]).length?'<button type="button" class="btn sec sm" data-plreset="1">↺ ഒഴിവാക്കിയവ തിരികെ</button>':''}<button type="button" class="btn sec sm" data-plask="1">💬 Claude-നോട് ചോദിക്കാൻ കോപ്പി</button></div>`;
+ if(box._h!==html){box._h=html;box.innerHTML=html}const s=$('#plsum');if(s)s.textContent=all.length?'('+all.length+')':''}
+function planCaseText(){const g=k=>((app.querySelector('#vf [data-f='+k+']')||app.querySelector('#pf [data-f='+k+']')||{}).value||'').trim();const P=typeof RXP==='object'&&RXP||{};
+ const st=shGet(),mp=st.mp||{},L=[];L.push(`Case (anonymised): ${P.age||g('age')||'?'} വയസ്സ്, ${P.gender||'?'}`);const pm=(P.pmh||[]).join(', ');if(pm)L.push('Comorbidities: '+pm);if(P.allo)L.push('Allopathic meds: '+P.allo);
+ ['cc','ncc','hpi','review'].forEach(k=>{const v=g(k);if(v)L.push(k.toUpperCase()+': '+v)});
+ const vt=['bp','wt','fbs','rbs','hba1c','pain'].map(k=>g(k)?k+' '+g(k):'').filter(Boolean);if(vt.length)L.push('Vitals: '+vt.join(', '));
+ mpActive(mp,shText(),shMale()).forEach(m=>{const sc=mpScore(m,mp);L.push(`\n[${m.l}] ഇപ്പോഴത്തെ differential: `+sc.list.filter(c=>c.s>0).slice(0,4).map(c=>m.dx[c.id][0]+' ('+c.tier+')').join('; '));const cf=(mp.dx||{})[m.id];if(cf)L.push('Confirmed: '+m.dx[cf][0]);
+  const pos=sc.list[0]?sc.list[0].ev.p:[];if(pos.length)L.push('Findings: '+pos.join('; '))});
+ const dx=g('dx');if(dx)L.push('\nDiagnosis: '+dx);const meds=[...app.querySelectorAll('#meds .mn')].map(i=>i.value).filter(Boolean);if(meds.length)L.push('Medicines: '+meds.join(', '));
+ L.push('\nചോദ്യം: ഈ കേസിൽ diagnosis ശരിയാണോ, എന്ത് ഒഴിവാക്കണം, അടുത്ത visit-ൽ എന്ത് നോക്കണം, മരുന്നിൽ എന്ത് മാറ്റം ആലോചിക്കാം?');return L.join('\n')}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-pldone],[data-pldel],[data-plown],[data-pladd],[data-plreset],[data-plask]');if(!b||!b.closest('#planin'))return;const p=planGet();
+ if(b.dataset.pldone){const d=new Set(p.done||[]),t=b.dataset.pldone;d.has(t)?d.delete(t):d.add(t);p.done=[...d]}
+ else if(b.dataset.pldel){p.del=[...new Set([...(p.del||[]),b.dataset.pldel])]}
+ else if(b.dataset.plown){p.own=(p.own||[]).filter(x=>x!==b.dataset.plown)}
+ else if(b.dataset.pladd){const i=$('#plnew'),t=i.value.trim();if(!t)return;p.own=[...(p.own||[]),t]}
+ else if(b.dataset.plreset){p.del=[]}
+ else if(b.dataset.plask){const t=planCaseText();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('കേസ് കോപ്പി ചെയ്തു — Claude-ൽ ഒട്ടിക്കുക ✓')).catch(()=>prompt('കോപ്പി ചെയ്യുക:',t));return}
+ planPut(p);planRender()});
+/* previous visit plan → checklist at review */
+function planPrevHTML(){if(typeof PROGPREV==='undefined'||!PROGPREV||!PROGPREV.plan)return'';const pp=PROGPREV.plan,all=[...(pp.it||[]),...(pp.own||[]).map(t=>['my',t,''])].filter(x=>x[0]!=='st'&&!(pp.done||[]).includes(x[1]));if(!all.length)return'';
+ const st=shGet(),ck=new Set((st.mp&&st.mp.pck)||[]);
+ return `<details class="plprev" open><summary>📌 കഴിഞ്ഞ തവണത്തെ പ്ലാൻ (${nice(PROGPREV.date)}) — ${all.length-[...ck].filter(t=>all.some(x=>x[1]===t)).length} ബാക്കി</summary>${all.map(x=>`<div class="pli${ck.has(x[1])?' dn':''}"><button type="button" class="plt" data-pck="${esc(x[1])}">${ck.has(x[1])?'☑':'☐'}</button><span>${esc(x[1])}</span></div>`).join('')}${pp.note?`<div class="muted" style="font-size:12.5px;margin-top:4px">✍️ ${esc(pp.note)}</div>`:''}</details>`}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-pck]');if(!b||!b.closest('#dxw'))return;const st=shGet(),mp=st.mp=st.mp||{},s=new Set(mp.pck||[]),t=b.dataset.pck;s.has(t)?s.delete(t):s.add(t);mp.pck=[...s];shPut(st);shRender()});
+/* 📚 study page */
+function studyPage(){setTitle('📚 എന്റെ പഠനം');db.study=db.study||{};const M={};
+ db.patients.forEach(p=>(p.visits||[]).forEach(v=>{const pl=v.plan;if(!pl)return;(pl.it||[]).filter(x=>x[0]==='st').forEach(x=>{const k=x[1];M[k]=M[k]||{t:k,l:x[2]||k,n:new Set(),d:v.date};M[k].n.add(p.id);if((v.date||'')>(M[k].d||''))M[k].d=v.date})}));
+ const L=Object.values(M).sort((a,b)=>(!!db.study[a.t])-(!!db.study[b.t])||(b.d||'').localeCompare(a.d||''));const un=L.filter(x=>!db.study[x.t]).length;
+ app.innerHTML=`<div class="card"><div class="muted" style="font-size:13px">കേസുകളിൽ വന്ന ടെസ്റ്റുകൾ, പരിശോധനകൾ, രോഗങ്ങൾ — സമയം കിട്ടുമ്പോൾ വായിച്ച് ടിക്ക് ചെയ്യുക. ${un} എണ്ണം ബാക്കി.</div></div>`+
+  (L.length?L.map(x=>{const inf=TI[x.l],eh=EXH[x.l.replace(/ test$/,'')];return `<div class="card stu${db.study[x.t]?' dn':''}"><div class="row" style="align-items:flex-start;gap:8px"><button type="button" class="plt" data-stu="${esc(x.t)}">${db.study[x.t]?'☑':'☐'}</button><div style="flex:1"><b>${esc(x.t)}</b><div class="muted" style="font-size:12px">${x.n.size} രോഗി · ${nice(x.d)}</div>${inf?`<div class="exh">🎯 ${esc(inf[0])}<br>🧪 ${esc(inf[1])}<br>📏 ${esc(inf[2])}</div>`:''}${eh&&eh[0]?`<div class="exh">🖐 ${esc(eh[0])}<br>➜ ${esc(eh[1])}</div>`:''}<a href="${planLink(x.l)}" target="_blank" rel="noopener" style="font-size:13px">🔗 StatPearls / കൂടുതൽ വായിക്കാൻ</a></div></div></div>`}).join(''):'<div class="empty">ഇതുവരെ ഒന്നുമില്ല — visit-ൽ Case plan ഉണ്ടാകുമ്പോൾ ഇവിടെ വരും.</div>');
+ app.onclick=e=>{const b=e.target.closest('[data-stu]');if(!b)return;const t=b.dataset.stu;db.study[t]?delete db.study[t]:db.study[t]=1;save();studyPage()}}
+
 /* ---------- v17 follow-up: carry previous complaints / diagnosis into the pathway ---------- */
 function mpPrevInfo(){if(typeof PROGPREV==='undefined'||!PROGPREV||typeof RXP!=='object'||!RXP||!RXP.visits)return null;
  const lim=PROGPREV.date||'9999',vs=sortVisits(RXP).filter(v=>(v.date||'')<=lim&&v.id!==(window.CURVID||''));
@@ -2942,13 +3023,14 @@ function mpStepDone(m,mp,k){const a=mp.a||{},f=mp.f||{},h=mp.h||{};
  if(k==='dx')return !!(mp.dx||{})[m.id];return false}
 function mpCurStep(m,mp){const s=(mp.step||{})[m.id];if(s)return s;const order=WST.map(w=>w[0]).filter(k=>!(mpQuick()&&k==='hx'));for(const k of order)if(!mpStepDone(m,mp,k))return k;return 'dx'}
 function mpDxMini(m,sc,cf){const L=sc.list.filter(c=>c.s>0).slice(0,3);if(!L.length)return'';return `<div class="mpmini">ഇപ്പോൾ: ${L.map(c=>`<span class="t${c.tier==='ശക്തമായ സാധ്യത'?3:c.tier==='സാധ്യത'?2:1}">${esc(m.dx[c.id][0])}</span>`).join(' ')}</div>`}
-function mpHTML(st){const mp=st.mp||{},t=shText(),male=shMale(),act=mpActive(mp,t,male),it=(invGet().t||[]);let h='';const PI=mpPrevInfo();
+function mpHTML(st){const mp=st.mp||{},t=shText(),male=shMale(),act=mpActive(mp,t,male),it=(invGet().t||[]);let h=planPrevHTML();const PI=mpPrevInfo();
  if(PI)h+=`<div class="mpprev">↩ Review — മുൻ പരാതി${PI.date?' ('+nice(PI.date)+')':''}: <b>${esc(PI.cc||'—')}</b><br><span class="muted">പഴയ പരാതികൾ താഴെ തുടരുന്നു; പുതിയവ ഉണ്ടെങ്കിൽ "പുതിയ പരാതികൾ" ഫീൽഡിൽ എഴുതുക.</span></div>`;
  if(!act.length){h+=`<div class="muted" style="font-size:13px;margin:4px 0 6px">Chief complaint എഴുതുമ്പോൾ ബന്ധപ്പെട്ട pathway തനിയെ വരും — അല്ലെങ്കിൽ താഴെ നിന്ന് തിരഞ്ഞെടുക്കുക.</div>`}
  act.forEach(m=>{const sc=mpScore(m,mp),cf=(mp.dx||{})[m.id],cur=mpCurStep(m,mp),a=mp.a||{},e=mp.e||{},r=mp.r||{},f=mp.f||{},H=mp.h||{};
   h+=`<div class="mpm${cf?' cf':''}"><div class="mph"><b>${esc(m.l)}</b>${cf?`<span class="mpok">✓ ${esc(m.dx[cf][0])}</span>`:''}<button type="button" class="link" data-mpoff="${m.id}">✕</button></div>`;
   const pd=PI&&PI.dx[m.id],cn=(mp.cont||{})[m.id];if(pd&&cn===undefined){const dd=(m.dd||{})[pd.d]||[];h+=`<div class="mpcont">മുൻ diagnosis (${nice(pd.date)}): <b>${esc((m.dx[pd.d]||[''])[0])}</b>${pd.sg!==undefined&&dd[1]&&dd[1][pd.sg]?' · '+esc(dd[1][pd.sg]):''}<div class="row" style="gap:6px;margin-top:6px"><button type="button" class="btn sm" data-mpcont="${m.id}:1">✓ അതുതന്നെ — തുടരുന്നു</button><button type="button" class="btn sec sm" data-mpcont="${m.id}:0">↻ വീണ്ടും പരിശോധിക്കുക</button></div></div>`}else if(!pd&&PI&&PI.mods.has(m.id)&&!(mp.dx||{})[m.id])h+=`<div class="mpcont">മുൻ visit-ലെ പരാതി — ഈ visit-ൽ pathway പൂർത്തിയാക്കി diagnosis ഉറപ്പിക്കാം.</div>`;
   h+=`<div class="wst">${WST.filter(w=>!(mpQuick()&&w[0]==='hx')).map(w=>`<button type="button" data-mpst="${m.id}:${w[0]}" class="${cur===w[0]?'cur':''}${mpStepDone(m,mp,w[0])?' done':''}">${w[1]}<small>${w[2]}</small></button>`).join('')}</div>`;
+  h+=`<div class="mpg">🧭 ${esc(mpGuide(m,mp,sc))}</div>`;
   if(sc.rf.length)h+=`<div class="dqalert r">🚩 ${sc.rf.map(esc).join('<br>🚩 ')}</div>`;
   h+='<div class="wbody">';
   if(cur==='rf'){h+=`<div class="wh">ഇവയിൽ ഏതെങ്കിലും ഉണ്ടോ? (ഉണ്ടെങ്കിൽ refer ചെയ്യുക)</div>${m.rf.map((x,i)=>`<button type="button" class="mpc rfc${f[m.id+':'+i]?' on r':''}" data-mpf="${m.id}:${i}">${esc(x[0])}${f[m.id+':'+i]?`<br><b>→ ${esc(x[1])}</b>`:''}</button>`).join('')}
@@ -2989,7 +3071,7 @@ function mpHTML(st){const mp=st.mp||{},t=shText(),male=shMale(),act=mpActive(mp,
  const allCf=act.length&&act.every(m=>(mp.dx||{})[m.id]);
  return {h,n:act.length,ok:!act.length||allCf||!!mp.ay}}
 function mpDoshaOf(st){const mp=st.mp||{},T={V:0,P:0,K:0};mpActive(mp,shText(),shMale()).forEach(m=>{const cf=(mp.dx||{})[m.id];if(!cf)return;const e=m.dx[cf][3]||{};['V','P','K'].forEach(k=>T[k]+=e[k]||0);mpScore(m,mp).dos.forEach(([k,v])=>{if(T[k]!==undefined)T[k]+=v})});return T}
-function dxRender(){const box=$('#dxw');if(!box)return;const st=shGet(),R=mpHTML(st);if(box._h!==R.h){const op=[...box.querySelectorAll('details')].map(d=>d.open);box._h=R.h;box.innerHTML=R.h;const ds=box.querySelectorAll('details');op.forEach((o,i)=>{if(o&&ds[i])ds[i].open=true})}const s=$('#dxsum');if(s){const md=mpModernDx(st);s.textContent=md.length?' — '+md.join(', '):''}return R}
+function dxRender(){const box=$('#dxw');if(!box)return;const st=shGet(),R=mpHTML(st);if(box._h!==R.h){const op=[...box.querySelectorAll('details')].map(d=>d.open);box._h=R.h;box.innerHTML=R.h;const ds=box.querySelectorAll('details');op.forEach((o,i)=>{if(o&&ds[i])ds[i].open=true})}const s=$('#dxsum');if(s){const md=mpModernDx(st);s.textContent=md.length?' — '+md.join(', '):''}if(typeof planRender==='function')setTimeout(planRender,0);return R}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-mpq],[data-mpe],[data-mpf],[data-mprc],[data-mpdx],[data-mpinv],[data-mpon],[data-mpoff],[data-mpall],[data-mpallex],[data-mpst],[data-mph],[data-mprfok],[data-mpinvok],[data-mpstg],[data-mpay]');if(!b||!b.closest('#dxw,#shin'))return;
  const st=shGet(),mp=st.mp=st.mp||{};const o=(k)=>mp[k]=mp[k]||{};const go2=(m,s)=>{o('step')[m]=s};
  if(b.dataset.mpq){const [m,q,v]=b.dataset.mpq.split(':'),k=m+':'+q,A=o('a');if(v==='x')delete A[k];else A[k]=+v}
@@ -3022,7 +3104,7 @@ function mpNextQ(m,mp,sc){const a=mp.a||{};const top=new Set(sc.list.slice(0,3).
  return m.q.filter(q=>{if(a[m.id+':'+q[0]]!==undefined)return false;const tg=Object.keys(q[2]).filter(k=>!MPD.has(k));
   if(!tg.length)return modAns>=2||strong;           /* pure Ayurveda questions after some modern answers */
   if(strong&&!tg.some(k=>k===sc.list[0].id||(sc.list[1]&&k===sc.list[1].id)))return false; /* auto-skip */
-  return true})}
+  return true}).sort((x,y)=>mpDisc(y[2],sc)-mpDisc(x[2],sc))}
 function mpInvShow(m,sc){const top=new Set(sc.list.slice(0,3).filter(c=>c.s>0).map(c=>c.id));return m.inv.filter(iv=>!iv[3]||iv[3].split(' ').some(d=>top.has(d))).sort((x,y)=>x[2]-y[2])}
 /* feed shastra engine */
 function mpFeed(st,add,cands){const mp=st.mp||{},t=shText(),out=[];
