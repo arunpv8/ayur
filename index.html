@@ -69,6 +69,9 @@ table.mict{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}tab
 .mpg{background:#fffbe8;border-left:4px solid #c9a227;border-radius:8px;padding:7px 9px;font-size:13px;font-weight:600;color:#4a3d00;margin:6px 0}
 .planbox>summary{background:#2a4a8a!important;color:#fff!important}.plc{font-size:12.5px;font-weight:800;color:#2a4a8a;margin:10px 0 3px}.pli{display:flex;align-items:flex-start;gap:6px;font-size:13px;padding:3px 0;border-bottom:1px dashed #eee}.pli span{flex:1;line-height:1.45}.pli.dn span{text-decoration:line-through;color:#999}.plt{border:0;background:none;font-size:18px;line-height:1;padding:0 2px;color:#2a4a8a}.pldel{font-size:12px;color:#999}
 .plprev{background:#eef4ff;border:1px solid #c9d8f5;border-radius:10px;padding:6px 10px;margin:0 0 8px}.plprev summary{font-weight:800;font-size:13px;color:#2a4a8a;cursor:pointer}.stu.dn{opacity:.55}
+.qrx{background:#f3f8ff;border:1px solid #c9d8f5;border-radius:10px;padding:8px;margin-top:8px}.qrxh{font-weight:800;font-size:13.5px;color:#2a4a8a}.qrxs{font-size:12px;font-weight:800;color:#456;margin:8px 0 3px}
+.qrxb{display:block;width:100%;text-align:left;border:1px solid #c9d8f5;background:#fff;border-radius:9px;padding:6px 9px;margin:3px 0;font-size:13px}.qrxb span{color:#456;font-size:12px}.qrxb small{display:block;color:#667;font-size:11.5px}.qrxb.on{background:#e5f4e4;border-color:#9fd3a9}
+.aymseg{display:flex;margin:0 0 8px}.aymseg button{flex:1}
 .mpm{border:1px solid #dfe6dc;border-radius:12px;padding:8px 10px;margin:8px 0;background:#fbfdfb}.mph{display:flex;justify-content:space-between;align-items:center;font-size:14.5px;margin-bottom:4px}
 .mprf summary,.mpsub summary{font-size:12.5px;color:#555;cursor:pointer;margin:6px 0 4px}.mpc{border:1px solid #ccc;background:#fff;border-radius:14px;padding:5px 10px;margin:3px 3px 0 0;font-size:12.5px;text-align:left}.mpc.on{background:var(--g7);color:#fff;border-color:var(--g7)}.mpc.on.r{background:#c62828;border-color:#c62828}.mpc.sm{padding:3px 8px;font-size:12px}
 .mpans{display:flex;flex-direction:column;gap:2px;margin:4px 0}.mpa{border:0;background:none;text-align:left;font-size:12.5px;color:#456;padding:2px 0}
@@ -1689,7 +1692,7 @@ async function docOpen(pid,id){const p=getP(pid),m=(p.docs||[]).find(d=>d.id===i
   else if(k==='o'&&data){window.open(URL.createObjectURL(blob()),'_blank')}
   else if(k==='d'){if(!confirm('ഈ രേഖ ഡിലീറ്റ് ചെയ്യട്ടെ?'))return;try{docsCol().doc(id).delete()}catch(x){}p.docs=(p.docs||[]).filter(d=>d.id!==id);touch(p);ov.remove();render()}}}
 
-const APPV='v18 · 16 Dec 2026';
+const APPV='v19 · 16 Dec 2026';
 /* ================= ശാസ്ത്രീയ നിദാനം (Shastra module) =================
    Independent of nadi: uses only questionnaire answers, complaint text, exam taps, vitals, age.
    Sources: Ch.Su.11 & Vi.8 (dashavidha pariksha), Ch.Vi.5 (srotodushti), Ch.Chi.28 (avarana),
@@ -2902,6 +2905,62 @@ const EXH={
 'Suprapubic tenderness ':['',''],
 };
 
+/* ---------- v19: medicines right after modern Dx + quick/detailed Ayurveda ---------- */
+/* symptomatic / relief options per roga: [name, dose, time, why] — names verified against AVP catalogue */
+const RELIEF={
+ sandhivata:[['YOGARAJAGULGULUVATIKA','1-0-1','After food','വേദനയ്ക്കും മുറുക്കത്തിനും'],['KOTTAMCHUKKADI CHOORNAM','ലേപം','External','നീരുള്ള സന്ധിക്ക് ചൂടോടെ ലേപം (കഫാവരണം)']],
+ amavata:[['RASNASAPTHAKAM KS TAB','2-0-2','Before food','ആമ-വാത വേദന'],['KOTTAMCHUKKADI CHOORNAM','ലേപം','External','നീര്, മുറുക്കം — ചൂടോടെ ലേപം']],
+ vatarakta:[['AMRUTHA GULGULU TABLET','1-0-1','After food','വാതരക്ത വേദന, ചുവപ്പ്'],['JADAMAYADI CHOORNAM','ലേപം','External','ചൂട്, എരിച്ചിൽ, നീര് — തണുത്ത ലേപം']],
+ katigraha:[['RASNERANDADI KS TAB','2-0-2','Before food','കടീശൂലം'],['YOGARAJAGULGULUVATIKA','1-0-1','After food','വേദനയ്ക്ക്'],['KOTTAMCHUKKADI CHOORNAM','ലേപം','External','പേശി മുറുക്കം']],
+ gridhrasi:[['SAHACHARADI KS TAB','2-0-2','Before food','ഗൃധ്രസി'],['YOGARAJAGULGULUVATIKA','1-0-1','After food','വേദനയ്ക്ക്']],
+ manyagraha:[['RASNADWIGUNABHAGAM (MAHARASNADI) KS TAB','2-0-2','Before food','കഴുത്ത് / തോൾ വാതം'],['KOTTAMCHUKKADI CHOORNAM','ലേപം','External','മുറുക്കം']],
+ avabahuka:[['RASNADWIGUNABHAGAM (MAHARASNADI) KS TAB','2-0-2','Before food','അവബാഹുകം'],['YOGARAJAGULGULUVATIKA','1-0-1','After food','വേദന, മുറുക്കം']],
+ vatakantaka:[['SAHACHARADI KS TAB','2-0-2','Before food','പാദ വാതം'],['KOTTAMCHUKKADI CHOORNAM','ലേപം','External','മടമ്പ് — ചൂടോടെ ലേപം']],
+ mamsavata:[['BALAGULUCHYADI KS TAB','2-0-2','Before food','പേശി / നാഡി വേദന']],
+ shirashoola:[['PATHYAKSHADHATHRYADI KASHAYAM','15 ml + 45 ml വെള്ളം','Before food','ശിരഃശൂലം'],['RASNADI CHOORNAM','തലയിൽ തിരുമ്മാൻ','External','കുളി കഴിഞ്ഞ് (ജലദോഷം തടയാൻ)']],
+ amlapitta:[['AVIPATHI CHOORNAM','5 g രാത്രി','Bedtime','അമ്ലപിത്തം, മലശോധന'],['DRAKSHADI KASHAYAM','15 ml + 45 ml വെള്ളം','Before food','എരിച്ചിൽ']],
+ agnimandya:[['HINGUVACHADI CHOORNAM TABLET','1-1-1','With food','ഗ്യാസ്, വീർപ്പ്'],['VAISWANARA CHOORNAM','5 g','Before food','വിശപ്പില്ലായ്മ']],
+ grahani:[['HINGUVACHADI CHOORNAM TABLET','1-1-1','With food','ഗ്യാസ്, വയറുവേദന']],
+ kasa:[['THALEESAPATHRADI VATAKAM','1 ചവച്ച് 3 നേരം','After food','ചുമ'],['VYOSHADI VATAKAM','1 ചവച്ച്','After food','കഫം, തൊണ്ട']],
+ shwasa:[['THALEESAPATHRADI CHOORNAM','5 g തേനിൽ','After food','ശ്വാസംമുട്ട്, ചുമ'],['PIPPALYASAVAM','25 ml','After food','കഫം, ശ്വാസം']],
+ pratishyaya:[['VYOSHADI VATAKAM','1 ചവച്ച് 3 നേരം','After food','മൂക്കടപ്പ്, ജലദോഷം'],['RASNADI CHOORNAM','തലയിൽ തിരുമ്മാൻ','External','കുളി കഴിഞ്ഞ്']],
+ arsha:[['ABHAYARISHTAM','25 ml','After food','അർശസ്, മലബന്ധം']],
+ parikartika:[['AVIPATHI CHOORNAM','5 g രാത്രി','Bedtime','മലം മയമാക്കാൻ']],
+ vibandha:[['AVIPATHI CHOORNAM','5 g രാത്രി','Bedtime','മലബന്ധം'],['ABHAYARISHTAM','25 ml','After food','വിബന്ധം']],
+ mutrakrichra:[['GOKSHURADI GULGULU TABLET','1-0-1','After food','മൂത്രച്ചൂട്']],
+ ashmari:[['GOKSHURADI GULGULU TABLET','1-0-1','After food','അശ്മരി'],['PUNARNAVADI KS TAB','2-0-2','Before food','മൂത്രവർധനം']],
+ vatashthila:[['GOKSHURADI GULGULU TABLET','1-0-1','After food','മൂത്രതടസ്സം']],
+ prameha:[['NISHAKATHAKADI KASHAYAM','15 ml + 45 ml വെള്ളം','Before food','പ്രമേഹം']],
+ shotha:[['PUNARNAVADI KS TAB','2-0-2','Before food','ശോഥം'],['PUNARNAVASAVAM','25 ml','After food','നീര്']],
+ anidra:[['MANASAMITHRAVATAKAM GULIKA TABLET','0-0-1','Bedtime','ഉറക്കം'],['BRAHMI GRITHAM CAPSULE','0-0-1','Bedtime','മനസ്സ് ശാന്തമാക്കാൻ']],
+ chittodvega:[['MANASAMITHRAVATAKAM GULIKA TABLET','1-0-1','After food','ഉത്കണ്ഠ'],['SARASWATHARISHTAM','15 ml','After food','മനോബലം']],
+ vicharchika:[['MAHATHIKTHAKAM KS TAB','2-0-2','Before food','ചൊറിച്ചിൽ (പിത്ത-കഫ)'],['MANJISHTADI KS TAB','2-0-2','Before food','രക്തശോധനം']],
+ ekakushtha:[['MAHATHIKTHAKAM KS TAB','2-0-2','Before food','ശൽക്കം, ചൊറിച്ചിൽ']],
+ dadru:[['MANJISHTADI KS TAB','2-0-2','Before food','കുഷ്ഠഘ്നം']],
+ sheetapitta:[['MAHATHIKTHAKAM KS TAB','2-0-2','Before food','തിണർപ്പ്']],
+ galaganda:[['KANCHANARAGULGULU TABLET','1-0-1','After food','ഗളഗണ്ഡം']],
+ sthaulya:[['VARANADI KS TAB','2-0-2','Before food','മേദോഹരം']],
+ klaibya:[['ASWAGANDHADI LEHYAM','1 tsp രാത്രി പാലിൽ','Bedtime','ബലം, വാജീകരണം']],
+ kashtartava:[['SUKUMARAM KS TAB','2-0-2','Before food','ആർത്തവ വേദന']],
+ pcos:[['SUKUMARAM KS TAB','2-0-2','Before food','ആർതവ ക്രമം'],['VARANADI KS TAB','2-0-2','Before food','കഫ-മേദോ ആവരണം']],
+ daurbalya:[['ASWAGANDHADI LEHYAM','1 tsp രാത്രി പാലിൽ','Bedtime','ബലം'],['BALARISHTAM','25 ml','After food','ക്ഷീണം']]
+};
+function qrxHave(){return new Set([...app.querySelectorAll('#meds .mn')].map(i=>rxCore(i.value)))}
+function qrxMem(n){try{return rxGet(rxMem().m,n)||{}}catch(e){return {}}}
+function qrxDose(n){const m=qrxMem(n);if(m.d)return m.d;return /KS TAB/.test(n)?'2-0-2':/KASHAYAM/.test(n)?'15 ml + 45 ml വെള്ളം':/ARISHTAM|ASAVAM|ASAVA/.test(n)?'25 ml':/LEHYAM|RASAYANAM/.test(n)?'1 tsp':/GRITHAM(?! CAPSULE)/.test(n)?'1 tsp':/CHOORNAM(?! TABLET)/.test(n)?'5 g':'1-0-1'}
+function qrxTime(n){const m=qrxMem(n);if(m.t&&m.t!=='—')return m.t;return /KS TAB|KASHAYAM/.test(n)?'Before food':/LEHYAM|GRITHAM(?! CAPSULE)/.test(n)?'Bedtime':'After food'}
+function qrxHTML(m,cf){const D=m.dx[cf];if(!D)return'';const rg=D[1],R=ROGA[RGI[rg]];const have=qrxHave();let h=`<div class="qrx"><div class="qrxh">💊 ${esc(D[0])} — ആയുർവേദ മരുന്ന് നിർദ്ദേശം</div>`;
+ let P=null;try{const S=window.SHLAST;if(S&&S.R&&S.R[0]===rg&&S.ctx)P=shPick(S.ctx)}catch(e){}
+ const btn=(n,d,t,why)=>{const on=have.has(rxCore(n));return `<button type="button" class="qrxb${on?' on':''}" data-qadd="${esc(n)}" data-qd="${esc(d||'')}" data-qt="${esc(t||'')}"><b>${on?'✓ ':'＋ '}${esc(n)}</b>${d?` <span>${esc(d)}${t&&t!=='—'?' · '+esc(t):''}</span>`:''}${why?`<small>${esc(why)}</small>`:''}</button>`};
+ if(P&&P.best){h+=`<div class="qrxs">📖 ശാസ്ത്രം (${esc(R?R[1].split(' (')[0]:rg)}${P.why?' · '+esc(P.why):''})</div>`+[P.best,...(P.alts||[]).slice(0,2)].map((x,i)=>{const n=x.n.replace(/^⭐/,'');return btn(n,qrxDose(n),qrxTime(n),(i?'ലഭ്യമല്ലെങ്കിൽ · ':'')+(MEDWHY[n]||''))}).join('')}
+ else if(R)h+=`<div class="qrxs">📖 ${esc(R[1])}: താഴെ 🌿 ആയുർവേദ ഭാഗത്ത് നിർദ്ദേശം വരും</div>`;
+ const rl=RELIEF[rg]||[];if(rl.length)h+=`<div class="qrxs">🩹 ലക്ഷണ ശമനം / വേദനയ്ക്ക്</div>`+rl.map(x=>btn(x[0],x[1],x[2],x[3])).join('');
+ h+=`<div class="muted" style="font-size:11.5px;margin-top:4px">ടാപ്പ് ചെയ്താൽ മരുന്ന് പട്ടികയിൽ ചേരും · താഴെ ആയുർവേദ വിലയിരുത്തൽ (⚡ വേഗം / 📋 വിശദം) ചെയ്താൽ നിർദ്ദേശം കൂടുതൽ കൃത്യമാകും</div></div>`;return h}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-qadd]');if(!b||!b.closest('#dxw'))return;const n=b.dataset.qadd;if(qrxHave().has(rxCore(n))){toast('ഇതിനകം ചേർത്തിട്ടുണ്ട്');return}
+ addMed({n,d:b.dataset.qd||'',t:b.dataset.qt||'—',u:''});toast('ചേർത്തു: '+n);if(typeof rxRefresh==='function')rxRefresh();else dxRender()});
+/* quick Ayurveda: minimal questions */
+const AYQ=['dur','atongue','agmeal','ko','uoil','bwork'];
+
 /* ---------- v18: 🧭 assistant guidance + 📋 case plan + 📚 study list ---------- */
 function mpDisc(eff,sc){const L=sc.list;if(!L[0]||L[0].s<=0)return 0;const d1=L[0].id,d2=L[1]&&L[1].id,d3=L[2]&&L[2].id;return Math.abs((eff[d1]||0)-(d2?eff[d2]||0:0))+.3*Math.abs(d3?eff[d3]||0:0)}
 function mpInvDisc(iv,sc){return Math.max(0,...(iv[4]==='n'?iv[5].map(o=>mpDisc(o[2],sc)):iv[5].map(o=>mpDisc(o[1],sc))))}
@@ -3064,7 +3123,7 @@ function mpHTML(st){const mp=st.mp||{},t=shText(),male=shMale(),act=mpActive(mp,
    if(cf){const D=m.dx[cf],dd=m.dd[cf]||[],sg=(mp.stg||{})[m.id];
     if(dd[1]&&dd[1].length)h+=`<div class="wh">Stage / severity</div>${dd[1].map((s,i)=>`<button type="button" class="mpc sm${sg===i?' on':''}" data-mpstg="${m.id}:${i}">${esc(s)}</button>`).join('')}`;
     h+=`<div class="mpay"><b>✓ ${esc(D[0])}</b>${sg!==undefined&&dd[1]&&dd[1][sg]?' · '+esc(dd[1][sg]):''} → <b>${esc(ROGA[RGI[D[1]]]?ROGA[RGI[D[1]]][1]:D[1])}</b>
-     ${dd[2]&&dd[2].length?`<table class="mict"><tr><th>Pathophysiology</th><th>ഗുണം</th><th>ദോഷം / ധാതു</th></tr>${dd[2].map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td>${esc(x[2])}</td></tr>`).join('')}</table>`:`<br><span>🌿 ${esc(D[2])}</span>`}</div>`}}
+     ${dd[2]&&dd[2].length?`<table class="mict"><tr><th>Pathophysiology</th><th>ഗുണം</th><th>ദോഷം / ധാതു</th></tr>${dd[2].map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td>${esc(x[2])}</td></tr>`).join('')}</table>`:`<br><span>🌿 ${esc(D[2])}</span>`}</div>`+qrxHTML(m,cf)}}
   h+='</div></div>'});
  const others=MP.filter(m=>!act.includes(m)&&!(m.sex==='m'&&!male));
  h+=`<details class="mpsub"><summary>＋ പരാതി ചേർക്കുക</summary>${others.map(m=>`<button type="button" class="mpc" data-mpon="${m.id}">${esc(m.l)}</button>`).join('')}</details>`;
@@ -3226,6 +3285,11 @@ function shRender(){const box=$('#shin');if(!box)return;const st=shGet(),A=st.a|
  h+=`<div class="shrow"><b>ക്രമം:</b> ${[1,2,3].map(n=>`<button type="button" data-shph="${n}" class="${r.ph===n?'on':''}">${n===1?'1 · പാചനം / ആവരണം':n===2?'2 · ദോഷശമനം':'3 · രസായനം'}</button>`).join('')}${st.ph?' <span class="muted">(ഡോക്ടർ)</span>':' <span class="muted">(തനിയെ)</span>'}${r.phNote?`<div class="muted" style="font-size:12px;margin-top:3px">↪ ${esc(r.phNote)}</div>`:''}</div>`;
  if(r.R&&r.R[11])h+=`<div class="shrow muted" style="font-size:12.5px">🌿 ${esc(r.R[11])}</div>`;
  h+='</div>';
+ const aym=db.aym||'q';h=`<div class="seg aymseg"><button type="button" data-aym="q" class="${aym==='q'?'on':''}">⚡ വേഗം — നാഡി + 6 ചോദ്യം</button><button type="button" data-aym="d" class="${aym==='d'?'on':''}">📋 വിശദം</button></div>`+h;
+ if(aym==='q'){const qs=AYQ.map(id=>SHQ.find(q=>q[0]===id)).filter(Boolean),nd=(rxState().d||[]);
+  h+=`<div class="shsec" style="padding:6px 2px"><div class="wh">⚡ ചുരുക്ക ചോദ്യങ്ങൾ (${qs.filter(q=>A[q[0]]!==undefined).length}/${qs.length})${nd.length?'':' · <span style="color:#a26a00">നാഡി താഴെ Nadi ഭാഗത്ത് രേഖപ്പെടുത്തുക</span>'}</div>${qs.map(q=>{const a=A[q[0]];const btns=q[3]?q[3].map((o,i)=>`<button type="button" data-sq="${q[0]}" data-v="${i}" class="${a===i?'on':''}">${esc(o)}</button>`).join(''):`<button type="button" data-sq="${q[0]}" data-v="1" class="${a===1?'on y':''}">ഉണ്ട്</button><button type="button" data-sq="${q[0]}" data-v="0" class="${a===0?'on n':''}">ഇല്ല</button>`;return `<div class="shq${a!==undefined?' done':''}${q[3]?'':' yn'}"><div class="shqt">${esc(q[2])}</div><div class="sha">${btns}</div></div>`}).join('')}</div>`;
+  h+=`<button type="button" class="btn w" style="margin-top:8px" onclick="const x=document.getElementById('rxs');if(x)x.scrollIntoView({behavior:'smooth'})">💊 മരുന്നിലേക്ക് ▼</button>`;
+  if(box._h!==h){box._h=h;box.innerHTML=h}st.sum=shSummary(r);st.ph0=r.ph;st.rg0=r.rg;shPut(st);const sm=$('#shsum');if(sm)sm.textContent=r.R?r.R[1].split(' (')[0]:'';return}
  /* group chips */
  h+=`<div class="shgrp"><span class="muted">വിഭാഗം:</span>${SHGRP.filter(([k])=>!(k==='stree'&&!ctx.fem)).map(([k,l])=>`<button type="button" data-shg="${k}" class="${G.has(k)?'on':''}">${l}</button>`).join('')}</div>`;
  /* questions */
@@ -3239,6 +3303,7 @@ function shRender(){const box=$('#shin');if(!box)return;const st=shGet(),A=st.a|
  if(box._h!==h){box._h=h;box.innerHTML=h;box.querySelectorAll('details[data-k]').forEach(d=>{if(SHOPEN.has(d.dataset.k))d.open=true})}
  st.sum=shSummary(r);st.ph0=r.ph;st.rg0=r.rg;shPut(st);
  const sm=$('#shsum');if(sm)sm.textContent=r.R?r.R[1].split(' (')[0]:(r.answered?r.answered+' ഉത്തരം':'')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-aym]');if(!b||!b.closest('#shin'))return;db.aym=b.dataset.aym;save();shRender()});
 document.addEventListener('click',e=>{if(e.target.closest('#pf [data-f=gender] button'))setTimeout(()=>{if($('#shin')){shRender();rxRender()}},0)});
 document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#pf')&&e.target.dataset.f==='age'&&$('#shin')){shRender();rxRender()}});
 document.addEventListener('click',e=>{const b=e.target.closest('#shin button');if(!b)return;const st=shGet();st.a=st.a||{};
