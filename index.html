@@ -773,6 +773,12 @@ function gvec(n){const c=rxCore(n);if(c in GVC)return GVC[c];let r=null;
  return GVC[c]=r}
 
 /* symptom keywords → named problem, region, medicines */
+/* v22: itching of the genital area in a woman is a gynaec complaint, not skin — strip it before skin keyword checks */
+const GENW='(?:യോനി|ഗുഹ്യ|ജനനേന്ദ്രിയ|രഹസ്യ\\s*ഭാഗ|vagin|vulv|genital|private\\s*part|perine|labia)\\S*',ITW='(?:ചൊറി\\S*|itch\\w*|prurit\\w*|എരിച്ചിൽ|burning)';
+const GENITCH=new RegExp(GENW+'[^.,;\\n]{0,25}?'+ITW+'|'+ITW+'[^.,;\\n]{0,20}?'+GENW,'gi');
+const GDISCH=/വെള്ളപോക്ക്|white\s*discharge|leucorr|discharge|ഡിസ്ചാർജ്/i,GSKIN=/ദേഹ|ശരീര|കൈ|കാല|മുഖ|തല|കഴുത്ത|മുതുക|വയറ്റിൽ|skin|ചർമ|rash|തിണർ|patch|പാട്|കുരു|ശൽക്ക|വട്ട/i;
+function gFem(){try{return typeof shFem==='function'?shFem():!!(RXP&&RXP.gender==='Female')}catch(e){return false}}
+function genStrip(t,fem){t=String(t||'');if(fem===undefined)fem=gFem();if(!fem)return t;t=t.replace(GENITCH,' യോനിഭാഗ-ലക്ഷണം ');if(GDISCH.test(t)&&!GSKIN.test(t))t=t.replace(/ചൊറി\S*|itch\w*|prurit\w*/gi,' യോനിഭാഗ-ലക്ഷണം ');return t}
 const SYM=[
  ['jnt','സന്ധിവേദന',/മുട്ടു|മുട്ട്|കാൽമുട്ട|സന്ധി|joint|knee|arthrit|\bOA\b|ആമവാത|\bRA\b|rheumat/i,6,'⭐ARTHROYOG FORT · RUMALAYA FORTE · ⭐RASNASAPTHAKAM KS TAB · YOGARAJAGULGULUVATIKA · ⭐RASNERANDADI KS TAB'],
  ['bck','നടു / കഴുത്ത് വേദന',/നടു|back\s*pain|lumbar|\bLBP\b|sciatica|disc|PIVD|കഴുത്ത|neck|cervical|spondyl/i,6,'⭐SAHACHARADI KS TAB · ⭐RASNERANDADI KS TAB · LUMBAJITH CAPSULE · CERVIJITH CAPSULE · ⭐RELAXY · PANION'],
@@ -786,6 +792,7 @@ const SYM=[
  ['uri','മൂത്രസംബന്ധം',/മൂത്ര|\bUTI\b|urin|micturition|kidney\s*stone|renal\s*calc|calculi|prostat|\bBPH\b/i,1,'CYSTONE · BRIHATHYADI KASHAYAM · GOKSHURADI GULGULU TABLET · UROJITH CAPSULE · CHANDANASAVAM'],
  ['mens','ആർത്തവ പ്രശ്നം',/ആർത്തവ|period|menstru|dysmenor|PCOD|PCOS|menorrh|cycle\s*irreg|irregular\s*cycle/i,1,'EVECARE · M2-TONE · ASOKARISHTAM · ⭐CHIRIVILWADI KS TAB','fem'],
  ['leu','വെള്ളപോക്ക്',/വെള്ളപോക്ക|white\s*discharge|leucor/i,1,'PUSHYANUGA CHOORNAM · ASOKARISHTAM · LODHRASAVAM','fem'],
+ ['vag','യോനിഭാഗത്ത് ചൊറിച്ചിൽ / അണുബാധ',/യോനി|ഗുഹ്യ|ജനനേന്ദ്രിയ|രഹസ്യ\s*ഭാഗ|vagin|vulv|genital|candid|trichomon|cervicit|\bPID\b/i,1,'⭐MAHATHIKTHAKAM KS TAB · CHANDRAPRABHAVATIKA TABLET · PUSHYANUGA CHOORNAM · NIMBAMRUTHASAVAM · LODHRASAVAM','fem'],
  ['meno','ആർത്തവവിരാമം',/menopaus|ആർത്തവവിരാമ|hot\s*flush/i,1,'MENOCALM · EVECARE','fem'],
  ['cough','ചുമ / കഫം',/ചുമ|cough|കഫം|phlegm|sputum/i,2,'⭐SWASA SANJEEVINI · ⭐DASAMOOLAKADUTHRAYAM KS TAB · VASARISHTAM · COFHEAL · ⭐VYOSHADI VATAKAM · THALEESAPATHRADI CHOORNAM'],
  ['alg','തുമ്മൽ / അലർജി / ജലദോഷം',/തുമ്മൽ|ജലദോഷ|മൂക്കൊലിപ്പ്|മൂക്കടപ്പ്|sneez|rhinit|allerg|sinus|\bcold\b/i,2,'⭐SWASA SANJEEVINI · NIMBAMRUTHASAVAM · SEPTILIN · ASTHALEX TAB · PATHYAKSHADHATHRYADI KASHAYAM'],
@@ -813,8 +820,8 @@ const RXREGOF=(()=>{const m={},ad=(n,r)=>{const c=rxCore(n);(m[c]=m[c]||new Set(
 const PREGW=/GULGULU|GUGGULU|BHASMA|KSHARAM|SINDHOORAM|LOHAM|KANKAYANA|RAJAPRAVARTHINI|AROGYAVARDHINI|AVIPATHI|ERANDA|ABHAYARISHTAM|KUMARYASAVAM|KANCHANARA|CHITRAKASAVAM|SANKHA VATI|GANDHARVAHASTADI|VETTUMARAN/;
 function rxNeg(t,i,len){const a=t.slice(Math.max(0,i-12),i),b=t.slice(i+len,i+len+14);return /\b(no|nil|denies|without|not)\s*$/i.test(a)||/^\s*(ഇല്ല|ഒന്നുമില്ല|absent|nil)/i.test(b)}
 function rxSymText(){return ['cc','ncc','hpi','review','dx','other','vnote'].map(k=>{const e=app.querySelector(`[data-f=${k}]`);return e?e.value:''}).join(' \n ')}
-function rxSymDetect(){const t=rxSymText(),out=[];
- SYM.forEach(s=>{const re=new RegExp(s[2].source,'gi');let m,hit=false;while((m=re.exec(t))){if(!rxNeg(t,m.index,m[0].length)){hit=true;break}}if(hit)out.push(s[0])});
+function rxSymDetect(){const t0=rxSymText(),tg=genStrip(t0),out=[];
+ SYM.forEach(s=>{const t=s[0]==='skin'?tg:t0;const re=new RegExp(s[2].source,'gi');let m,hit=false;while((m=re.exec(t))){if(!rxNeg(t,m.index,m[0].length)){hit=true;break}}if(hit)out.push(s[0])});
  if(out.some(k=>['jnt','bck','gout','head'].includes(k)))return out.filter(k=>k!=='pain');return out}
 function rxQ(){const h=app.querySelector('[data-f=dq]');try{return JSON.parse(h&&h.value||'{}')}catch(e){return{}}}
 function rxRed(){const t=rxSymText(),q=rxQ(),a=[];const m=REDF.exec(t);if(m&&!rxNeg(t,m.index,m[0].length))a.push(m[0]);(q.R2||[]).filter(x=>x!=='ഗർഭം'&&x!==NONE).forEach(x=>a.push(x));return a}
@@ -1709,7 +1716,7 @@ async function docOpen(pid,id){const p=getP(pid),m=(p.docs||[]).find(d=>d.id===i
   else if(k==='o'&&data){window.open(URL.createObjectURL(blob()),'_blank')}
   else if(k==='d'){if(!confirm('ഈ രേഖ ഡിലീറ്റ് ചെയ്യട്ടെ?'))return;try{docsCol().doc(id).delete()}catch(x){}p.docs=(p.docs||[]).filter(d=>d.id!==id);touch(p);ov.remove();render()}}}
 
-const APPV='v21 · 25 Dec 2026';
+const APPV='v22 · 26 Dec 2026';
 /* ================= ശാസ്ത്രീയ നിദാനം (Shastra module) =================
    Independent of nadi: uses only questionnaire answers, complaint text, exam taps, vitals, age.
    Sources: Ch.Su.11 & Vi.8 (dashavidha pariksha), Ch.Vi.5 (srotodushti), Ch.Chi.28 (avarana),
@@ -1776,6 +1783,9 @@ const ROGA=[
  ['asrigdara','അസൃഗ്ദരം (Heavy menstrual bleeding)','stree',/heavy\s*(bleed|period|flow)|menorrhag|അമിത\s*(രക്തസ്രാവ|ആർത്തവ)|അസൃഗ്ദര/i,'P',['shu','rak'],{shu:'at'},'രക്തസ്തംഭനം · പിത്തശമനം · ബൃംഹണം','','ASOKARISHTAM · PUSHYANUGA CHOORNAM · ASOKA GRITHAM · EVECARE · LODHRASAVAM','DRAKSHADI LEHYAM','Hb പരിശോധന; അതിസ്രാവം / ക്ഷീണം → USG, റഫർ','f'],
  ['pcos','ആർതവക്ഷയം / PCOS','stree',/PCOS|PCOD|irregular\s*period|ആർത്തവം\s*(വൈക|ക്രമമില്ല|കുറവ്)|scanty\s*period/i,'KV',['shu','med'],{shu:'sg',med:'gr'},'കഫമേദോഹരം · ലേഖനം · ആർതവപ്രവർത്തനം','⭐VYOSHADI VATAKAM','KANCHANARAGULGULU TABLET · ⭐VARANADI KS TAB · RAJAPRAVARTHINI VATIKA · KUMARYASAVAM · SUKUMARAM KS TAB','','ഭാരം കുറയ്ക്കൽ, വ്യായാമം; USG','f'],
  ['shwetapradara','ശ്വേതപ്രദരം (White discharge)','stree',/white\s*discharge|വെള്ളപോക്ക്|leucorr|വെള്ളം\s*പോക്ക്/i,'K',['shu'],{shu:'at'},'കഫഹരം · കഷായം · യോനിപ്രക്ഷാളനം','','PUSHYANUGA CHOORNAM · LODHRASAVAM · EVECARE · CHANDRAPRABHAVATIKA TABLET','','പഞ്ചവൽക്കല / ത്രിഫല കഷായം കൊണ്ട് കഴുകൽ; ദുർഗന്ധം / രക്തം → പരിശോധന','f'],
+ ['yonikandu','യോനികണ്ഡു (Vulvovaginal itch / Candidiasis)','stree',/(യോനി|ഗുഹ്യ|ജനനേന്ദ്രിയ)[^.,;\n]{0,20}ചൊറി|ചൊറി\S*[^.,;\n]{0,15}(യോനി|ഗുഹ്യ)|vagin\w*\s*itch|vulv\w*\s*itch|pruritus\s*vulv|candid|trichomon|vaginitis|യോനികണ്ഡു/i,'KP',['shu'],{shu:'sg'},'കഫപിത്തഹരം · കൃമിഘ്നം · കണ്ഡുഘ്നം · യോനിപ്രക്ഷാളനം — ഷുഗർ ഉണ്ടെങ്കിൽ ആദ്യം നിയന്ത്രിക്കുക','','⭐MAHATHIKTHAKAM KS TAB · CHANDRAPRABHAVATIKA TABLET · PUSHYANUGA CHOORNAM · NIMBAMRUTHASAVAM · ⭐MANJISHTADI KS TAB','','ത്രിഫല / പഞ്ചവൽക്കല കഷായം കൊണ്ട് കഴുകൽ; കോട്ടൺ അടിവസ്ത്രം, നനവ് ഒഴിവാക്കുക; ഷുഗർ പരിശോധന; ആവർത്തിച്ചാൽ പങ്കാളിയെയും നോക്കുക','f'],
+ ['yonishosha','യോനിശോഷം / വാതജ യോനിവ്യാപദ് (Vaginal dryness / Atrophic vaginitis)','stree',/vagin\w*\s*dry|യോനി[^.,;\n]{0,15}(വരൾ|വരണ്ട)|atrophic\s*vagin|dyspareun|ബന്ധപ്പെടുമ്പോൾ\s*വേദന/i,'V',['shu'],{shu:'at'},'വാതശമനം · സ്നേഹനം · ബൃംഹണം · രസായനം','','SATHAVARIGULAM · KSHEERABALA (101) CAPSULE · PRAVALA BHASMAM CAPSULE','SATHAVARYADI GRITHAM','യോനിപിചു / സ്നേഹം (ഡോക്ടർ തീരുമാനിച്ച്); ആർത്തവവിരാമശേഷം രക്തസ്രാവം → refer','f'],
+ ['yonishotha','യോനി / ഗർഭാശയമുഖ ശോഥം (Cervicitis / PID)','stree',/cervicit|\bPID\b|pelvic\s*inflam|അടിവയർ\s*വേദന[^.,;\n]{0,25}വെള്ളപോക്ക്|വെള്ളപോക്ക്[^.,;\n]{0,25}അടിവയർ\s*വേദന/i,'PK',['shu','rak'],{shu:'sg'},'ശോഥഹരം · പിത്തകഫശമനം · രക്തപ്രസാദനം — gynaec / antibiotic ചികിത്സയോടൊപ്പം','','PUNARNAVADI KS TAB · KAISHORAGULGULUVATIKA · CHANDRAPRABHAVATIKA TABLET · ⭐GULUCHYADI KASHAYA CHOORNAM','','പനി, കടുത്ത വേദന → ഉടൻ refer; പങ്കാളിയെയും ചികിത്സിക്കുക','f'],
  ['rajonivritti','രജോനിവൃത്തി ലക്ഷണങ്ങൾ (Menopause)','stree',/menopaus|hot\s*flush|ആർത്തവവിരാമ/i,'VP',['shu','man','ast'],{shu:'sg'},'വാതപിത്തശമനം · രസായനം · മേധ്യം','','MENOCALM · SATHAVARIGULAM · BRAHMI GRITHAM CAPSULE · PRAVALA BHASMAM CAPSULE','CHYAVANAPRASAM','കാൽസ്യം / Vit D; വ്യായാമം','f'],
  ['daurbalya','ദൗർബല്യം / ധാതുക്ഷയം (Weakness / Fatigue)','gen',/ക്ഷീണ|weakness|fatigue|tired|ബലക്കുറവ്|തളർച്ച/i,'V',['ras','mam'],{ras:'sg'},'ബൃംഹണം · രസായനം · കാരണം കണ്ടെത്തുക (Hb, ഷുഗർ, തൈറോയ്ഡ്)','','ASWAGANDHARISHTAM · DRAKSHARISHTAM · ASWAJITH CAPSULE · ⭐BALAGULUCHYADI KS TAB','ASWAGANDHADI LEHYAM · CHYAVANAPRASAM','Hb, ഷുഗർ, TSH പരിശോധിക്കുക','']
 ];
@@ -1910,7 +1920,7 @@ const shPt=k=>{const pf=app.querySelector('#pf');if(pf){const e=pf.querySelector
 const shFem=()=>shPt('gender')==='Female',shMale=()=>shPt('gender')==='Male';
 function shText(){return typeof rxSymText==='function'?rxSymText():''}
 function shCands(st){const t=shText(),fem=shFem(),male=shMale(),out=[];let prg='';try{prg=PROGPREV&&PROGPREV.sh&&PROGPREV.sh.rg0||''}catch(e){}
- ROGA.forEach(r=>{if(r[12]==='f'&&!fem)return;if(r[12]==='m'&&!male)return;let s=0;const m=r[3].exec(t);if(m&&!(typeof rxNeg==='function'&&rxNeg(t,m.index,m[0].length)))s+=3;if(r[0]===prg)s+=4;out.push({id:r[0],kw:s>0,s,prev:r[0]===prg})});return out}
+ const tg=genStrip(t,fem);ROGA.forEach(r=>{if(r[12]==='f'&&!fem)return;if(r[12]==='m'&&!male)return;let s=0;const tt=r[2]==='twak'?tg:t;const m=r[3].exec(tt);if(m&&!(typeof rxNeg==='function'&&rxNeg(tt,m.index,m[0].length)))s+=3;if(r[0]===prg)s+=4;out.push({id:r[0],kw:s>0,s,prev:r[0]===prg})});return out}
 function shGroups(st,cands){const g=new Set(st.g||[]);cands.filter(c=>c.kw).forEach(c=>g.add(ROGA[RGI[c.id]][2]));
  if(st.rg&&RGI[st.rg]!==undefined)g.add(ROGA[RGI[st.rg]][2]);return g}
 function shShow(q,G,ctx){const c=q[5];if(!c)return true;if(c==='new')return ctx.isNew;if(c==='fem')return ctx.fem&&G.has('stree');if(c==='m')return ctx.male&&G.has('mutra');
@@ -2307,7 +2317,7 @@ const MP=[
   oab:['Overactive bladder','mutrakrichra','വാതപ്രധാനം.',{V:1}]},
  pm:{Diabetes:{uti:1,dm:2}}},
 
-{id:'mens',l:'ആർത്തവ പ്രശ്നങ്ങൾ / PCOS',sex:'f',re:/ആർത്തവ|menstru|period|PCOS|PCOD|മാസമുറ|വെള്ളപോക്ക്|white\s*discharge|menopaus|ആർത്തവവിരാമ|dysmenor|menorrh/i,
+{id:'mens',l:'ആർത്തവ പ്രശ്നങ്ങൾ / PCOS',sex:'f',re:/ആർത്തവ|menstru|period|PCOS|PCOD|മാസമുറ|menopaus|ആർത്തവവിരാമ|dysmenor|menorrh/i,
  rf:[['ആർത്തവവിരാമത്തിന് ശേഷം രക്തസ്രാവം','Endometrial malignancy — gynaec refer'],['ഗർഭ സാധ്യത + വയറുവേദന + രക്തസ്രാവം','Ectopic — അടിയന്തരം'],['വളരെ കൂടുതൽ രക്തം (മണിക്കൂറിൽ പാഡ് നനയുന്നു), തലകറക്കം','Acute menorrhagia — urgent']],
  q:[['a','ആർത്തവം 35 ദിവസത്തിലധികം വൈകുന്നു / ക്രമമില്ല; മുഖക്കുരു, അമിത രോമവളർച്ച, ഭാരം കൂടൽ?',{pcos:5,K:2}],
   ['b','ആർത്തവ സമയത്ത് കടുത്ത വയറുവേദന?',{dys:5,V:2}],
@@ -2333,6 +2343,38 @@ const MP=[
   wd:['Vaginal discharge (infection)','shwetapradara','കഫജ ശ്വേതപ്രദരം.',{K:2}],
   pms:['Premenstrual syndrome','kashtartava','വാത-പിത്തം.',{V:1,P:1}]},
  pm:{Obesity:{pcos:2},Thyroid:{hmb:1,pcos:1},Diabetes:{wd:1,pcos:1}}},
+{id:'vag',l:'യോനിഭാഗത്ത് ചൊറിച്ചിൽ / വെള്ളപോക്ക് / എരിച്ചിൽ',sex:'f',re:/യോനി|ഗുഹ്യ|ജനനേന്ദ്രിയ|രഹസ്യ\s*ഭാഗ|vagin|vulv|genital|candid|trichomon|cervicit|\bPID\b|വെള്ളപോക്ക്|white\s*discharge|leucorr|ഡിസ്ചാർജ്/i,
+ rf:[['പനി, കടുത്ത അടിവയർ വേദന, ഛർദ്ദി','PID / pelvic abscess — അടിയന്തരം, refer'],['ആർത്തവവിരാമശേഷം / ബന്ധപ്പെട്ട ശേഷം രക്തസ്രാവം; രക്തം കലർന്ന ദുർഗന്ധമുള്ള ഡിസ്ചാർജ്','Cervical / endometrial malignancy — gynaec refer'],['മാറാത്ത വ്രണം, മുഴ, പ്രായമായവരിൽ വെളുത്ത കട്ടിയുള്ള പാട്','Vulval malignancy / lichen sclerosus — biopsy-ക്ക് refer'],['ഗർഭിണി + ഡിസ്ചാർജ് / വെള്ളം പോകൽ','Obstetric care — refer']],
+ q:[['a','കട്ടിയുള്ള, തൈര് പോലെ വെള്ള; ശക്തമായ ചൊറിച്ചിൽ, ചുവപ്പ്?',{cand:5,K:1}],
+  ['b','നേർത്ത, ചാരനിറം; മീൻ നാറ്റം (ബന്ധപ്പെട്ട ശേഷം കൂടുന്നു); ചൊറിച്ചിൽ കുറവ്?',{bv:5,K:1}],
+  ['c','പതയുള്ള, മഞ്ഞ-പച്ച, ദുർഗന്ധം; ചൊറിച്ചിൽ, മൂത്രത്തിൽ എരിച്ചിൽ; പങ്കാളിക്കും ലക്ഷണം?',{trich:5,P:1}],
+  ['d','ആർത്തവവിരാമശേഷം; വരൾച്ച, എരിച്ചിൽ, ബന്ധപ്പെടുമ്പോൾ വേദന?',{atro:5,V:2}],
+  ['e','ഡിസ്ചാർജ് ഇല്ല; പുതിയ സോപ്പ് / പാഡ് / wipe / ക്രീം — അല്ലെങ്കിൽ വെളുത്ത നേർത്ത പാട്?',{derm:4}],
+  ['f','ഡിസ്ചാർജ് + അടിവയർ വേദന, ബന്ധപ്പെടുമ്പോൾ ഉള്ളിൽ വേദന, ഇടയ്ക്ക് രക്തം?',{cerv:5}],
+  ['g','തെളിഞ്ഞ / വെള്ള, മണമില്ല, ചൊറിച്ചിലില്ല; ചക്രത്തിന്റെ നടുവിൽ / ഗർഭകാലത്ത് കൂടുന്നു?',{phys:4}],
+  ['h','ഷുഗർ ഉണ്ട് / അടുത്തിടെ antibiotic / steroid / ഗർഭിണി?',{cand:3}],
+  ['i','രാത്രി മലദ്വാരത്തിനും യോനിക്കും ചുറ്റും ചൊറിച്ചിൽ (കുട്ടികൾ)?',{pin:5}],
+  ['j','എരിച്ചിൽ, ചൂട്; മഞ്ഞ / രക്തം കലർന്ന, ദുർഗന്ധം?',{P:2}],
+  ['k','കട്ടിയുള്ള, ധാരാളം, വഴുവഴുപ്പ്; ചൊറിച്ചിൽ — തണുപ്പ് / മധുരം കൊണ്ട് കൂടുന്നു?',{K:2}],
+  ['l','വരൾച്ച, കുറഞ്ഞ ഡിസ്ചാർജ്; കുത്തുന്ന വേദന?',{V:2}]],
+ ex:[['x1','Curdy white discharge, vulval redness / fissures',{cand:3}],['x2','Thin grey discharge, fishy odour (whiff test)',{bv:3}],['x3','Frothy yellow-green discharge, strawberry cervix',{trich:4}],['x4','Pale, thin, dry vaginal wall',{atro:3}],['x5','Cervical motion / adnexal tenderness (on referral)',{cerv:4}],['x6','White atrophic vulval patches / lichenification',{derm:3}]],
+ inv:[['ph','Vaginal pH (pH strip)',1,'cand bv trich','c',[['4.5 അല്ലെങ്കിൽ താഴെ',{cand:2,bv:-2,trich:-1}],['4.5-ന് മുകളിൽ',{bv:2,trich:2,atro:1,cand:-1}]]],
+  ['fb','FBS / HbA1c',1,'cand','c',[['High',{cand:2}],['Normal',{}]]],
+  ['wm','Wet mount + KOH (discharge)',1,'cand bv trich','c',[['Yeast / pseudohyphae',{cand:5}],['Clue cells',{bv:5}],['Motile trichomonads',{trich:5}],['Normal',{phys:2}]]],
+  ['ue','Urine R/E',1,'trich cerv','c',[['Pus cells / infection',{cerv:1,trich:1}],['Normal',{}]]],
+  ['hv','High vaginal swab culture',2,'cand bv cerv','c',[['Candida',{cand:3}],['Gardnerella / mixed',{bv:3}],['Gonococcus / chlamydia / other',{cerv:4}],['No growth',{phys:1}]]],
+  ['pp','Pap smear',2,'cerv','c',[['Inflammatory / abnormal',{cerv:3}],['Normal',{}]]],
+  ['us','USG pelvis',2,'cerv','c',[['Tubo-ovarian / pelvic collection',{cerv:4}],['Normal',{}]]],
+  ['bx','Vulval biopsy (on referral)',3,'derm','c',[['Lichen sclerosus / dermatitis',{derm:5}],['Normal',{}]]]],
+ dx:{cand:['Vulvovaginal candidiasis','yonikandu','Candida വളർച്ച (DM, antibiotic, ഗർഭം) → കഫ-ക്ലേദം, കണ്ഡു → കഫജ യോനിവ്യാപദ് / യോനികണ്ഡു; ഷുഗർ ഉണ്ടെങ്കിൽ ആദ്യം നിയന്ത്രിക്കുക.',{K:2,P:1}],
+  bv:['Bacterial vaginosis','shwetapradara','Lactobacilli കുറഞ്ഞ് anaerobe വളർച്ച, pH കൂടൽ → കഫ-ക്ലേദം + ദുർഗന്ധം (പിത്താനുബന്ധം) → ശ്വേതപ്രദരം.',{K:2,P:1}],
+  trich:['Trichomoniasis (STI)','yonikandu','Trichomonas — പങ്കാളിയെയും ചികിത്സിക്കണം; modern ചികിത്സ (metronidazole) വേണ്ടിവരും, ആയുർവേദം ഒപ്പം → കൃമിജ, പിത്ത-കഫ യോനിവ്യാപദ്.',{P:1,K:1}],
+  atro:['Atrophic vaginitis (menopause)','yonishosha','Oestrogen കുറവ് → epithelium നേർത്ത് വരളൽ → രൂക്ഷ, ഖര (വാതം) → വാതജ യോനിവ്യാപദ്.',{V:2}],
+  derm:['Vulval dermatitis / lichen sclerosus','vicharchika','Contact allergy / ചൊറിഞ്ഞ് കട്ടിയാകൽ; പ്രായമായവരിൽ വെളുത്ത പാട് → lichen sclerosus — biopsy, follow-up.',{V:1,P:1}],
+  cerv:['Cervicitis / PID','yonishotha','Ascending infection (chlamydia / gonococcus) → ശോഥം, വേദന → പിത്ത-കഫ / സന്നിപാതജ യോനിവ്യാപദ്; gynaec refer, antibiotic വേണ്ടിവരും.',{P:2,K:1}],
+  phys:['Physiological discharge','shwetapradara','സാധാരണ ഹോർമോൺ മാറ്റം — മരുന്ന് വേണ്ട, ആശ്വസിപ്പിക്കുക; ശുചിത്വം.',{K:1}],
+  pin:['Threadworm (Enterobius)','krimi','Perianal → vulval itch രാത്രി (കുട്ടികൾ) → പുരീഷജ ക്രിമി; വീട്ടിലെ എല്ലാവരെയും ചികിത്സിക്കുക.',{K:1}]},
+ pm:{Diabetes:{cand:3}}},
 
 {id:'hair',l:'മുടികൊഴിച്ചിൽ / താരൻ',re:/മുടി|hair|താരൻ|dandruff|alopec|കഷണ്ടി|ഖാലിത്യ/i,
  rf:[['വട്ടത്തിൽ മുടി പോയി, ചർമ്മം ചുവന്ന് പഴുപ്പ്','Fungal kerion — treat urgently'],['പുരികവും ശരീരരോമവും ഒപ്പം പോകുന്നു','Systemic / autoimmune — investigate']],
@@ -2936,6 +2978,16 @@ mens:{hx:[['cy','ആർത്തവ ചക്രം',[['ക്രമമായി
   pms:['ആർത്തവത്തിന് മുമ്പ് മാത്രം; ആർത്തവത്തോടെ മാറും',[],[['Hormonal sensitivity','ചല, ഉഷ്ണ','വാത-പിത്തം']]]},
  t:{cb:[1],ts:[1],us:[2,'ആർത്തവം ക്രമംതെറ്റൽ / വേദന / അമിത രക്തം'],hm:[2,'PCOS / menopause സംശയം — ആർത്തവത്തിന്റെ 2–5 ദിവസം'],hv:[2,'വെള്ളപോക്ക് ചികിത്സയിൽ മാറാത്തത്']}},
 
+ vag:{hx:[['du','ദൈർഘ്യം / ആവർത്തനം',[['ഏതാനും ദിവസം, ആദ്യമായി',{}],['വർഷത്തിൽ 4-ൽ കൂടുതൽ തവണ ആവർത്തിക്കുന്നു',{cand:2}],['മാസങ്ങളായി തുടർച്ചയായി',{derm:1,atro:1}]]],
+  ['tr','കാരണമായേക്കാവുന്നവ',[['അടുത്തിടെ antibiotic / steroid',{cand:2}],['പുതിയ പങ്കാളി / പങ്കാളിക്ക് ലക്ഷണം',{trich:2,cerv:2}],['സോപ്പ്, പാഡ്, wipe, ഉള്ളിൽ കഴുകൽ (douche)',{derm:2,bv:1}],['ആർത്തവവിരാമം',{atro:2}],['ഒന്നുമില്ല',{}]]],
+  ['ur','മൂത്രം',[['എരിച്ചിൽ / ഇടയ്ക്കിടെ',{trich:1,atro:1}],['സാധാരണ',{}]]]],
+ d:{cand:['കട്ടിയുള്ള വെള്ള ഡിസ്ചാർജ് + ശക്തമായ ചൊറിച്ചിൽ; pH 4.5 അല്ലെങ്കിൽ താഴെ; KOH-ൽ yeast',['ആദ്യമായി / ലഘു','ആവർത്തിക്കുന്നു (വർഷം 4+)','ഷുഗർ / ഗർഭം ഒപ്പം'],[['Candida overgrowth','സ്നിഗ്ധ, പിച്ഛില, ക്ലേദം','കഫം'],['Vulval inflammation, itch','ഉഷ്ണ, ചല','പിത്ത-വാതം']]],
+  bv:['നേർത്ത ചാര ഡിസ്ചാർജ്, മീൻ നാറ്റം; pH 4.5-ന് മുകളിൽ; clue cells (Amsel 4-ൽ 3)',[],[['Anaerobe overgrowth, amines','ക്ലേദ, ദുർഗന്ധ','കഫ-പിത്തം']]],
+  trich:['പതയുള്ള മഞ്ഞ-പച്ച ഡിസ്ചാർജ്; wet mount-ൽ trichomonads; STI',[],[['Protozoal infection','ഉഷ്ണ, തീക്ഷ്ണ','പിത്ത-കഫം (കൃമി)']]],
+  atro:['ആർത്തവവിരാമശേഷം വരൾച്ച, എരിച്ചിൽ; നേർത്ത വിളറിയ ഭിത്തി',[],[['Oestrogen deficiency, thin epithelium','രൂക്ഷ, ഖര','വാതം']]],
+  cerv:['ഡിസ്ചാർജ് + അടിവയർ വേദന / cervical motion tenderness',['Cervicitis മാത്രം','PID — OP','PID — കടുത്തത് / abscess (admit)'],[['Ascending infection, inflammation','ഉഷ്ണ, ദ്രവ','പിത്ത-കഫം']]]},
+ t:{ph:[1,'ക്ലിനിക്കിൽ തന്നെ — വിലകുറഞ്ഞത്'],fb:[1],wm:[1],ue:[1],hv:[2,'ആവർത്തിക്കുമ്പോൾ / ചികിത്സയ്ക്ക് മാറാത്തപ്പോൾ'],pp:[2],us:[2,'വേദന ഉണ്ടെങ്കിൽ'],bx:[3,'വെളുത്ത പാട് / മാറാത്ത വ്രണം']}},
+
 hair:{hx:[['pt','രീതി',[['തല മുഴുവൻ കനം കുറയൽ, ചീകുമ്പോൾ ധാരാളം',{te:3,def:1,thy:1}],['മുൻവശം / മുകൾഭാഗം',{aga:3}],['വട്ടത്തിലുള്ള പാടുകൾ',{aa:4}],['താരൻ, ചൊറിച്ചിൽ കൂടുതൽ',{sd:3}]]],
   ['on','തുടക്കം',[['2–3 മാസം മുമ്പ് പനി / പ്രസവം / സർജറി / ടെൻഷൻ / ഡയറ്റ്',{te:4}],['വർഷങ്ങളായി ക്രമേണ',{aga:3}],['പെട്ടെന്ന്, ആഴ്ചകൾക്കുള്ളിൽ',{aa:2,te:1}]]],
   ['ch','സ്വഭാവം',[['വരണ്ട, പൊട്ടുന്ന',{V:2}],['അകാല നര, തലയിൽ ചൂട്',{P:2}],['എണ്ണമയം, താരൻ, ഭാരം',{K:2}]]]],
@@ -3436,6 +3488,17 @@ Object.keys(ti).forEach(k=>{if(!TI[k])TI[k]=ti[k]});Object.keys(ex).forEach(k=>{
  vandhya:[['PHALASARPIS','1 tsp രാവിലെ','Before food','ഗർഭാശയ ബലം (ആർത്തവം കഴിഞ്ഞ ദിവസങ്ങളിൽ)']],
  mutrakrichra:[['CHANDRAPRABHAVATIKA TABLET','1-0-1','After food','മൂത്രത്തിൽ എരിച്ചിൽ']]
 };Object.keys(nr).forEach(k=>{if(!RELIEF[k])RELIEF[k]=nr[k]})})();
+(function(){const ti={
+'Vaginal pH (pH strip)':['Candida / BV / trichomonas വേർതിരിക്കാൻ — വിലകുറഞ്ഞ ആദ്യ ടെസ്റ്റ്','ഡിസ്ചാർജ് യോനിയുടെ വശത്തുനിന്ന് pH strip-ൽ തൊടുക (ഗർഭാശയമുഖത്ത് നിന്നല്ല)','4.5 അല്ലെങ്കിൽ താഴെ → candida / physiological; 4.5-ന് മുകളിൽ → BV / trichomonas / atrophic'],
+'Wet mount + KOH (discharge)':['Yeast, clue cells, trichomonads നേരിട്ട് കാണാൻ','ഡിസ്ചാർജ് swab ലാബിൽ — ഉടൻ നോക്കണം (trichomonas ചലനം മാഞ്ഞുപോകും)','Yeast / pseudohyphae → candida; clue cells → BV; ചലിക്കുന്ന trichomonads → trichomoniasis'],
+'High vaginal swab culture':['ആവർത്തിക്കുന്ന / മാറാത്ത അണുബാധയുടെ കാരണം, sensitivity','Speculum വെച്ച് swab (gynaec / ലാബ്)','Candida species, Gardnerella, gonococcus / chlamydia (NAAT) — ഫലം നോക്കി ചികിത്സ'],
+'Pap smear':['Cervicitis, cervical cancer screening','ആർത്തവം ഇല്ലാത്ത ദിവസം; 2 ദിവസം മുമ്പ് ബന്ധം, douche ഒഴിവാക്കുക','30+ സ്ത്രീകൾക്ക് 3–5 വർഷത്തിലൊരിക്കൽ; abnormal → colposcopy'],
+'Vulval biopsy (on referral)':['Lichen sclerosus / malignancy ഉറപ്പിക്കാൻ','Gynaec / dermatologist ചെയ്യുന്നു','Lichen sclerosus-ന് ദീർഘകാല follow-up വേണം']
+};const ex={
+'Curdy white discharge, vulval redness / fissures':['സ്ത്രീ സഹായിയുടെ സാന്നിധ്യത്തിൽ, അനുമതിയോടെ പുറംഭാഗം നോക്കുക','തൈര് പോലെ ഡിസ്ചാർജ്, ചുവപ്പ്, വിള്ളൽ → candida'],
+'Thin grey discharge, fishy odour (whiff test)':['ഡിസ്ചാർജിൽ ഒരു തുള്ളി 10% KOH ചേർത്ത് മണം നോക്കുക (ലാബ്)','മീൻ നാറ്റം കൂടുന്നു → BV'],
+'White atrophic vulval patches / lichenification':['പുറംഭാഗം നല്ല വെളിച്ചത്തിൽ നോക്കുക','വെളുത്ത, നേർത്ത, ചുളിഞ്ഞ പാട് → lichen sclerosus (refer); കട്ടിയായത് → chronic dermatitis']
+};Object.keys(ti).forEach(k=>{if(!TI[k])TI[k]=ti[k]});Object.keys(ex).forEach(k=>{if(!EXH[k])EXH[k]=ex[k]})})();
 function qrxHave(){return new Set([...app.querySelectorAll('#meds .mn')].map(i=>rxCore(i.value)))}
 function qrxMem(n){try{return rxGet(rxMem().m,n)||{}}catch(e){return {}}}
 function qrxDose(n){const m=qrxMem(n);if(m.d)return m.d;return /KS TAB/.test(n)?'2-0-2':/KASHAYAM/.test(n)?'15 ml + 45 ml വെള്ളം':/ARISHTAM|ASAVAM|ASAVA/.test(n)?'25 ml':/LEHYAM|RASAYANAM/.test(n)?'1 tsp':/GRITHAM(?! CAPSULE)/.test(n)?'1 tsp':/CHOORNAM(?! TABLET)/.test(n)?'5 g':'1-0-1'}
@@ -3476,13 +3539,14 @@ const CMKW={
  mutrakrichra:/urinary\s*tract\s*infect|UTI|dysuria|burning\s*(micturit|urinat)|cystitis|urinary\s*(health|support|complaint)/i,ashmari:/calcul|kidney\s*stone|urinary\s*stone|lithia/i,vatashthila:/prostat|BPH/i,
  kashtartava:/dysmenor|painful\s*menstr|menstrual\s*(pain|cramp)|abdominal\s*cramps/i,asrigdara:/menorrhag|heavy\s*(period|menstru)|uterine\s*bleed|dysfunctional\s*uterine/i,
  pcos:/PCOS|PCOD|polycystic|irregular\s*(period|menstru|cycle)|amenorr|ovarian/i,shwetapradara:/leucorr|vaginal\s*discharge|white\s*discharge/i,
+ yonikandu:/vaginitis|vaginal\s*(itch|infect|irritat|discomfort|health|thrush|candid)|candid|intimate|pruritus\s*vulv|vulv/i,yonishosha:/vaginal\s*dry|dryness|atrophic|lubric/i,yonishotha:/cervicit|pelvic\s*inflam|\bPID\b|uterine\s*inflam/i,
  rajonivritti:/menopaus/i,daurbalya:/fatigue|debility|general\s*weakness|tonic|stamina|vitality|energy|convalesc|recovery/i,
  klaibya:/erectile|libido|sexual|vigour|sperm|male\s*(fertil|infertil)|premature\s*ejacul|aphrodis|semen/i,
  vandhya:/female\s*fertil|female\s*infertil|uterine\s*tonic|reproductive\s*health|conceiv|ovulat/i,
  karshya:/weight\s*gain|underweight|emaciat|appetite|growth|malnutri|nutrition/i
 };
 const CMNR={klaibya:/female|women|menstru|leucorr|uterine|PCOS|gynae/i,vandhya:/\bmale\b|sperm|erectile|men's/i,mamsavata:/\beye/i,kasa:/menstru/i,chittodvega:/sexual|erectile|libido|hypertens|blood\s*pressure/i,karshya:/PCOS|cyst/i};
-const CMNEG={sandhi:/skin|dermat|acne|psoria|hair|scalp|vaginal|leucorr|cough|liver/i,twak:/joint|arthrit|back\s*pain|vaginal|cough/i,_:/skin\s*infect|dermat|acne|psoria|scalp|joint|arthrit|back\s*pain|vaginal/i};
+const CMNEG={stree:/joint|arthrit|back\s*pain|cough|psoria|scalp|acne|liver/i,sandhi:/skin|dermat|acne|psoria|hair|scalp|vaginal|leucorr|cough|liver/i,twak:/joint|arthrit|back\s*pain|vaginal|cough/i,_:/skin\s*infect|dermat|acne|psoria|scalp|joint|arthrit|back\s*pain|vaginal/i};
 const CMCO=['AVP','Kottakkal','AVN','Himalaya','Charak','AIMIL','Gufic'];
 function cmX(){try{return JSON.parse(localStorage.getItem('ayurXMeds')||'[]')}catch(e){return []}}
 function cmAll(){return (window.MEDDB||[]).concat(cmX())}
@@ -3909,7 +3973,7 @@ document.addEventListener('change',ev=>{const i=ev.target.closest&&ev.target.clo
 
 function mpPmh(){const c=app.querySelector('#pf [data-f=pmh]');if(c)return [...c.querySelectorAll('.on')].map(b=>b.textContent);return (typeof RXP==='object'&&RXP&&RXP.pmh)||[]}
 function mpActive(mp,t,male){const on=new Set(mp.on||[]),off=new Set(mp.off||[]),PI=mpPrevInfo();
- return MP.filter(m=>!off.has(m.id)&&!(m.sex==='m'&&!male)&&(on.has(m.id)||m.re.test(t)||!!(PI&&PI.mods.has(m.id))))}
+ const tg=genStrip(t,!male&&gFem());return MP.filter(m=>!off.has(m.id)&&!(m.sex==='m'&&!male)&&!(m.sex==='f'&&(male||!gFem()))&&(on.has(m.id)||m.re.test(m.id==='skin'?tg:t)||!!(PI&&PI.mods.has(m.id))))}
 function mpApplyN(o,v){const x=parseFloat(v);if(isNaN(x))return null;for(const r of o){const [op,th]=r;if((op==='>'&&x>th)||(op==='>='&&x>=th)||(op==='<'&&x<th)||(op==='<='&&x<=th))return r}return null}
 /* score one module → {list:[{id,s,tier}], rf:[], dos:{eff…}, nq, cnt} */
 function mpNextQ(m,mp,sc){const a=mp.a||{};const top=new Set(sc.list.slice(0,3).filter(c=>c.s>0).map(c=>c.id));const strong=sc.list[0]&&sc.list[0].tier==='ശക്തമായ സാധ്യത';
@@ -4665,7 +4729,7 @@ const CX=[
  ['c','നീരൊലിപ്പ് / കട്ടിയുള്ള പാടുകൾ, കൈകളിലും കാലിലും?',{vicharchika:4}],
  ['d','ശരീരമാകെ, പാടുകളില്ലാതെ, മൂത്രം മഞ്ഞ?',{kamala:3}],
  ['e','മലദ്വാരത്തിൽ രാത്രി ചൊറിച്ചിൽ (കുട്ടികൾ)?',{krimi:4}],
- ['f','ഗുഹ്യഭാഗത്ത് ചൊറിച്ചിൽ, വെള്ളപോക്ക് / ഷുഗർ?',{shwetapradara:2.5,prameha:2,dadru:1},'h'],
+ ['f','ഗുഹ്യഭാഗത്ത് ചൊറിച്ചിൽ, വെള്ളപോക്ക് / ഷുഗർ?',{yonikandu:3.5,shwetapradara:1.5,prameha:2},'h'],
  ['g','പുതിയ സോപ്പ് / ക്രീം / തൈലം തുടങ്ങിയ ശേഷം?',{vicharchika:2.5}]]],
 ['skin','ചർമ്മത്തിൽ പാടുകൾ',/പാട്|patch|rash|skin|ചർമ്മ|തിണർപ്പ്|കുരു/i,[
  ['a','വെള്ളി ശൽക്കമുള്ള കട്ടിയുള്ള പാടുകൾ, കൈമുട്ടിലും തലയിലും?',{ekakushtha:4}],
@@ -4718,7 +4782,9 @@ const CX=[
  ['e','തണുപ്പ്, മടി, മുടികൊഴിച്ചിൽ?',{galaganda:2.5}],
  ['rf','ആർത്തവവിരാമം കഴിഞ്ഞ ശേഷം വീണ്ടും രക്തസ്രാവം?',{_rf:'Post-menopausal bleeding — ഗൈനക്കോളജി റഫർ'}]]],
 ['discharge','വെള്ളപോക്ക്',/white\s*discharge|വെള്ളപോക്ക്|leucorr/i,[
- ['a','കട്ടിയുള്ള വെള്ള, ചൊറിച്ചിലോടെ?',{shwetapradara:3,dadru:1}],
+ ['a','കട്ടിയുള്ള വെള്ള, ചൊറിച്ചിലോടെ?',{yonikandu:3.5,shwetapradara:1.5}],
+ ['n','നേർത്ത, ദുർഗന്ധമുള്ള (മീൻ നാറ്റം), ചൊറിച്ചിൽ കുറവ്?',{shwetapradara:3.5}],
+ ['m','ആർത്തവവിരാമശേഷം വരൾച്ച, എരിച്ചിൽ?',{yonishosha:4}],
  ['b','ഷുഗർ ഉണ്ട് / ആവർത്തിക്കുന്നു?',{prameha:3}],
  ['rf','ദുർഗന്ധം, രക്തം കലർന്ന്, അടിവയർ വേദന, പനി?',{_rf:'PID / മറ്റ് കാരണം — ഗൈനക്കോളജി പരിശോധന'}]]],
 ['wtgain','ഭാരം കൂടൽ',/obes|weight\s*gain|തടി\s*കൂ|ഭാരം\s*കൂടു|കൊളസ്ട്രോൾ|cholesterol/i,[
