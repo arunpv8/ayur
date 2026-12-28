@@ -1014,7 +1014,7 @@ function home(){
   <button class="stat o" onclick="jump('s-od')"><b>${od.length}</b><span>മുടങ്ങിയവർ</span></button>
   <button class="stat w" onclick="jump('s-up')"><b>${up.length}</b><span>7 ദിവസം</span></button>
   <button class="stat a" onclick="jump('s-all')"><b>${pool.length}</b><span>ആകെ</span></button></div>
- <div class="row" style="gap:8px;margin:10px 0 0"><button class="btn sec sm" style="flex:1" onclick="qSendSheet()">📋 ഓൺലൈൻ ചോദ്യാവലി അയക്കുക</button><button class="btn sec sm" style="flex:1" onclick="qImportSheet()">📥 മറുപടി ചേർക്കുക</button><button class="btn sec sm" onclick="go(studyPage)">📚 പഠനം</button></div><div class="row" style="gap:8px;margin:8px 0 0"><button class="btn sec sm" style="flex:1" onclick="go(cmLib)">🏷️ കമ്പനി മരുന്നുകൾ</button><button class="btn sec sm" style="flex:1" onclick="go(outcomeReport)">📊 ചികിത്സാ ഫലം</button></div>
+ <div class="row" style="gap:8px;margin:10px 0 0"><button class="btn sec sm" style="flex:1" onclick="qSendSheet()">📋 ഓൺലൈൻ ചോദ്യാവലി അയക്കുക</button><button class="btn sec sm" style="flex:1" onclick="qImportSheet()">📥 മറുപടി ചേർക്കുക</button><button class="btn sec sm" onclick="go(studyPage)">📚 പഠനം</button><button class="btn sec sm" onclick="go(dayReport)">🗒️ റിപ്പോർട്ട്</button></div><div class="row" style="gap:8px;margin:8px 0 0"><button class="btn sec sm" style="flex:1" onclick="go(cmLib)">🏷️ കമ്പനി മരുന്നുകൾ</button><button class="btn sec sm" style="flex:1" onclick="go(outcomeReport)">📊 ചികിത്സാ ഫലം</button></div>
  <div class="search"><input id="q" type="search" placeholder="പേര് / ഫോൺ നമ്പർ തിരയുക"></div>
  <div class="cbar"><button class="${fc?'':'on'}" data-c="">🏠 സെന്ററുകൾ</button>${db.centres.map(c=>`<button class="${fc===c?'on':''}" data-c="${esc(c)}">${esc(c)}<i>${cnt(c)}</i></button>`).join('')}</div>
  ${fc?`<div class="fcwarn">📍 <b>${fc==='__none'?'സെന്റർ ഇല്ലാത്തവർ':esc(fc)}</b> · ${pool.length} രോഗികൾ <button onclick="fc='';render();scrollTo(0,0)">← എല്ലാ സെന്ററുകളും</button></div>`:''}${backupWarn()}<div id="res"></div><div id="dash">${intakeHome()}`;
@@ -1247,6 +1247,44 @@ function shareRx(pid,vid){
 }
 
 /* ---------- settings / backup / excel / PIN ---------- */
+/* ---------- v24: daily report for the company WhatsApp group ---------- */
+const DRS0={1:['Melattur','Perinthalmanna 1'],2:['Perinthalmanna 3','Perinthalmanna 2'],3:['Pulamanthole','Perinthalmanna 1'],4:['Mannarkkad'],5:['Perinthalmanna 1','Perinthalmanna 2'],6:['Changaramkulam'],0:[]};
+const WKML=['ഞായർ','തിങ്കൾ','ചൊവ്വ','ബുധൻ','വ്യാഴം','വെള്ളി','ശനി'];
+function drGet(){if(!db.dr||typeof db.dr!=='object')db.dr={};const r=db.dr;if(!r.sch)r.sch=JSON.parse(JSON.stringify(DRS0));if(!r.day)r.day={};if(!r.name)r.name='Dr.Arun p V';if(!r.lp)r.lp='Patient.';if(!r.lv)r.lv='Prescription vallue.';return r}
+function drSave(){const r=drGet();r.u=Date.now();save();pushMeta()}
+function drCentres(d){const r=drGet(),x=r.day[d];if(x&&Array.isArray(x.c))return x.c;return (r.sch[new Date(d+'T00:00:00').getDay()]||[]).slice()}
+function drVals(d){const x=drGet().day[d];return (x&&x.v)||{}}
+function drAppCount(d,c){const base=c.replace(/\s*\d+\s*$/,'').trim().toLowerCase();const same=drCentres(d).filter(y=>y.replace(/\s*\d+\s*$/,'').trim().toLowerCase()===base).length;
+ if(same!==1)return null;const ps=db.patients.filter(p=>(p.centre||'').trim().toLowerCase()===base);let n=0;ps.forEach(p=>{if((p.visits||[]).some(v=>v.date===d))n++});return n}
+function drText(d){const r=drGet(),V=drVals(d),p=d.split('-');let t=`Date_${p[2]}_${p[1]}_${p[0]}\n${r.name}\n`;
+ drCentres(d).forEach(c=>{const v=V[c]||{};t+=`\n${c}\n${r.lp} ${v.n||''}\n${r.lv} ${v.a||''}\n\n`});return t.replace(/\n+$/,'\n')}
+function dayReport(d){d=d||today();setTitle('🗒️ ദിവസ റിപ്പോർട്ട്');const r=drGet(),C=drCentres(d),V=drVals(d),wd=new Date(d+'T00:00:00').getDay();
+ app.innerHTML=`<div class="card"><div class="row" style="gap:8px;align-items:center"><input type="date" id="drd" value="${d}" style="flex:1"><b>${WKML[wd]}</b></div>
+ <div class="row" style="gap:6px;margin-top:8px"><button class="btn sec sm" id="drp">← തലേദിവസം</button><button class="btn sec sm" id="drt">ഇന്ന്</button><button class="btn sec sm" id="drn">പിറ്റേന്ന് →</button></div></div>
+ <div class="card">${C.length?C.map((c,i)=>{const v=V[c]||{},ac=drAppCount(d,c);return `<div style="margin:6px 0 12px"><div class="row" style="align-items:center"><b style="flex:1">${esc(c)}</b><button class="btn sec sm" data-drx="${i}">✕</button></div>
+  <div class="row" style="gap:8px;margin-top:4px"><input inputmode="numeric" placeholder="Patients" data-drn="${esc(c)}" value="${esc(v.n||'')}" style="flex:1"><input inputmode="decimal" placeholder="Prescription value ₹" data-dra="${esc(c)}" value="${esc(v.a||'')}" style="flex:1.4"></div>
+  ${ac?`<button class="btn sec sm" style="margin-top:4px" data-drac="${esc(c)}" data-drv="${ac}">ആപ്പിൽ ഈ ദിവസം ${ac} രോഗികൾ — ചേർക്കുക</button>`:''}</div>`}).join(''):'<p class="muted">ഈ ദിവസം സെന്ററുകൾ ഇല്ല.</p>'}
+  <div class="row" style="gap:8px"><input id="drnew" placeholder="ഈ ദിവസത്തേക്ക് മറ്റൊരു സെന്റർ" style="flex:1"><button class="btn sm" id="dradd">ചേർക്കുക</button></div></div>
+ <div class="card"><textarea id="drtx" rows="${Math.min(22,4+C.length*5)}" style="width:100%;font-family:inherit">${esc(drText(d))}</textarea>
+  <div class="row" style="gap:8px;margin-top:8px"><button class="btn" style="flex:1" id="drcp">📋 കോപ്പി</button><button class="btn" style="flex:1" id="drwa">WhatsApp</button></div>
+  <p class="muted" style="font-size:12px">എണ്ണവും തുകയും ഇപ്പോൾ ഇടാം, അല്ലെങ്കിൽ ഒഴിവാക്കി പേസ്റ്റ് ചെയ്ത ശേഷം WhatsApp-ൽ ചേർക്കാം.</p></div>
+ <details class="card"><summary><b>⚙️ ആഴ്ച ഷെഡ്യൂൾ / പേര്</b></summary>
+  ${[1,2,3,4,5,6,0].map(k=>`<div class="row" style="gap:8px;align-items:center;margin:6px 0"><span style="width:64px">${WKML[k]}</span><input data-drs="${k}" value="${esc((r.sch[k]||[]).join(', '))}" placeholder="സെന്ററുകൾ, കോമ ഇട്ട് (രാവിലെ ആദ്യം)" style="flex:1"></div>`).join('')}
+  <div class="row" style="gap:8px;margin:6px 0"><span style="width:64px">പേര്</span><input id="drnm" value="${esc(r.name)}" style="flex:1"></div>
+  <div class="row" style="gap:8px;margin:6px 0"><input id="drlp" value="${esc(r.lp)}" style="flex:1"><input id="drlv" value="${esc(r.lv)}" style="flex:1"></div>
+  <button class="btn sm" id="drss">ഷെഡ്യൂൾ സേവ് ചെയ്യുക</button></details>`;
+ const day=()=>{const x=r.day[d]||(r.day[d]={});if(!x.c)x.c=drCentres(d);if(!x.v)x.v={};return x};
+ const upd=()=>{$('#drtx').value=drText(d)};
+ app.querySelectorAll('[data-drn],[data-dra]').forEach(i=>i.oninput=()=>{const c=i.dataset.drn||i.dataset.dra,x=day();x.v[c]=x.v[c]||{};x.v[c][i.dataset.drn?'n':'a']=i.value.trim();drSave();upd()});
+ app.querySelectorAll('[data-drac]').forEach(b=>b.onclick=()=>{const i=app.querySelector(`[data-drn="${CSS.escape(b.dataset.drac)}"]`);i.value=b.dataset.drv;i.oninput()});
+ app.querySelectorAll('[data-drx]').forEach(b=>b.onclick=()=>{const x=day();x.c.splice(+b.dataset.drx,1);drSave();dayReport(d)});
+ $('#dradd').onclick=()=>{const c=$('#drnew').value.trim();if(!c)return;const x=day();if(!x.c.includes(c))x.c.push(c);drSave();dayReport(d)};
+ $('#drd').onchange=e=>{if(e.target.value)dayReport(e.target.value)};
+ $('#drp').onclick=()=>dayReport(addDays(d,-1));$('#drn').onclick=()=>dayReport(addDays(d,1));$('#drt').onclick=()=>dayReport(today());
+ $('#drcp').onclick=()=>copyText($('#drtx').value);
+ $('#drwa').onclick=()=>{location.href='https://wa.me/?text='+encodeURIComponent($('#drtx').value)};
+ $('#drss').onclick=()=>{app.querySelectorAll('[data-drs]').forEach(i=>{r.sch[i.dataset.drs]=i.value.split(/[,\n]/).map(x=>x.trim()).filter(Boolean)});r.name=$('#drnm').value.trim()||r.name;r.lp=$('#drlp').value.trim()||r.lp;r.lv=$('#drlv').value.trim()||r.lv;drSave();toast('Saved ✓');dayReport(d)};
+}
 function settings(){
  setTitle('Settings & Backup');
  const n=db.patients.length,vc=db.patients.reduce((s,p)=>s+p.visits.length,0);
@@ -1330,12 +1368,13 @@ function push(p){if(!live())return;if(!p.updated)p.updated=Date.now();
  w.then(()=>{p._s=1;save();if(stack.length&&stack[stack.length-1][0]===home)softRender()}).catch(e=>setCloud('err',e.code||e.message))}
 function cloudDel(id){if(live())col().doc(id).delete().catch(e=>setCloud('err',e.code||e.message))}
 function pushMeta(){if(!live())return;db.metaUpdated=Date.now();save();
- metaRef().set({meds:db.meds,centres:db.centres,clinic:db.clinic||'',doc:db.doc,rxsets:db.rxsets||[],updated:db.metaUpdated}).catch(e=>setCloud('err',e.code||e.message))}
+ metaRef().set({meds:db.meds,centres:db.centres,clinic:db.clinic||'',doc:db.doc,rxsets:db.rxsets||[],dr:db.dr||null,updated:db.metaUpdated}).catch(e=>setCloud('err',e.code||e.message))}
 function mergeMeta(m){if(!m)return false;let ch=false;
  (m.meds||[]).forEach(x=>{if(!db.meds.some(y=>y.toLowerCase()===String(x).toLowerCase())){db.meds.push(x);ch=true}});
  (m.centres||[]).forEach(c=>{if(!db.centres.includes(c)){db.centres.push(c);ch=true}});
  if(Array.isArray(m.rxsets)){db.rxsets=db.rxsets||[];m.rxsets.forEach(x=>{if(x&&x.id&&!db.rxsets.some(y=>y.id===x.id)){db.rxsets.push(x);ch=true}})}
  if((m.updated||0)>(db.metaUpdated||0)){if(m.clinic&&m.clinic!==db.clinic){db.clinic=m.clinic;ch=true}if(m.doc&&JSON.stringify(m.doc)!==JSON.stringify(db.doc)){db.doc=Object.assign({},DOC0,m.doc);ch=true}}
+ if(m.dr&&typeof m.dr==='object'&&(m.dr.u||0)>((db.dr&&db.dr.u)||0)){db.dr=m.dr;ch=true}
  if(ch){db.meds.sort((a,b)=>a.localeCompare(b));refreshMedlist()}return ch}
 function softRender(){if(locked||!stack.length)return;const[fn,a]=stack[stack.length-1];
  if(fn===home&&!($('#q')&&$('#q').value)||fn===patientView){const y=scrollY;fn(...a);scrollTo(0,y)}}
@@ -1719,7 +1758,7 @@ async function docOpen(pid,id){const p=getP(pid),m=(p.docs||[]).find(d=>d.id===i
   else if(k==='o'&&data){window.open(URL.createObjectURL(blob()),'_blank')}
   else if(k==='d'){if(!confirm('ഈ രേഖ ഡിലീറ്റ് ചെയ്യട്ടെ?'))return;try{docsCol().doc(id).delete()}catch(x){}p.docs=(p.docs||[]).filter(d=>d.id!==id);touch(p);ov.remove();render()}}}
 
-const APPV='v23 · 28 Dec 2026';
+const APPV='v24 · 28 Dec 2026';
 /* ================= ശാസ്ത്രീയ നിദാനം (Shastra module) =================
    Independent of nadi: uses only questionnaire answers, complaint text, exam taps, vitals, age.
    Sources: Ch.Su.11 & Vi.8 (dashavidha pariksha), Ch.Vi.5 (srotodushti), Ch.Chi.28 (avarana),
