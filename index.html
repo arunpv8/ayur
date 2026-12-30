@@ -1301,7 +1301,7 @@ function dayReport(d){d=d||today();setTitle('🗒️ ദിവസ റിപ്�
 function settings(){
  setTitle('Settings & Backup');
  const n=db.patients.length,vc=db.patients.reduce((s,p)=>s+p.visits.length,0);
- app.innerHTML=`<div class="muted" style="text-align:center;font-size:12.5px;margin:10px 0 -4px">Ayur Patient Notes · ${APPV} · Cloud-ൽ എത്താത്തവർ: <b>${unsyncedN()}</b></div>${cloudCard()}${intakeCard()}${docCard()}
+ app.innerHTML=`<div class="muted" style="text-align:center;font-size:12.5px;margin:10px 0 -4px">Ayur Patient Notes · ${APPV} · Cloud-ൽ എത്താത്തവർ: <b>${unsyncedN()}</b><br><button class="btn sec sm" style="margin-top:6px" onclick="appUpd(1)">🔄 പുതിയ പതിപ്പ് ഉണ്ടോ എന്ന് നോക്കുക</button></div>${cloudCard()}${intakeCard()}${docCard()}
  <div class="card set"><h3>📍 Centres</h3><div class="clist">${db.centres.map((c,i)=>`<span>${esc(c)}<button onclick="delCentre(${i})">✕</button></span>`).join('')}</div>
   <div class="row" style="margin-top:10px"><input id="newc" placeholder="പുതിയ സെന്റർ"><button class="btn sm" onclick="addCentre()">ചേർക്കുക</button></div></div>
  <div class="card set"><h3>📊 Excel ആയി എടുക്കുക</h3><p class="muted">എല്ലാ രോഗികളും visits-ഉം ഒരു Excel ഫയലായി (CSV). ${fc?'ഇപ്പോൾ: <b>'+esc(fc)+'</b> മാത്രം.':''}</p>
@@ -1771,7 +1771,7 @@ async function docOpen(pid,id){const p=getP(pid),m=(p.docs||[]).find(d=>d.id===i
   else if(k==='o'&&data){window.open(URL.createObjectURL(blob()),'_blank')}
   else if(k==='d'){if(!confirm('ഈ രേഖ ഡിലീറ്റ് ചെയ്യട്ടെ?'))return;try{docsCol().doc(id).delete()}catch(x){}p.docs=(p.docs||[]).filter(d=>d.id!==id);touch(p);ov.remove();render()}}}
 
-const APPV='v26 · 30 Dec 2026';
+const APPV='v27 · 30 Dec 2026';
 /* ================= ശാസ്ത്രീയ നിദാനം (Shastra module) =================
    Independent of nadi: uses only questionnaire answers, complaint text, exam taps, vitals, age.
    Sources: Ch.Su.11 & Vi.8 (dashavidha pariksha), Ch.Vi.5 (srotodushti), Ch.Chi.28 (avarana),
@@ -4239,6 +4239,17 @@ function aeSheet(){const s=document.createElement('div');s.className='sheet';
   else{const p=getP(b.dataset.aei);if(p&&p.visits.length){delete v.cc;}window.IMPD={t:Date.now(),vf:Object.assign(p&&p.visits.length&&o.v.cc&&!o.v.review?{review:o.v.cc}:{},v)};go(visitForm,b.dataset.aei)}
   DIRTY=1;setTimeout(()=>{draftNow();toast('ഫോം നിറച്ചു — നോക്കി Save ചെയ്യുക',3000)},400)};
  document.body.appendChild(s);setTimeout(()=>ta.focus(),100)}
+
+
+/* ---------- v27: in-app update check ---------- */
+async function appUpd(manual){try{const r=await fetch('index.html?u='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const APPV='([^']+)'/);if(!m)throw 0;
+ if(m[1]===APPV){if(manual)toast('ഇതാണ് ഏറ്റവും പുതിയ പതിപ്പ് ('+APPV.split(' ·')[0]+') ✓',2500);return}
+ if(!manual&&(document.querySelector('#vf')||DIRTY))return;
+ if(!confirm('പുതിയ പതിപ്പ് '+m[1].split(' ·')[0]+' ലഭ്യമാണ് (ഇപ്പോൾ '+APPV.split(' ·')[0]+').\nഇപ്പോൾ പുതുക്കട്ടെ? (രോഗികളുടെ വിവരങ്ങൾ നഷ്ടപ്പെടില്ല)'))return;
+ try{if(window.caches){const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}}catch(e){}
+ try{const g=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(g)await g.update()}catch(e){}
+ location.replace(location.pathname+'?v='+Date.now())}catch(e){if(manual)toast('ഇന്റർനെറ്റ് ഇല്ല — പിന്നീട് നോക്കുക',2500)}}
+setTimeout(()=>appUpd(0),4000);
 
 /* feed shastra engine */
 function mpFeed(st,add,cands){const mp=st.mp||{},t=shText(),out=[];
