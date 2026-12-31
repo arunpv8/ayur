@@ -1771,7 +1771,7 @@ async function docOpen(pid,id){const p=getP(pid),m=(p.docs||[]).find(d=>d.id===i
   else if(k==='o'&&data){window.open(URL.createObjectURL(blob()),'_blank')}
   else if(k==='d'){if(!confirm('ഈ രേഖ ഡിലീറ്റ് ചെയ്യട്ടെ?'))return;try{docsCol().doc(id).delete()}catch(x){}p.docs=(p.docs||[]).filter(d=>d.id!==id);touch(p);ov.remove();render()}}}
 
-const APPV='v27 · 30 Dec 2026';
+const APPV='v28 · 31 Dec 2026';
 /* ================= ശാസ്ത്രീയ നിദാനം (Shastra module) =================
    Independent of nadi: uses only questionnaire answers, complaint text, exam taps, vitals, age.
    Sources: Ch.Su.11 & Vi.8 (dashavidha pariksha), Ch.Vi.5 (srotodushti), Ch.Chi.28 (avarana),
@@ -4219,8 +4219,11 @@ function aeParse(txt){txt=String(txt||'');let o=null;const m=txt.match(/#AYE\s+(
  if(!o||typeof o!=='object'||(!o.p&&!o.v))return null;o.p=o.p||{};o.v=o.v||{};
  if(o.v.meds&&!Array.isArray(o.v.meds))o.v.meds=[];(o.v.meds||[]).forEach(x=>{x.n=x.n||'';x.d=x.d||'';x.t=x.t||'';x.u=x.u||''});
  if(o.v.inv&&Array.isArray(o.v.inv))o.v.inv={t:o.v.inv};return o}
-function aeMatch(o){const ph=phoneDigits(o.p.phone||''),nm=(o.p.name||'').toLowerCase().replace(/\s+/g,' ').trim();
- return db.patients.filter(p=>(ph&&ph.length>=10&&phoneDigits(p.phone||'').slice(-10)===ph.slice(-10))||(nm&&(p.name||'').toLowerCase().replace(/\s+/g,' ').trim()===nm))}
+function aeMatch(o){const ph=phoneDigits(o.p.phone||''),N=x=>(x||'').toLowerCase().replace(/[^a-z0-9\u0d00-\u0d7f ]/g,' ').replace(/\s+/g,' ').trim(),nm=N(o.p.name);
+ let M=db.patients.filter(p=>(ph&&ph.length>=10&&phoneDigits(p.phone||'').slice(-10)===ph.slice(-10))||(nm&&N(p.name)===nm));
+ if(nm.length>=3)db.patients.forEach(p=>{const q=N(p.name);if(!M.includes(p)&&q&&((' '+q).includes(' '+nm)||nm.split(' ').every(w=>w.length>=3&&q.includes(w))))M.push(p)});
+ const c=N(o.p.centre),A=o.v&&o.v.addTo,sc=p=>(A&&aeTarget(p,A)?2:0)+(c&&N(p.centre)===c?1:0);M.sort((a,b)=>sc(b)-sc(a));return M}
+function aeTarget(p,a){if(!p||!a||!p.visits.length)return null;const sv=sortVisits(p);return a==='last'?sv[0]:sv.find(v=>v.date===a)||null}
 function aeSheet(){const s=document.createElement('div');s.className='sheet';
  s.innerHTML=`<div class="in"><div class="grab"></div><h3 style="margin:4px 0">🗣️ Claude തയ്യാറാക്കിയ എൻട്രി</h3>
  <div class="muted" style="font-size:12.5px">കുറിച്ചുവെച്ച കേസ് Claude-നോട് പറഞ്ഞാൽ #AYE എന്ന് തുടങ്ങുന്ന ഒരു കോഡ് തരും. അത് മുഴുവൻ കോപ്പി ചെയ്ത് ഇവിടെ ഒട്ടിക്കുക. ഫോം നിറഞ്ഞു വരും — നോക്കി ശരിയാക്കി Save ചെയ്യുക.</div>
@@ -4230,12 +4233,18 @@ function aeSheet(){const s=document.createElement('div');s.className='sheet';
   const P=o.p,V=o.v,M=aeMatch(o);
   pv.innerHTML=`<div class="mpay" style="margin-top:8px"><b>${esc(P.name||'(പേരില്ല)')}</b>${P.age?' · '+esc(P.age):''}${P.gender?' · '+esc(P.gender):''}${P.place?' · '+esc(P.place):''}${P.phone?' · '+esc(P.phone):''}
    <br>📅 ${esc(nice(V.date||today()))}${V.cc?'<br>പരാതി: '+esc(V.cc):''}${V.review?'<br>Review: '+esc(V.review):''}${V.dx?'<br>Dx: '+esc(V.dx):''}${(V.meds||[]).length?'<br>💊 '+esc(V.meds.map(x=>x.n).join(', ')):''}${V.next?'<br>അടുത്ത തീയതി: '+esc(nice(V.next)):''}</div>
-  <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">${M.map(p=>`<button class="btn" data-aei="${p.id}">↪ ${esc(p.name)} (${esc(p.phone||p.place||p.centre||'')}) — ഈ രോഗിക്ക് visit ചേർക്കുക</button>`).join('')}<button class="btn ${M.length?'sec':'w'}" data-aei="new">＋ പുതിയ രോഗിയായി ചേർക്കുക</button></div>
+  ${V.addTo?`<div class="dqalert" style="margin-top:6px">💊 ഇത് നിലവിലുള്ള visit-ലേക്ക് (${esc(V.addTo==='last'?'അവസാനത്തെ visit':nice(V.addTo))}) മരുന്നും ഉപദേശവും മാത്രം ചേർക്കാനുള്ളതാണ്. ആ visit ഇല്ലെങ്കിൽ പുതിയ visit ആയി തുറക്കും.</div>`:''}
+  <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">${M.map(p=>{const tv=V.addTo?aeTarget(p,V.addTo):null;return `<button class="btn" data-aei="${p.id}">↪ ${esc(p.name)} (${esc(p.phone||p.place||p.centre||'')}) — ${V.addTo?(tv?esc(nice(tv.date))+' visit-ലേക്ക് മരുന്ന് ചേർക്കുക':'ആ visit ഇല്ല, പുതിയ visit ആയി ചേർക്കുക'):'ഈ രോഗിക്ക് visit ചേർക്കുക'}</button>`}).join('')}<button class="btn ${M.length?'sec':'w'}" data-aei="new">＋ പുതിയ രോഗിയായി ചേർക്കുക</button></div>
   ${M.length?'<div class="muted" style="font-size:11.5px;margin-top:4px">ഇതേ പേര് / ഫോൺ ഉള്ള രോഗി ആപ്പിൽ ഉണ്ട് — ശരിയായത് തിരഞ്ഞെടുക്കുക</div>':''}`};
  ta.oninput=show;
  s.onclick=e=>{if(e.target===s){s.remove();return}const b=e.target.closest('[data-aei]');if(!b)return;const o=aeParse(ta.value);if(!o)return;s.remove();
-  const v=Object.assign({date:today(),mode:'Clinic'},o.v);
+  const v=Object.assign({date:today(),mode:'Clinic'},o.v);delete v.addTo;
   if(b.dataset.aei==='new'){const pf=Object.assign({centre:db.curCentre||''},o.p);window.IMPD={t:Date.now(),pf,vf:v};go(newPatient)}
+  else if(o.v.addTo&&aeTarget(getP(b.dataset.aei),o.v.addTo)){const p=getP(b.dataset.aei),tv=aeTarget(p,o.v.addTo),ex=JSON.parse(JSON.stringify(tv)),seen=new Set((ex.meds||[]).map(m=>(m.n||'').toLowerCase()));
+   ex.meds=(ex.meds||[]).concat((o.v.meds||[]).filter(m=>m.n&&!seen.has(m.n.toLowerCase())));
+   if(o.v.advice&&!(ex.advice||'').includes(o.v.advice))ex.advice=[ex.advice,o.v.advice].filter(x=>x&&String(x).trim()).join('\n');
+   if(o.v.next)ex.next=o.v.next;window.IMPD={t:Date.now(),vf:ex};go(visitForm,p.id,tv.id);
+   DIRTY=1;setTimeout(()=>{draftNow();toast('മരുന്ന് ചേർത്തു — നോക്കി Save ചെയ്യുക',3000)},400);return}
   else{const p=getP(b.dataset.aei);if(p&&p.visits.length){delete v.cc;}window.IMPD={t:Date.now(),vf:Object.assign(p&&p.visits.length&&o.v.cc&&!o.v.review?{review:o.v.cc}:{},v)};go(visitForm,b.dataset.aei)}
   DIRTY=1;setTimeout(()=>{draftNow();toast('ഫോം നിറച്ചു — നോക്കി Save ചെയ്യുക',3000)},400)};
  document.body.appendChild(s);setTimeout(()=>ta.focus(),100)}
