@@ -321,6 +321,7 @@ em.amw{font-style:normal;font-size:10.5px;background:var(--red1);color:var(--red
 <div id="toast"></div>
 <datalist id="medlist"></datalist>
 <script src="mm.js"></script>
+<script src="study.js"></script>
 <datalist id="doselist"><option value="1-0-1"><option value="1-1-1"><option value="0-0-1"><option value="1-0-0"><option value="2-0-2"><option value="3-0-3"><option value="15 ml - 0 - 15 ml"><option value="10 ml - 0 - 10 ml"><option value="1 tsp - 0 - 1 tsp"><option value="External use"></datalist>
 <script>
 'use strict';
@@ -1771,7 +1772,7 @@ async function docOpen(pid,id){const p=getP(pid),m=(p.docs||[]).find(d=>d.id===i
   else if(k==='o'&&data){window.open(URL.createObjectURL(blob()),'_blank')}
   else if(k==='d'){if(!confirm('ഈ രേഖ ഡിലീറ്റ് ചെയ്യട്ടെ?'))return;try{docsCol().doc(id).delete()}catch(x){}p.docs=(p.docs||[]).filter(d=>d.id!==id);touch(p);ov.remove();render()}}}
 
-const APPV='v28 · 31 Dec 2026';
+const APPV='v29 · 31 Dec 2026';
 /* ================= ശാസ്ത്രീയ നിദാനം (Shastra module) =================
    Independent of nadi: uses only questionnaire answers, complaint text, exam taps, vitals, age.
    Sources: Ch.Su.11 & Vi.8 (dashavidha pariksha), Ch.Vi.5 (srotodushti), Ch.Chi.28 (avarana),
@@ -1850,6 +1851,7 @@ ROGA.push(
 ['vandhya','വന്ധ്യത (Female infertility)','stree',/വന്ധ്യ|infertil|ഗർഭം\s*(ധരിക്ക|ആകുന്നില്ല)|conceiv|പ്രസവിക്കുന്നില്ല/i,'V',['shu','ras'],{shu:'sg'},'ആർതവ / ബീജ ശുദ്ധി · വാതാനുലോമനം · ഗർഭാശയ ബലം · (കഫ-മേദോ ആവരണമെങ്കിൽ ലേഖനം)','','⭐PHALASARPIS · SUKUMARAM KS TAB · KALYANAKA GRITHAM · SATHAVARYADI GRITHAM','SATHAVARIGULAM · DASAMOOLARISHTAM','രണ്ട് പങ്കാളികളെയും പരിശോധിക്കുക (semen analysis ആദ്യം); ovulation ദിവസങ്ങളിൽ ബന്ധം; ഭാരം ക്രമീകരിക്കുക','f'],
 ['karshya','കാർശ്യം (Underweight / poor weight gain)','gen',/കാർശ്യ|മെലിഞ്ഞ|underweight|തൂക്കം\s*കൂടുന്നില്ല|ഭാരം\s*കൂടുന്നില്ല|weight\s*(gain\s*illa|not\s*gain)|failure\s*to\s*thrive/i,'V',['ras','ann','mam'],{ras:'sg',ann:'gr'},'ദീപനം ആദ്യം · ബൃംഹണം · രസ-മാംസ ധാതു പോഷണം · ക്രിമി ഉണ്ടെങ്കിൽ ക്രിമിഘ്നം','⭐INDUKANTHAM KS TAB · VYOSHADI VATAKAM','⭐DRAKSHADI KS TAB · ASWAGANDHARISHTAM · DRAKSHARISHTAM · ASWAGANDHADI LEHYAM','CHYAVANAPRASAM · VIDARYADI LEHYAM','പാൽ, നെയ്യ്, ഉഴുന്ന്, നേന്ത്രപ്പഴം; സമയത്ത് ഭക്ഷണം; ഭാരം മാസംതോറും രേഖപ്പെടുത്തുക','']
 );
+ROGA.push(['asthikshaya','അസ്ഥിക്ഷയം (Osteoporosis / osteopenia)','sandhi',/osteoporo|osteopen|അസ്ഥി\s*ക്ഷയം|എല്ല്\s*തേയ|bone\s*density/i,'V',['ast','maj'],{ast:'sg'},'വാതശമനം · അസ്ഥി പോഷണം · ബൃംഹണം','','⭐GULGULUTHIKTHAKAM KS TAB','PRAVALA BHASMAM CAPSULE · GULGULUTHIKTHAKA GRITHAM CAPSULE','അഭ്യംഗം, ലഘു ഭാരവ്യായാമം',''])
 const RGI={};ROGA.forEach((r,i)=>RGI[r[0]]=i);
 /* ആമപാചനം / അഗ്നി / രസായനം — by dosha */
 const AMAMED={V:'HINGUVACHADI GULIKA TABLET · ⭐GANDHARVAHASTADI KS TAB · VAISWANARA CHOORNAM',P:'⭐GULUCHYADI KASHAYA CHOORNAM · PACHANAMRUTHAM (AMRUTHADI) KASHAYAM · ⭐THIKTHAKAM KS TAB',K:'⭐VYOSHADI VATAKAM · ⭐AMRUTHOTHARAM KS TAB · CHUKKUMTHIPPALYADI GULIKA · PANCHAKOLA CHOORNAM'};
@@ -2931,6 +2933,16 @@ MP.push(
   comp:['Diabetes with complications (neuropathy / nephropathy / retinopathy)','prameha','ഉപദ്രവങ്ങൾ — വാതം (ധാതുക്ഷയം) + രക്ത-മാംസ ദുഷ്ടി; specialist co-management.',{V:2,P:1}]},
  pm:{Diabetes:{t2:6},Obesity:{t2:2,pre:2},BP:{t2:1},Cholesterol:{t2:1}}}
 );
+MP.push({id:'bone',l:'എല്ല് ബലക്ഷയം (Osteoporosis)',re:/osteoporo|osteopen|അസ്ഥി\s*ക്ഷയം|എല്ല്\s*(തേയ്|ബലക്ഷയം)|bone\s*density|DEXA/i,
+ rf:[['ചെറിയ വീഴ്ചയ്ക്ക് ശേഷം ഇടുപ്പ് / കൈ വേദന, നടക്കാൻ പറ്റുന്നില്ല','Fragility fracture — X-ray, അടിയന്തര refer'],['പെട്ടെന്നുള്ള കടുത്ത നടുവേദന, ഉയരം കുറയൽ','Vertebral fracture — X-ray'],['ഭാരം കുറയൽ, രാത്രി വേദന, വിളർച്ച','Myeloma / malignancy — investigate']],
+ q:[['a','ആർത്തവവിരാമത്തിന് ശേഷം, അല്ലെങ്കിൽ 65+ വയസ്സ്?',{op:3,V:1}],['b','ചെറിയ വീഴ്ചയ്ക്ക് എല്ല് പൊട്ടിയിട്ടുണ്ട്?',{op:4}],['c','Steroid ദീർഘകാലം കഴിച്ചിട്ടുണ്ട്?',{sec:4}],['d','വെയിൽ കുറവ്, ശരീരവേദന, പേശി ബലക്കുറവ്?',{vitd:4}],['e','ഉയരം കുറഞ്ഞു / കൂന് വന്നു?',{op:3}]],
+ ex:[['x1','Kyphosis / ഉയരക്കുറവ്',{op:2}],['x2','അസ്ഥിയിൽ അമർത്തിയാൽ വേദന',{vitd:2}]],
+ inv:[['dx','DEXA (T-score)',1,'','c',[['-2.5 അല്ലെങ്കിൽ താഴെ',{op:6}],['-1 മുതൽ -2.5',{pen:6}],['Normal',{op:-4,pen:-2}]]],['vd','25(OH) Vitamin D',1,'','c',[['കുറവ്',{vitd:5}],['Normal',{vitd:-3}]]]],
+ dx:{op:['Osteoporosis','asthikshaya','അസ്ഥിധാതു ക്ഷയം → രൂക്ഷ, ലഘു, ഖര → വാതം.',{V:2}],
+  pen:['Osteopenia','asthikshaya','അസ്ഥിധാതു ക്ഷയാരംഭം → വാതം.',{V:1}],
+  vitd:['Vitamin D deficiency / osteomalacia','asthikshaya','അസ്ഥി പോഷണക്കുറവ്.',{V:1}],
+  sec:['Secondary (steroid / രോഗം മൂലം) bone loss','asthikshaya','കാരണം ചികിത്സിക്കുക + അസ്ഥി പോഷണം.',{V:1,P:1}]},
+ pm:{}});
 const MPI={};MP.forEach(m=>MPI[m.id]=m);
 /* ---------- v16 depth: history (SOCRATES) · key features · staging · micro-pathophysiology ---------- */
 /* hx:[[key,label,[[option,eff]...]]] · d:{dx:[keyFeature, [stages], [[component, guna, dosha]]]} · t:{inv:[tier,note]} (tier 1 first-line, 2 confirm, 3 only-if) */
@@ -3683,6 +3695,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-qadd]');
 /* ---------- v21: company / proprietary medicines (meds-db.js, loaded on demand) ---------- */
 /* row: [company, name, form, kind P|C, indications, dose, ingredients, precautions, url, verification, route] */
 const CMKW={
+ asthikshaya:/osteoporo|osteopen|bone\s*(density|mass|health|loss|strength|mineral)|fracture/i,
  sandhivata:/osteoarth|knee|joint\s*(pain|stiff|health|support|degenerat|mobility)|cartilage|arthrit|musculoskeletal/i,
  amavata:/rheumatoid|inflammatory\s*arthr|arthrit|joint\s*(pain|swell|stiff)/i,vatarakta:/gout|uric/i,
  katigraha:/low\s*back|backache|back\s*pain|lumbar|lumbago/i,gridhrasi:/sciatica|radicul|lumbar|disc\s*prolap/i,
@@ -3714,7 +3727,7 @@ const CMKW={
 };
 const CMNR={klaibya:/female|women|menstru|leucorr|uterine|PCOS|gynae/i,vandhya:/\bmale\b|sperm|erectile|men's/i,mamsavata:/\beye/i,kasa:/menstru/i,chittodvega:/sexual|erectile|libido|hypertens|blood\s*pressure/i,karshya:/PCOS|cyst/i};
 const CMNEG={stree:/joint|arthrit|back\s*pain|cough|psoria|scalp|acne|liver/i,sandhi:/skin|dermat|acne|psoria|hair|scalp|vaginal|leucorr|cough|liver/i,twak:/joint|arthrit|back\s*pain|vaginal|cough/i,_:/skin\s*infect|dermat|acne|psoria|scalp|joint|arthrit|back\s*pain|vaginal/i};
-const CMCO=['AVP','Kottakkal','AVN','Vaidyaratnam','Himalaya','Charak','Trio','Vasu','Hi Care','Nagarjuna','Kerala Ayurveda','AIMIL','Dabur','Sitaram','Arya Aushadhi','Gufic'];
+const CMCO=['AVP','Kottakkal','AVN','Vaidyaratnam','Himalaya','Charak','Trio','Vasu','Hi Care','Nagarjuna','Kerala Ayurveda','Bellan','Kashmir','AIMIL','Dabur','Sitaram','Arya Aushadhi','Gufic'];
 function cmX(){try{return JSON.parse(localStorage.getItem('ayurXMeds')||'[]')}catch(e){return []}}
 function cmAll(){return (window.MEDDB||[]).concat(cmX())}
 let CMP=null;function cmLoad(){if(window.MEDDB)return Promise.resolve();if(!CMP)CMP=new Promise(r=>{const s=document.createElement('script');s.src='meds-db.js';s.onload=()=>r();s.onerror=()=>r();document.head.appendChild(s)});return CMP}
@@ -3723,7 +3736,7 @@ function cmSel(){const a=db.cmCo;return a&&a.length?new Set(a):null}
 function cmExt(r){return /cream|oil|taila|thailam|gel|balm|ointment|lotion|liniment|spray|shampoo|soap|face\s*wash|paste|lepa|drops/i.test(r[2]+' '+r[1])||/external|topical/i.test(r[10]||'')}
 /* list for one roga, grouped by company; skip names in 'skip' (no repetition across the screen) */
 function cmPick(rg,skip,onlyP,per){const re=CMKW[rg];if(!re||!window.MEDDB)return [];const sel=cmSel(),out={},R=ROGA[RGI[rg]];
- cmAll().forEach((r,i)=>{if(sel&&!sel.has(r[0]))return;if(onlyP&&r[3]!=='P')return;const k=rxCore(r[1]);if(skip.has(k))return;
+ cmAll().forEach((r,i)=>{if(sel&&!sel.has(r[0]))return;if(onlyP&&r[3]!=='P')return;const k=rxCore(r[1]);if(skip.has(k)||(window.riskOf&&riskOf(r).length))return;
   const I=r[4]||'',m=re.exec(I);let s=0;if(m)s+=m.index<60?4:2;if(re.test(r[1]))s+=1;if(!s)return;const ng=CMNEG[R&&R[2]]||(R&&/sandhi|twak/.test(R[2])?null:CMNEG._);if(ng){const n=ng.exec(I);if(n&&(!m||n.index<m.index))s-=3}if(CMNR[rg]&&CMNR[rg].test(I+' '+r[1]))s-=4;if(s<2)return;if(/tablet|capsule|gulika|vati/i.test(r[2]))s+=.6;if(cmExt(r))s-=.8;if(/^(AVP)$/.test(r[0]))s+=.3;
   (out[r[0]]=out[r[0]]||[]).push({i,s,k})});
  return Object.keys(out).map(co=>{const L=out[co].sort((a,b)=>b.s-a.s).filter(x=>{if(skip.has(x.k))return false;return true}).slice(0,per||3);L.forEach(x=>skip.add(x.k));return {co,L}}).filter(g=>g.L.length).sort((a,b)=>{const x=CMCO.indexOf(a.co),y=CMCO.indexOf(b.co);return (x<0?99:x)-(y<0?99:y)})}
@@ -3742,9 +3755,10 @@ function cmBlock(rg,skip,have){if(!window.MEDDB){if(!CMP)cmLoad().then(()=>{if(w
 function cmRender(){let box=$('#cmx');const rs=$('#rxs');if(!rs)return;if(!box){rs.insertAdjacentHTML('afterend','<div id="cmx"></div>');box=$('#cmx')}
  const S=window.SHLAST,rg=S&&S.R&&S.R[0];const md=new Set();try{const st=shGet(),mp=st.mp||{};mpActive(mp,shText(),shMale()).forEach(m=>{const cf=(mp.dx||{})[m.id];if(cf)md.add(m.dx[cf][1])})}catch(e){}
  if(!rg||md.has(rg)||!CMKW[rg]){box.innerHTML='';return}const have=qrxHave(),skip=new Set(have);
- const h=`<details class="qrx cmx"${db.cmOnlyP?' open':''}><summary class="qrxh">🏷️ ${esc(ROGA[RGI[rg]][1].split(' (')[0])} — കമ്പനി മരുന്നുകൾ</summary>${cmBlock(rg,skip,have)}</details>`;if(box._h!==h){const o=box.querySelector('details');const op=o&&o.open;box._h=h;box.innerHTML=h;if(op)box.querySelector('details').open=true}}
+ const h=(window.studyHTML?studyHTML(rg):'')+`<details class="qrx cmx"${db.cmOnlyP?' open':''}><summary class="qrxh">🏷️ ${esc(ROGA[RGI[rg]][1].split(' (')[0])} — കമ്പനി മരുന്നുകൾ</summary>${cmBlock(rg,skip,have)}</details>`;if(box._h!==h){const o=box.querySelector('details');const op=o&&o.open;box._h=h;box.innerHTML=h;if(op)box.querySelector('details').open=true}}
 function cmSheet(i){const r=cmAll()[i];if(!r)return;const D=cmDose(r),s=document.createElement('div');s.className='sheet';const L=(t,v)=>v?`<div class="cmd"><b>${t}</b><div>${esc(v)}</div></div>`:'';
  s.innerHTML=`<div class="in"><div class="grab"></div><h3 style="margin:4px 0">${esc(r[1])}</h3><div class="muted" style="font-size:13px">🏭 ${esc(r[0])} · ${esc(r[2])} · ${r[3]==='P'?'Proprietary':'Classical'}</div>
+ ${(window.riskOf?riskOf(r):[]).map(w=>`<div class="dqalert r">⚠ ${esc(w)}</div>`).join('')}
  ${L('🎯 Indications (കമ്പനി പറയുന്നത്)',r[4])}${L('💊 Dose',r[5])}${L('🌿 Composition / ചേരുവകൾ',r[6])}${L('⚠️ Precautions',r[7])}${L('ℹ️ Verification',r[9])}
  ${r[8]?`<a href="${esc(r[8])}" target="_blank" rel="noopener" style="font-size:13px">🔗 കമ്പനി പേജ്</a>`:''}
  <div class="muted" style="font-size:11.5px;margin-top:6px">ഡോസ് ലേബലുമായി ഒത്തുനോക്കുക.</div>
@@ -4202,7 +4216,7 @@ function mmHTML(m,cf){const G=mmGet(m.id+':'+cf);if(!G)return '';const c=G.c,D=m
  if(c.f&&+c.f[0])h+=`<div class="mmf">📅 <b>Follow-up: ${c.f[0]} ദിവസം കഴിഞ്ഞ്</b>${c.f[1]?` — നോക്കേണ്ടത്: ${esc(c.f[1])}`:''} <button type="button" class="mmb" data-mmn="${+c.f[0]}">അടുത്ത തീയതി +${+c.f[0]}d</button></div>`;
  if(c.r)h+=`<div class="mmrf">🚩 <b>Refer / ഉടൻ ശ്രദ്ധിക്കേണ്ടത്:</b> ${esc(c.r)}</div>`;
  h+=`<div class="mmd">ചികിത്സാരീതിയും ടെസ്റ്റുകളും standard guideline അടിസ്ഥാനമാക്കി (NICE / ADA / GINA / ICMR മുതലായവ). ആയുർവേദ മരുന്നുകളുടെ modern action = പ്രസിദ്ധീകരിച്ച പഠനങ്ങളിലെ pharmacology (പലതും ലാബ് / ചെറിയ പഠനങ്ങൾ) — ഡോക്ടറുടെ clinical judgment പ്രധാനം. അലോപ്പതി മരുന്നുകൾ നിർദ്ദേശിക്കാനല്ല, രോഗിക്ക് വിശദീകരിക്കാനും refer ചെയ്യാനുമാണ്.${G.via?' (ഈ കാർഡ് '+esc(G.via)+' കാർഡുമായി ഒന്നാണ്)':''}</div></details>`;return h}
-function mmWrap(m,cf){const a=mmHTML(m,cf),q=qrxHTML(m,cf);return a?a+`<details class="mmc" style="background:#fff"><summary>💊 മുഴുവൻ മരുന്ന് നിർദ്ദേശം (കമ്പനി തിരിച്ച്)</summary>${q}</details>`:q}
+function mmWrap(m,cf){const st=window.studyHTML&&m.dx[cf]?studyHTML(m.dx[cf][1]):'';const a=mmHTML(m,cf),q=qrxHTML(m,cf);return st+(a?a+`<details class="mmc" style="background:#fff"><summary>💊 മുഴുവൻ മരുന്ന് നിർദ്ദേശം (കമ്പനി തിരിച്ച്)</summary>${q}</details>`:q)}
 function mmAdd(t){const a=app.querySelector('[data-f=advice]');if(!a){toast('Advice ഫീൽഡ് കണ്ടില്ല');return false}if(a.value.includes(t.replace(/^• /,'').split(' — ')[0]))return false;a.value=(a.value.trim()?a.value.replace(/\s+$/,'')+'\n':'')+t;a.dispatchEvent(new Event('input',{bubbles:true}));return true}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-mma],[data-mmall],[data-mmn]');if(!b||!b.closest('#dxw'))return;ev.stopPropagation();DIRTY=1;
  if(b.dataset.mma){if(mmAdd(b.dataset.mma)){b.classList.add('on');b.textContent='✓';toast('Advice-ൽ ചേർത്തു')}else toast('ഇതിനകം Advice-ൽ ഉണ്ട്')}
